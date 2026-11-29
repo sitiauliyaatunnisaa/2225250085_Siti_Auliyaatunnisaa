@@ -274,7 +274,7 @@ table.tbl{border-collapse:collapse;font-size:.875rem;min-width:520px;width:100%}
 .sqone{display:flex;flex-direction:column;gap:8px;border-radius:20px;padding:14px;background:var(--kun-soft)}
 .sqone .out{font-size:1.3rem;font-weight:900;font-variant-numeric:tabular-nums}
 
-/* Asisten Si Akar (chat) */
+/* Asisten KAKA (chat) */
 .sheet.chat{height:90%;max-height:90%}
 .sheet.chat .wrap{overflow:visible}
 .sheet.chat .chathead{flex-direction:row;align-items:center;gap:10px;padding-block:12px 6px}
@@ -302,6 +302,148 @@ table.tbl{border-collapse:collapse;font-size:.875rem;min-width:520px;width:100%}
 
 /* Pemberitahuan singkat */
 .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:70;background:var(--dark);color:#fff;padding:12px 18px;border-radius:18px;font-weight:800;font-size:.9375rem;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(31,26,46,.35)}
+
+/* ================= KAKA & dunia petualangan ================= */
+img.kaka{display:block;width:100%;height:auto;mix-blend-mode:multiply;user-select:none;-webkit-user-drag:none}
+.avatar img.kaka,.msg.ai .who img.kaka{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.askbtn img.kaka{width:40px;height:40px;object-fit:cover;object-position:50% 20%;border-radius:50%}
+.act .pic img.kaka{width:72px;height:72px;object-fit:cover;object-position:50% 25%;border-radius:18px}
+.float{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.welcome-kaka{width:170px}
+.kaka-big{width:120px}
+.starpill{border:0;border-radius:999px;background:var(--kuning);font-weight:900;padding:0 14px;min-height:44px;cursor:pointer;box-shadow:var(--shadow)}
+
+/* Pemandangan hutan beranimasi */
+.scene-card{position:relative;border-radius:28px;overflow:hidden;min-height:190px;box-shadow:var(--shadow);background:#D6EEFC}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.scene .cloud{animation:drift 26s linear infinite}
+.scene .cloud.c2{animation-duration:34s;animation-delay:-10s}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(420px)}}
+.scene .tree{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.scene .leaf{animation:fallleaf 7s linear infinite}
+@keyframes fallleaf{0%{transform:translate(0,-10px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(40px,140px) rotate(320deg);opacity:0}}
+.scene .sun{transform-box:fill-box;transform-origin:center;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.scene-kaka{position:absolute;right:6px;bottom:4px;width:132px}
+.scene-text{position:relative;padding:18px 140px 18px 18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.scene-text h2{font-size:1.45rem}
+.scene-text mark{background:var(--kuning);padding:0 6px;border-radius:6px;color:var(--ink)}
+.scene-text .btn{min-height:46px;margin-top:4px}
+
+/* Gelembung ucapan KAKA */
+.say{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:end}
+.say img.kaka{width:76px}
+.say .bubble{background:var(--surface);border-radius:20px 20px 20px 6px;padding:12px 14px;box-shadow:var(--shadow);font-size:.95rem}
+
+/* Kartu dunia & pos materi (muncul bergantian) */
+.worlds,.trail{display:flex;flex-direction:column;gap:12px}
+.world,.station{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;border:0;border-radius:24px;padding:14px;text-align:left;cursor:pointer;width:100%;touch-action:manipulation;animation:rise .5s ease both;animation-delay:var(--d,0s)}
+.world b,.station b{font-size:1.05rem;font-weight:900;display:block}
+.world span,.station span{display:block}
+.world .wico{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.65);display:grid;place-items:center}
+.world .wico svg{width:40px;height:40px;animation:wiggle 3s ease-in-out infinite}
+.world .wico.gem{font-size:1.9rem}
+.world .wbadge{font-weight:900;font-size:.85rem;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.world>div span{font-size:.85rem;color:var(--muted);font-weight:600}
+.world:active,.station:active{transform:scale(.98)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-8deg)}96%{transform:rotate(8deg)}}
+.station .snum{width:52px;height:52px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:900;font-size:1.3rem;box-shadow:var(--shadow);position:relative;z-index:1}
+.station .snum.done{background:var(--success);color:#fff}
+.trail{position:relative}
+.trail::before{content:"";position:absolute;left:39px;top:30px;bottom:30px;border-left:4px dashed var(--lavender)}
+
+/* Mini game umum */
+.gq{border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.gq .mx{font-size:1.9rem}
+.gdots{display:flex;gap:6px;justify-content:center}
+.gdots span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.gdots span.ok{background:var(--ungu)}
+.gdots span.cur{background:var(--kuning);transform:scale(1.3)}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.starfly{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-weight:900;font-size:1.6rem;color:#C99A1E;animation:starfly 1s ease-out forwards;text-shadow:0 2px 0 #fff}
+@keyframes starfly{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-90px) scale(1.4)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr}
+.grid2 .opt{text-align:center;font-size:1.2rem;font-weight:800}
+
+/* Game 1: Tangkap Jawaban (gelembung naik) */
+.arena{position:relative;height:330px;border-radius:26px;overflow:hidden;background:#123C3A}
+.arena::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(123,196,127,.35),transparent 40%),radial-gradient(circle at 80% 30%,rgba(139,197,245,.25),transparent 45%)}
+.bubble-btn{position:absolute;left:var(--x);bottom:-80px;width:74px;height:74px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:radial-gradient(circle at 30% 30%,#fff,#BCA5F5 45%,#8061C9);color:var(--ink);font-weight:900;font-size:1.05rem;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:riseb 7s linear infinite;animation-delay:var(--dl);display:grid;place-items:center;padding:4px}
+.bubble-btn.b1{background:radial-gradient(circle at 30% 30%,#fff,#8BC5F5 45%,#4A90C8)}
+.bubble-btn.b2{background:radial-gradient(circle at 30% 30%,#fff,#F5A3C7 45%,#D45C93)}
+.bubble-btn.b3{background:radial-gradient(circle at 30% 30%,#fff,#FFE18A 45%,#E6B93A)}
+@keyframes riseb{0%{transform:translate(0,0)}25%{transform:translate(8px,-110px)}50%{transform:translate(-8px,-220px)}75%{transform:translate(6px,-330px)}100%{transform:translate(0,-440px)}}
+.bubble-btn.right{animation-play-state:paused;border-color:#4ADE80;box-shadow:0 0 0 6px rgba(74,222,128,.5)}
+.bubble-btn.wrong{animation-play-state:paused;border-color:#F87171}
+.bubble-btn.fade{animation-play-state:paused;opacity:.3}
+.kaka-drum{position:absolute;right:8px;bottom:8px;width:92px;border-radius:20px;overflow:hidden;background:#fff}
+.kaka-drum img.kaka{mix-blend-mode:normal}
+
+/* Game 2: Cocokkan */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcol{display:flex;flex-direction:column;gap:10px}
+.mtile{min-height:56px;border:2px solid var(--line);border-radius:18px;background:var(--surface);font-size:1.2rem;font-weight:800;cursor:pointer;touch-action:manipulation}
+.mtile.sel{border-color:var(--ungu);background:var(--lav-soft)}
+.mtile.done{border-color:var(--success);background:var(--success-bg);opacity:.75}
+
+/* Game 3: Susun langkah */
+.slots,.pool{display:flex;flex-direction:column;gap:8px}
+.stile{min-height:52px;border:2px dashed var(--lavender);border-radius:16px;background:var(--surface);font-size:1.15rem;font-weight:800;cursor:pointer;text-align:left;padding:8px 14px;touch-action:manipulation;animation:rise .3s ease both}
+.stile.in{border-style:solid;border-color:var(--ungu);background:var(--lav-soft)}
+
+/* Game 4: Benar atau Salah */
+.tfrow .tf{min-height:64px;font-size:1.15rem;background:var(--surface);box-shadow:var(--shadow)}
+.tf.right{background:var(--success-bg);color:var(--success);box-shadow:0 0 0 3px var(--success)}
+.tf.wrong{background:var(--danger-bg);color:var(--danger)}
+.tf.fade{opacity:.4}
+
+/* Game 5: Balapan KAKA */
+.race{display:flex;flex-direction:column;gap:8px}
+.track{position:relative;height:84px;border-radius:20px;background:repeating-linear-gradient(90deg,#9AD69D 0 28px,#8CCB8F 28px 56px);overflow:hidden}
+.track .finish{position:absolute;right:8px;top:22px;font-size:1.8rem}
+.runner{position:absolute;bottom:6px;width:64px;transition:left .5s ease}
+.runner img.kaka{border-radius:14px;mix-blend-mode:normal;animation:hop .5s ease-in-out infinite alternate}
+@keyframes hop{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.timebar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.timebar i{display:block;height:100%;background:var(--accent);transition:width .25s linear}
+
+/* Misi Rahasia: peta peti harta */
+.map{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px;border-radius:28px;background:linear-gradient(#BDE6F6,#A8DDA9 35%,#7BC47F)}
+.chest-node{border:0;background:rgba(255,255,255,.6);border-radius:22px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-weight:800;font-size:.85rem;text-align:center;touch-action:manipulation}
+.chest-node.n4{grid-column:1 / -1;justify-self:center;width:60%}
+.chest-node svg{width:90px;height:80px}
+.chest-node.ready svg{animation:glow 1.6s ease-in-out infinite}
+.chest-node.locked{opacity:.7}
+@keyframes glow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #FFE18A)}50%{transform:scale(1.07);filter:drop-shadow(0 0 10px #FFE18A)}}
+.chest-big svg{width:170px;height:150px}
+.chest-big.opening .coins{animation:coins 1s .2s ease both}
+@keyframes coins{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.chest-big.opening{animation:pop .5s ease}
+.misi-head{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center}
+.misi-head svg{width:70px;height:62px}
+
+/* Galeri Prestasi */
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.badge{border-radius:22px;padding:14px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;filter:grayscale(1);opacity:.75;animation:rise .5s ease both;animation-delay:var(--d,0s);min-width:0}
+.badge .bem{font-size:2.2rem}
+.badge.got{filter:none;opacity:1;background:var(--kun-soft);position:relative;overflow:hidden}
+.badge.got::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.twinkle{animation:pulse 2.2s ease-in-out infinite;display:inline-block}
+
+@media (max-width:360px){ .scene-text{padding-right:108px} .scene-kaka{width:104px} .match{gap:8px} .mtile{font-size:1.05rem} }
+@media (prefers-reduced-motion: reduce){
+  .float,.scene .cloud,.scene .tree,.scene .leaf,.scene .sun,.world,.station,.world .wico svg,.runner img.kaka,.chest-node.ready svg,.chest-big,.chest-big .coins,.badge,.badge.got::after,.twinkle,.stile,.starfly{animation:none!important}
+  .bubble-btn{animation-duration:30s}
+}
+
+/* Foto profil KAKA tetap bulat dan menampilkan wajah */
+.hello > .avatar{flex:0 0 56px;width:56px}
+.avatar img.kaka,.msg.ai .who img.kaka{transform:scale(1.5) translateY(6%)}
 </style>
 </head>
 <body>
@@ -426,19 +568,7 @@ const approx=x=>x.toFixed(2).replace('.',',');
 const fmtTime=t=>new Date(t).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 
 /* ================= Ilustrasi (SVG) ================= */
-const MASCOT=(cls='')=>`<svg class="${cls}" viewBox="0 0 120 124" role="img" aria-label="Si Akar, maskot AkarKu">
- <ellipse cx="60" cy="118" rx="34" ry="5" fill="#221C35" opacity=".1"/>
- <ellipse cx="22" cy="78" rx="9" ry="13" fill="#BCA5F5"/><ellipse cx="98" cy="70" rx="9" ry="13" fill="#BCA5F5" transform="rotate(-25 98 70)"/>
- <rect x="24" y="36" width="72" height="78" rx="34" fill="#8061C9"/>
- <circle cx="47" cy="62" r="9" fill="#fff"/><circle cx="73" cy="62" r="9" fill="#fff"/>
- <circle cx="49" cy="63" r="4.5" fill="#221C35"/><circle cx="75" cy="63" r="4.5" fill="#221C35"/>
- <circle cx="50.5" cy="61.5" r="1.4" fill="#fff"/><circle cx="76.5" cy="61.5" r="1.4" fill="#fff"/>
- <circle cx="38" cy="75" r="4.5" fill="#F5A3C7" opacity=".8"/><circle cx="82" cy="75" r="4.5" fill="#F5A3C7" opacity=".8"/>
- <path d="M52 76q8 7 16 0" stroke="#221C35" stroke-width="3" fill="none" stroke-linecap="round"/>
- <path d="M44 94l6 9l9-20h18" stroke="#FFE18A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M60 10l40 14l-40 14l-40-14z" fill="#221C35"/><rect x="44" y="27" width="32" height="12" rx="4" fill="#221C35"/>
- <path d="M96 25v16" stroke="#FFE18A" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="43" r="3.5" fill="#FFE18A"/>
-</svg>`;
+const MASCOT=(cls='',style='')=>`<img class="kaka ${cls}" src="${KAKA_IMG}" alt="KAKA, maskot AkarKu" ${style?`style="${style}"`:''} draggable="false">`;
 const illTile=label=>`<svg class="ill" viewBox="0 0 240 160" role="img" aria-label="Ubin persegi dengan luas ${label}, panjang sisinya belum diketahui">
  <rect x="70" y="14" width="104" height="104" rx="12" fill="#FFF5D1" stroke="#8061C9" stroke-width="3"/>
  <path d="M122 14v104M70 66h104" stroke="#BCA5F5" stroke-width="2" stroke-dasharray="5 5"/>
@@ -512,6 +642,59 @@ const NAVI={
  laporan:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-6"/></svg>`
 };
 
+/* ---------- Maskot KAKA (gambar dari pemilik) dan ilustrasi baru ---------- */
+const KAKA_IMG='https://sitiauliyaatunnisaa.github.io/2225250085_Siti_Auliyaatunnisaa/AkarKu/app/img/kaka.jpg';
+const SCENE=()=>`<svg class="scene" viewBox="0 0 360 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <rect width="360" height="170" fill="#D6EEFC"/>
+ <circle class="sun" cx="300" cy="40" r="22" fill="#FFE18A"/>
+ <g class="cloud"><ellipse cx="60" cy="38" rx="28" ry="11" fill="#fff"/><ellipse cx="80" cy="31" rx="18" ry="12" fill="#fff"/></g>
+ <g class="cloud c2"><ellipse cx="190" cy="24" rx="24" ry="9" fill="#fff"/><ellipse cx="206" cy="19" rx="14" ry="10" fill="#fff"/></g>
+ <path d="M0 118 Q90 78 180 112 T360 102 V170 H0Z" fill="#A8DDA9"/>
+ <path d="M0 140 Q120 108 240 138 T360 132 V170 H0Z" fill="#7BC47F"/>
+ ${[[24,104,1],[70,96,.8],[262,92,1.1],[318,100,.9],[150,112,.7]].map(([x,y,s],i)=>`<g class="tree" style="animation-delay:${-i*0.7}s"><rect x="${x-3*s}" y="${y}" width="${6*s}" height="${26*s}" rx="2" fill="#8B5E3C"/><circle cx="${x}" cy="${y-4*s}" r="${18*s}" fill="#5FAE63"/><circle cx="${x-10*s}" cy="${y+4*s}" r="${11*s}" fill="#6FBF73"/><circle cx="${x+10*s}" cy="${y+2*s}" r="${10*s}" fill="#4F9E53"/></g>`).join('')}
+ ${[[40,60],[120,40],[230,70],[330,55]].map(([x,y],i)=>`<path class="leaf" style="animation-delay:${-i*1.6}s" d="M${x} ${y}q6-6 12 0q-6 6-12 0z" fill="#7BC47F"/>`).join('')}
+</svg>`;
+const illDiag=()=>`<svg class="ill" viewBox="0 0 300 170" role="img" aria-label="Sapu tangan persegi bersisi 6 cm dengan garis diagonal, di samping kotak pensil sepanjang 8 cm">
+ <rect x="30" y="20" width="110" height="110" rx="8" fill="#FFF5D1" stroke="#8061C9" stroke-width="3"/>
+ <path d="M34 126L136 24" stroke="#C2410C" stroke-width="3" stroke-dasharray="7 5"/>
+ <text x="85" y="152" text-anchor="middle" font-size="13" font-weight="800" fill="#5B3FA3">sisi 6 cm</text>
+ <text x="96" y="70" font-size="14" font-weight="900" fill="#C2410C">d = ?</text>
+ <rect x="170" y="70" width="112" height="34" rx="10" fill="#E4F2FE" stroke="#4A90C8" stroke-width="3"/>
+ <rect x="182" y="80" width="70" height="14" rx="7" fill="#FFE18A"/><path d="M252 80l14 7-14 7z" fill="#F6C9A0"/>
+ <text x="226" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="#5B3FA3">kotak pensil 8 cm</text>
+</svg>`;
+const illLadder=()=>`<svg class="ill" viewBox="0 0 300 180" role="img" aria-label="Tangga 6 meter bersandar ke tembok, kaki tangga 2 meter dari tembok, tinggi ujung tangga ditanyakan">
+ <rect x="200" y="14" width="70" height="140" fill="#EFE8FF" stroke="#BCA5F5" stroke-width="2"/>
+ <rect x="208" y="24" width="54" height="20" rx="4" fill="#FFE18A"/><text x="235" y="38" text-anchor="middle" font-size="10" font-weight="900" fill="#221C35">SPANDUK</text>
+ <path d="M20 154H290" stroke="#7BC47F" stroke-width="6"/>
+ <path d="M120 152L200 34" stroke="#B07A45" stroke-width="6" stroke-linecap="round"/>
+ <path d="M132 152L208 40" stroke="#B07A45" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+ <text x="140" y="92" font-size="14" font-weight="900" fill="#5B3FA3">6 m</text>
+ <path d="M120 166H200" stroke="#5B3FA3" stroke-width="2"/><text x="160" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#5B3FA3">2 m</text>
+ <text x="282" y="98" font-size="15" font-weight="900" fill="#C2410C">?</text>
+</svg>`;
+const CHEST=st=>`<svg class="chest ${st}" viewBox="0 0 120 104" aria-hidden="true">
+ <ellipse cx="60" cy="97" rx="44" ry="5" fill="#221C35" opacity=".12"/>
+ ${st==='open'?`<g class="coins"><circle cx="44" cy="44" r="9" fill="#FFD54A" stroke="#C99A1E" stroke-width="2"/><circle cx="62" cy="38" r="9" fill="#FFD54A" stroke="#C99A1E" stroke-width="2"/><circle cx="79" cy="45" r="9" fill="#8BC5F5" stroke="#4A90C8" stroke-width="2"/><path d="M61 14l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#F5A3C7"/></g>`:''}
+ <rect x="18" y="52" width="84" height="42" rx="6" fill="#B07A45" stroke="#7A4E25" stroke-width="3"/>
+ <rect x="18" y="64" width="84" height="7" fill="#E6B93A"/>
+ <g class="lid" ${st==='open'?'transform="rotate(-32 18 54)"':''}><path d="M16 54 Q16 26 60 26 Q104 26 104 54 Z" fill="#C68A4E" stroke="#7A4E25" stroke-width="3"/><path d="M58 26v28" stroke="#E6B93A" stroke-width="6"/></g>
+ <rect x="52" y="58" width="16" height="20" rx="3" fill="#E6B93A" stroke="#C99A1E" stroke-width="2"/>
+ ${st==='locked'?'<g><rect x="47" y="60" width="26" height="22" rx="4" fill="#6E6787"/><path d="M52 60v-7a8 8 0 0 1 16 0v7" stroke="#6E6787" stroke-width="4" fill="none"/></g>':''}
+</svg>`;
+Object.assign(ICO,{
+ forest:`<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="21" y="30" width="6" height="12" rx="2" fill="#8B5E3C"/><circle cx="24" cy="20" r="13" fill="#5FAE63"/><circle cx="14" cy="27" r="8" fill="#7BC47F"/><circle cx="34" cy="26" r="8" fill="#4F9E53"/><path d="M19 20l3 4 6-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+ game:`<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="15" width="38" height="22" rx="11" fill="#8061C9"/><path d="M15 21v10M10 26h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="23" r="3" fill="#FFE18A"/><circle cx="37" cy="29" r="3" fill="#8BC5F5"/></svg>`,
+ earth:`<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#8BC5F5"/><path d="M14 16q6 2 6 8t6 6q2 6-2 10M30 9q-2 6 4 8t8 4" stroke="#5FAE63" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+ medal:`<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4h7l3 14h-7zM32 4h-7l-3 14h7z" fill="#8061C9"/><circle cx="24" cy="30" r="13" fill="#FFE18A" stroke="#C99A1E" stroke-width="3"/><path d="M24 22l2.5 5.5 6 .5-4.5 4 1.4 5.8L24 34.8l-5.4 3 1.4-5.8-4.5-4 6-.5z" fill="#E6B93A"/></svg>`,
+ chestIco:`<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="22" width="34" height="18" rx="3" fill="#B07A45"/><path d="M6 23q0-12 18-12t18 12z" fill="#C68A4E"/><rect x="7" y="27" width="34" height="3" fill="#E6B93A"/><rect x="21" y="25" width="6" height="8" rx="1.5" fill="#E6B93A"/></svg>`
+});
+Object.assign(NAVI,{
+ hutan:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l6 9h-3l4 6H5l4-6H6z"/><path d="M12 18v3"/></svg>`,
+ tantangan:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/></svg>`,
+ misi:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M3 11q0-6 9-6t9 6M3 14h18M11 13h2v3h-2z"/></svg>`,
+ prestasi:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M8 3h3l1 5M16 3h-3l-1 5M12 11.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z"/></svg>`
+});
 /* ================= Perayaan ================= */
 function celebrate(){
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -606,15 +789,185 @@ const examQText=q=>q.type==='in'?`Sederhanakan ${problemPlain(q.q)}`:strip(q.q);
 const examCorrect=(q,a)=>q.type==='in'?(a?check(a,q.q).ok:false):a===q.correct;
 const kategori=n=>n>=90?'Sangat baik':n>=70?'Baik (tuntas)':n>=50?'Cukup':'Perlu belajar lagi';
 
+/* ================= Hutan Pengetahuan: 4 pos materi ================= */
+LESSON[0].say='Halo, aku KAKA si penjelajah akar! Ubin Pak Budi menyimpan teka-teki. Yuk, kita pecahkan bersama.';
+const LESSON_M1=[
+ {kind:'text',title:'Gembok Angka di Gerbang Hutan',tag:'Cerita',tone:'t-kun',say:'Gerbang hutan terkunci! Tulisannya: “Bilangan apa yang jika dikali dirinya sendiri hasilnya 49?”',ill:illDots(),html:'<p>Untuk membuka gembok, KAKA harus mencari bilangan yang <b>dikuadratkan</b> menghasilkan 49.</p>',mx:`? × ? = 49`},
+ {kind:'text',title:'Akar adalah kebalikan kuadrat',tag:'Konsep',tone:'t-lav',html:'<p>3 × 3 = 9, jadi <b>akar dari 9</b> adalah 3. Akar membalik kuadrat.</p>',mx:`3² = 9 → ${R(9)} = ${H(3)}`},
+ {kind:'text',title:'Bentuk akar',tag:'Konsep',tone:'t-biru',html:'<p>Kalau hasilnya tidak bulat, misalnya √2 ≈ 1,414…, kita biarkan dalam <b>bentuk akar</b>.</p>',mx:`${R(2)} ≈ 1,414…`},
+ {kind:'text',title:'Akar sebagai pangkat pecahan',tag:'Konsep',tone:'t-lav',html:'<p>Bentuk akar bisa ditulis sebagai pangkat setengah.</p>',mx:`${R('a')} = a<sup>1/2</sup>`},
+ {kind:'worked',title:'Contoh: membuka gembok',problem:`Tentukan ${R(49)}`,steps:[
+   {mx:`${R(49)} = ?`,why:'Cari bilangan yang jika dikali dirinya sendiri hasilnya 49.'},
+   {mx:`7 × 7 = ${H(49)}`,why:'Coba 7: ternyata 7 × 7 = 49.'},
+   {mx:`${R(49)} = ${H(7)}`,why:'Gembok terbuka! Akar dari 49 adalah 7.'}]},
+ {kind:'faded',title:'Coba kamu',problem:'Manakah yang termasuk bentuk akar (hasilnya tidak bulat)?',given:[],parts:[
+   {ask:'Pilih satu:',options:[R(16),R(7),R(25),R(36)],correct:1,ok:`Tepat! ${R(7)} ≈ 2,646…, tidak bulat, jadi tetap ditulis bentuk akar.`,no:['√16 = 4, hasilnya bulat.','','√25 = 5, hasilnya bulat.','√36 = 6, hasilnya bulat.']}]},
+ {kind:'faded',title:'Satu lagi',problem:'25<sup>1/2</sup> = …',given:[],parts:[
+   {ask:'Pilih jawabanmu:',options:['5','12,5','25','50'],correct:0,ok:'Benar! 25<sup>1/2</sup> = √25 = 5.',no:['','Pangkat 1/2 bukan dibagi 2. 25<sup>1/2</sup> = √25.','Pangkat 1/2 berarti akar, jadi hasilnya √25.','Pangkat 1/2 berarti akar, bukan dikali 2.']}]},
+ {kind:'pattern',title:'Yang KAKA pelajari',points:['Akar adalah kebalikan dari kuadrat.','√n = k artinya k × k = n.','Jika tidak bulat, tulis dalam bentuk akar.','√a sama dengan a pangkat 1/2.']},
+ {kind:'reflect',title:'Refleksi'}
+];
+const LESSON_M3=[
+ {kind:'text',title:'Keranjang Buah KAKA',tag:'Cerita',tone:'t-kun',say:'KAKA memetik buah √3 di dua pohon. Pohon pertama 2√3, pohon kedua 5√3. Berapa semuanya?',html:'<p>Buahnya sejenis (sama-sama √3), jadi bisa dijumlahkan seperti menghitung buah.</p>',mx:`2${R(3)} + 5${R(3)} = ?`},
+ {kind:'text',title:'Akar sejenis',tag:'Konsep',tone:'t-lav',html:'<p>Akar <b>sejenis</b> punya angka di dalam akar yang sama. Jumlahkan angka di depannya saja.</p>',mx:`a${R('c')} + b${R('c')} = (a + b)${R('c')}`},
+ {kind:'text',title:'Hati-hati!',tag:'Konsep',tone:'t-biru',html:'<p>Akar yang <b>tidak sejenis</b> tidak boleh digabung. √9 + √16 = 3 + 4 = 7, bukan √25 = 5.</p>',mx:`${R('a')} + ${R('b')} ≠ ${R('a + b')}`},
+ {kind:'worked',title:'Contoh 1',problem:`Hitung 2${R(3)} + 5${R(3)}`,steps:[
+   {mx:`2${R(3)} + 5${R(3)}`,why:'Keduanya sejenis karena sama-sama √3.'},
+   {mx:`= (${H('2 + 5')})${R(3)}`,why:'Jumlahkan angka di depan akar.'},
+   {mx:`= ${H(7)}${R(3)}`,why:'2 + 5 = 7. Angka di dalam akar tetap.'}]},
+ {kind:'worked',title:'Contoh 2',problem:`Hitung ${R(12)} + ${R(27)}`,steps:[
+   {mx:`${R(12)} + ${R(27)} = ${H(2+R(3))} + ${H(3+R(3))}`,why:'Sederhanakan dulu: √12 = 2√3 dan √27 = 3√3.'},
+   {mx:`= (2 + 3)${R(3)}`,why:'Sekarang keduanya sejenis.'},
+   {mx:`= ${H(5)}${R(3)}`,why:'2 + 3 = 5.'}]},
+ {kind:'faded',title:'Coba kamu',problem:`Hitung ${R(50)} − ${R(8)}`,given:[`${R(50)} − ${R(8)} = 5${R(2)} − 2${R(2)}`],parts:[
+   {ask:'Hasilnya …',options:[`3${R(2)}`,R(42),`7${R(2)}`,'3'],correct:0,ok:`Tepat! (5 − 2)${R(2)} = 3${R(2)}.`,no:['','Jangan kurangkan angka di dalam akar. Sederhanakan dulu, lalu kurangkan angka di depan.','Ini pengurangan, bukan penjumlahan.','√2 tidak hilang. Hasilnya 3√2.']}]},
+ {kind:'faded',title:'Bisa digabung?',problem:`2${R(3)} + ${R(5)} = …`,given:[],parts:[
+   {ask:'Pilih jawabanmu:',options:['Tidak bisa digabung',`3${R(8)}`,`2${R(8)}`,`3${R(3)}`],correct:0,ok:'Benar! √3 dan √5 tidak sejenis, jadi tetap ditulis 2√3 + √5.',no:['','Angka di dalam akar tidak boleh dijumlahkan.','Angka di dalam akar tidak boleh dijumlahkan.','√5 bukan √3, jadi tidak sejenis.']}]},
+ {kind:'pattern',title:'Pola penjumlahan',points:['Sederhanakan setiap bentuk akar dulu.','Kelompokkan yang sejenis (angka di dalam akar sama).','Jumlahkan atau kurangkan angka di depannya.','Yang tidak sejenis tetap ditulis terpisah.']},
+ {kind:'reflect',title:'Refleksi'}
+];
+const LESSON_M4=[
+ {kind:'text',title:'Kebun Persegi Panjang',tag:'Cerita',tone:'t-kun',say:'KAKA membuat kebun dengan panjang 3√2 m dan lebar √8 m. Berapa luasnya?',ill:illGarden(),html:'<p>Luas = panjang × lebar. Untuk menghitungnya, kita perlu perkalian bentuk akar.</p>',mx:`3${R(2)} × ${R(8)} = ?`},
+ {kind:'text',title:'Mengalikan akar',tag:'Konsep',tone:'t-lav',html:'<p>Dua akar yang dikalikan boleh digabung dalam satu akar.</p>',mx:`${R('a')} × ${R('b')} = ${R('a × b')}`},
+ {kind:'text',title:'Luar dengan luar, dalam dengan dalam',tag:'Konsep',tone:'t-biru',html:'<p>Kalikan angka di luar akar dengan di luar, angka di dalam akar dengan di dalam.</p>',mx:`a${R('b')} × c${R('d')} = ac${R('bd')}`},
+ {kind:'text',title:'Membagi akar',tag:'Konsep',tone:'t-lav',html:'<p>Pembagian juga boleh digabung dalam satu akar.</p>',mx:`${R('a')} ÷ ${R('b')} = ${R('a ÷ b')}`},
+ {kind:'worked',title:'Contoh 1',problem:`Hitung ${R(3)} × ${R(12)}`,steps:[
+   {mx:`${R(3)} × ${R(12)} = ${R(H('3 × 12'))}`,why:'Gabungkan dalam satu akar.'},
+   {mx:`= ${R(36)}`,why:'3 × 12 = 36.'},
+   {mx:`= ${H(6)}`,why:'36 kuadrat sempurna, √36 = 6.'}]},
+ {kind:'worked',title:'Contoh 2: luas kebun',problem:`Hitung 3${R(2)} × ${R(8)}`,steps:[
+   {mx:`3${R(2)} × ${R(8)} = 3${R(H('2 × 8'))}`,why:'Angka luar 3 tetap, angka dalam dikalikan.'},
+   {mx:`= 3${R(16)} = 3 × 4`,why:'√16 = 4.'},
+   {mx:`= ${H(12)} m²`,why:'Luas kebun KAKA 12 m².'}]},
+ {kind:'faded',title:'Coba kamu',problem:`Hitung ${R(48)} ÷ ${R(3)}`,given:[`${R(48)} ÷ ${R(3)} = ${R('48 ÷ 3')} = ${R(16)}`],parts:[
+   {ask:'Hasilnya …',options:['4','16',R(45),'2'],correct:0,ok:'Tepat! √16 = 4.',no:['','16 masih di dalam akar. √16 = 4.','Ini pembagian, bukan pengurangan.','√16 = 4, karena 4 × 4 = 16.']}]},
+ {kind:'faded',title:'Satu lagi',problem:`Hitung 2${R(3)} × 4${R(6)}`,given:[`= (2 × 4)${R('3 × 6')} = 8${R(18)}`],parts:[
+   {ask:'Bentuk paling sederhananya …',options:[`24${R(2)}`,`8${R(18)}`,`6${R(18)}`,`48${R(2)}`],correct:0,ok:`Benar! 8√18 = 8 × 3√2 = 24√2.`,no:['','Nilainya benar, tetapi 18 masih punya faktor 9. Sederhanakan lagi.','2 × 4 = 8, bukan 6.','√18 = 3√2, jadi 8 × 3 = 24.']}]},
+ {kind:'pattern',title:'Pola perkalian dan pembagian',points:['Kalikan atau bagi angka di luar akar.','Kalikan atau bagi angka di dalam akar.','Sederhanakan hasilnya.']},
+ {kind:'reflect',title:'Refleksi'}
+];
+const LESSONS={m1:LESSON_M1,m2:LESSON,m3:LESSON_M3,m4:LESSON_M4};
+const MOD_ORDER=['m1','m2','m3','m4'];
+const MODS={
+ m1:{title:'Mengenal Bentuk Akar',emoji:'🌱',tone:'t-biru',desc:'Gerbang hutan bergembok angka'},
+ m2:{title:'Menyederhanakan Bentuk Akar',emoji:'🍃',tone:'t-lav',desc:'Teka-teki ubin Pak Budi'},
+ m3:{title:'Penjumlahan dan Pengurangan',emoji:'🍎',tone:'t-kun',desc:'Keranjang buah KAKA'},
+ m4:{title:'Perkalian dan Pembagian',emoji:'🌻',tone:'t-cream',desc:'Kebun persegi panjang'}
+};
+function modProg(u,m){ const l=(u&&u.lessons)||{}; if(l[m]) return l[m]; return m==='m2'?{li:(u&&u.li)||0,done:!!(u&&u.lessonDone)}:{li:0,done:false}; }
+function lp(){ const u=U(); u.lessons=u.lessons||{}; if(!u.lessons[S.mod]) u.lessons[S.mod]=Object.assign({},modProg(u,S.mod)); return u.lessons[S.mod]; }
+const CL=()=>LESSONS[S.mod]||LESSON;
+
+/* ================= Matematika di Sekitar Kita: cerita literasi ================= */
+const STORIES=[
+ {id:'ubin',title:'Ubin dan Kotak Pak Budi',topic:'Panjang sisi persegi dari luasnya',ill:illTileBox,
+  parts:['Pak Budi punya ubin berbentuk persegi. Luas ubin itu {a}.','Ia ingin memasukkan ubin ke dalam kotak. Bagian dalam kotak berbentuk persegi dengan sisi {b}.','<b>Apakah ubin bisa masuk ke dalam kotak?</b>'],
+  chips:{a:'50 cm²',b:'7 cm'},
+  modelQ:'Luas persegi = sisi × sisi. Rumus mana yang tepat untuk mencari sisi ubin?',models:['s = 50 ÷ 4',`s = ${R(50)}`,'s = 50²'],modelOk:1,
+  modelYes:'Luas = sisi × sisi. Jadi, sisi = akar dari luas.',modelNo:'Kita mencari bilangan yang jika dikalikan dengan dirinya sendiri hasilnya 50.',
+  workQ:`Sederhanakan ${R(50)}.`,work:[1,5,2],workOk:`${R(50)} = ${R(H(25)+' × 2')} = 5${R(2)} cm.`,
+  apxQ:`Sisi ubin = 5${R(2)} cm. Kira-kira berapa cm? (${R(2)} kira-kira 1,414)`,apx:['7,07','7,5','25','5,2'],apxOk:0,apxHint:'Hitung 5 × 1,414.',nl:[6,8,Math.sqrt(50)],
+  conclQ:'Sisi ubin kira-kira 7,07 cm. Sisi kotak 7 cm. Apakah ubin bisa masuk ke dalam kotak?',cmp:[['Sisi ubin','7,07 cm'],['Sisi kotak','7 cm']],
+  concl:['Bisa masuk','Tidak bisa masuk'],conclOk:1,conclYes:'Sisi ubin 7,07 cm lebih besar dari 7 cm, jadi tidak bisa masuk. Masuk akal, karena 7 × 7 = 49, hampir 50.',conclNo:'Bandingkan 7,07 cm dan 7 cm. Ubin hanya bisa masuk jika sisinya sama atau lebih kecil.',
+  key:'√50 = 5√2 ≈ 7,07 cm, lebih besar dari 7 cm, jadi ubin tidak bisa masuk.',logQ:['Rumuskan: pilih rumus sisi ubin','Kerjakan: sederhanakan √50','Tafsirkan: nilai 5√2 cm','Kesimpulan: ubin masuk kotak 7 cm?']},
+ {id:'diagonal',title:'Diagonal Sapu Tangan Rina',topic:'Menghitung diagonal persegi',ill:illDiag,
+  parts:['Rina punya sapu tangan berbentuk persegi dengan sisi {a}.','Ia ingin memasukkannya ke kotak pensil yang panjangnya {b}, dengan posisi diagonal.','<b>Apakah diagonal sapu tangan muat di kotak pensil?</b>'],
+  chips:{a:'6 cm',b:'8 cm'},
+  modelQ:'Diagonal membagi persegi menjadi dua segitiga siku-siku. Rumus mana yang tepat?',models:['d = 6 + 6',`d = ${R('6² + 6²')}`,'d = 6 × 6'],modelOk:1,
+  modelYes:'Pakai teorema Pythagoras: d² = 6² + 6², jadi d = √(36 + 36) = √72.',modelNo:'Diagonal adalah sisi miring segitiga siku-siku. Pakai teorema Pythagoras.',
+  workQ:`d = ${R('36 + 36')} = ${R(72)}. Sederhanakan ${R(72)}.`,work:[1,6,2],workOk:`${R(72)} = ${R(H(36)+' × 2')} = 6${R(2)} cm.`,
+  apxQ:`Diagonal = 6${R(2)} cm. Kira-kira berapa cm? (${R(2)} kira-kira 1,414)`,apx:['8,49','7,2','12','36'],apxOk:0,apxHint:'Hitung 6 × 1,414.',nl:[7,9,Math.sqrt(72)],
+  conclQ:'Diagonal kira-kira 8,49 cm. Panjang kotak pensil 8 cm. Apakah muat?',cmp:[['Diagonal','8,49 cm'],['Kotak pensil','8 cm']],
+  concl:['Muat','Tidak muat'],conclOk:1,conclYes:'8,49 cm lebih panjang dari 8 cm, jadi tidak muat. Masuk akal, karena diagonal selalu lebih panjang dari sisinya.',conclNo:'Bandingkan 8,49 cm dengan 8 cm.',
+  key:'d = √72 = 6√2 ≈ 8,49 cm, lebih panjang dari 8 cm, jadi tidak muat.',logQ:['Rumuskan: rumus diagonal persegi','Kerjakan: sederhanakan √72','Tafsirkan: nilai 6√2 cm','Kesimpulan: diagonal muat kotak 8 cm?']},
+ {id:'tangga',title:'Tangga di Balai Desa',topic:'Mengukur jarak dengan teorema Pythagoras',ill:illLadder,
+  parts:['Tangga sepanjang {a} disandarkan ke tembok balai desa.','Kaki tangga berjarak {b} dari tembok. Pak RT ingin memasang spanduk setinggi 5,5 m.','<b>Apakah ujung tangga cukup tinggi?</b>'],
+  chips:{a:'6 m',b:'2 m'},
+  modelQ:'Tangga, tembok, dan tanah membentuk segitiga siku-siku. Rumus tinggi ujung tangga yang tepat?',models:[`t = ${R('6² + 2²')}`,`t = ${R('6² − 2²')}`,'t = 6 − 2'],modelOk:1,
+  modelYes:'Tangga adalah sisi miring, jadi t² = 6² − 2² = 36 − 4 = 32.',modelNo:'Tangga adalah sisi terpanjang (sisi miring). Tinggi = √(miring² − alas²).',
+  workQ:`t = ${R('36 − 4')} = ${R(32)}. Sederhanakan ${R(32)}.`,work:[1,4,2],workOk:`${R(32)} = ${R(H(16)+' × 2')} = 4${R(2)} m.`,
+  apxQ:`Tinggi = 4${R(2)} m. Kira-kira berapa meter? (${R(2)} kira-kira 1,414)`,apx:['5,66','4,2','8','16'],apxOk:0,apxHint:'Hitung 4 × 1,414.',nl:[5,7,Math.sqrt(32)],
+  conclQ:'Ujung tangga kira-kira 5,66 m. Spanduk dipasang setinggi 5,5 m. Apakah cukup?',cmp:[['Tinggi tangga','5,66 m'],['Tinggi spanduk','5,5 m']],
+  concl:['Cukup','Tidak cukup'],conclOk:0,conclYes:'5,66 m lebih tinggi dari 5,5 m, jadi tangga cukup. Masuk akal, karena tingginya lebih pendek dari panjang tangga 6 m.',conclNo:'Bandingkan 5,66 m dengan 5,5 m.',
+  key:'t = √32 = 4√2 ≈ 5,66 m, lebih tinggi dari 5,5 m, jadi cukup.',logQ:['Rumuskan: rumus tinggi tangga','Kerjakan: sederhanakan √32','Tafsirkan: nilai 4√2 m','Kesimpulan: tangga cukup untuk spanduk 5,5 m?']}
+];
+
+/* ================= Tantangan KAKA: pembuat soal pilihan ganda ================= */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function mcq(q,plain,correct,wrongs,why){
+  const opts=[correct]; wrongs.forEach(w=>{ if(w&&!opts.includes(w)&&opts.length<4) opts.push(w); });
+  let extra=2; while(opts.length<4){ const w=String(Number(strip(correct).replace(/[^\d]/g,''))+extra++); if(!opts.includes(w)) opts.push(w); }
+  const sh=shuffle(opts); return {q,plain,options:sh,correct:sh.indexOf(correct),why};
+}
+function genPerfect(){ const k=rnd(2,15),n=k*k; return mcq(`${R(n)} = …`,`√${n}`,String(k),[String(k+1),String(k-1),String(k*2),Number.isInteger(n/2)?String(n/2):''],`${k} × ${k} = ${n}, jadi ${R(n)} = ${k}.`); }
+function genSimp(level){ const q=gen(level); return mcq(`Sederhanakan ${problemHTML(q)}`,`Sederhanakan ${problemPlain(q)}`,CR(q.coef,q.m),[q.coef>1&&q.m!==q.coef?CR(q.m,q.coef):'',`${q.k*q.k*q.c}${R(q.m)}`,CR(q.coef+1,q.m),CR(q.coef,q.m*2)],solution(q)); }
+function genAdd(){ const m=pick([2,3,5,6,7]); let a=rnd(1,7),b=rnd(1,6); const plus=Math.random()<.6; if(!plus&&a<=b){a=b+rnd(1,3);} const r=plus?a+b:a-b, op=plus?'+':'−';
+  return mcq(`${CR(a,m)} ${op} ${CR(b,m)} = …`,`${a}√${m} ${op} ${b}√${m}`,CRs(r,m),plus?[CR(a+b,2*m),CR(a*b,m),R((a+b)*m)]:[CR(a+b,m),CR(a*b,m),R((a-b)*m)],`Akar sejenis: (${a} ${op} ${b})${R(m)} = ${CRs(r,m)}.`); }
+function genMul(){ const m=pick([2,3,5,6]),k=rnd(2,4),a=m,b=m*k*k; return mcq(`${R(a)} × ${R(b)} = …`,`√${a} × √${b}`,String(m*k),[String(a+b),String(m*k*2),String(a*b)],`${R(a)} × ${R(b)} = ${R(a*b)} = ${m*k}.`); }
+function genRat(){ const b=pick([2,3,5,6,7]),t=rnd(1,4),a=b*t; return mcq(`${FR(num(a),R(b))} = …`,`${a}/√${b}`,CR(t,b),[CR(a,b),String(t),R(a)],`Kalikan dengan ${FR(R(b),R(b))}: ${FR(a+R(b),b)} = ${CR(t,b)}.`); }
+const genMix=()=>Math.random()<.5?genPerfect():genSimp('mudah');
+const TF_BANK=[
+ {s:`${R(9)} + ${R(16)} = ${R(25)}`,a:false,why:'√9 + √16 = 3 + 4 = 7, sedangkan √25 = 5.'},
+ {s:`${R(12)} = 2${R(3)}`,a:true,why:'12 = 4 × 3, jadi √12 = 2√3.'},
+ {s:`2${R(18)} sudah bentuk paling sederhana`,a:false,why:'18 = 9 × 2, jadi 2√18 = 6√2.'},
+ {s:`${R(50)} lebih dari 7`,a:true,why:'7 × 7 = 49, dan 50 > 49.'},
+ {s:`${R(4)} × ${R(9)} = ${R(36)}`,a:true,why:'√4 × √9 = 2 × 3 = 6 = √36.'},
+ {s:`3${R(2)} + 2${R(3)} = 5${R(5)}`,a:false,why:'√2 dan √3 tidak sejenis, jadi tidak bisa digabung.'},
+ {s:`5${R(2)} = ${R(50)}`,a:true,why:'5√2 = √(25 × 2) = √50.'},
+ {s:`${R(8)} = 4`,a:false,why:'4 × 4 = 16, bukan 8. √8 = 2√2.'},
+ {s:`${R(49)} = 7`,a:true,why:'7 × 7 = 49.'},
+ {s:`${R(2)} × ${R(2)} = 2`,a:true,why:'√2 × √2 = √4 = 2.'},
+ {s:`${R(45)} = 9${R(5)}`,a:false,why:'45 = 9 × 5, jadi √45 = 3√5 (√9 = 3, bukan 9).'},
+ {s:`${R(48)} ÷ ${R(3)} = 4`,a:true,why:'√48 ÷ √3 = √16 = 4.'},
+ {s:`7${R(3)} − 2${R(3)} = 5${R(3)}`,a:true,why:'Akar sejenis: (7 − 2)√3 = 5√3.'},
+ {s:`${FR(6,R(3))} = 2${R(3)}`,a:true,why:'6/√3 × √3/√3 = 6√3/3 = 2√3.'}
+];
+const GAMES={
+ tebak:{name:'Tangkap Jawaban',em:'🫧',desc:'Tangkap gelembung berisi jawaban yang benar',tone:'t-biru',total:10},
+ cocok:{name:'Cocokkan Pasangan',em:'🔗',desc:'Pasangkan soal dengan jawabannya',tone:'t-lav',total:5},
+ susun:{name:'Susun Langkah',em:'🧩',desc:'Urutkan langkah penyelesaian dengan benar',tone:'t-kun',total:4},
+ bs:{name:'Benar atau Salah?',em:'⚖️',desc:'Tebak apakah pernyataan itu benar',tone:'t-cream',total:10},
+ balap:{name:'Balapan KAKA',em:'🏁',desc:'Bantu KAKA sampai garis finis dalam 60 detik',tone:'t-biru',total:10}
+};
+const GAME_ORDER=['tebak','cocok','susun','bs','balap'];
+
+/* ================= Misi Rahasia KAKA: 5 peti harta ================= */
+const CHESTS=[
+ {name:'Peti Kuadrat Sempurna',gen:genPerfect},
+ {name:'Peti Akar Mudah',gen:()=>genSimp('mudah')},
+ {name:'Peti Akar Sedang',gen:()=>genSimp('sedang')},
+ {name:'Peti Akar Sejenis',gen:genAdd},
+ {name:'Peti Kali dan Bagi',gen:()=>Math.random()<.5?genMul():genRat()}
+];
+
+/* ================= Galeri Prestasi ================= */
+const latihanBenar=uid=>P.log.filter(e=>e.uid===uid&&e.area==='latihan'&&e.ok).length;
+const BADGES=[
+ {id:'jelajah',em:'🌳',name:'Penjelajah Akar',desc:'Selesaikan 4 pos Hutan Pengetahuan',prog:u=>[MOD_ORDER.filter(m=>modProg(u,m).done).length,4]},
+ {id:'teliti',em:'⭐',name:'Bintang Ketelitian',desc:'Kumpulkan 30 bintang',prog:u=>[u.stars||0,30]},
+ {id:'master',em:'🧠',name:'Master Penyederhanaan',desc:'Jawab benar 10 soal Latihan',prog:u=>[latihanBenar(P.current),10]},
+ {id:'juara',em:'🏆',name:'Juara Tantangan KAKA',desc:'Mainkan kelima game Tantangan KAKA',prog:u=>[Object.keys(u.games||{}).length,5]},
+ {id:'harta',em:'💰',name:'Pemburu Harta',desc:'Buka 5 peti Misi Rahasia',prog:u=>[u.chests||0,5]},
+ {id:'cerita',em:'🌏',name:'Penjelajah Cerita',desc:'Selesaikan 3 cerita Matematika di Sekitar Kita',prog:u=>[Object.keys(u.lit||{}).length,3]}
+];
+function showToast(text){ const t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=text; document.body.appendChild(t); setTimeout(()=>t.remove(),4500); }
+function checkBadges(){
+  const u=U(); if(!u) return; u.badges=u.badges||[]; let got=null;
+  BADGES.forEach(b=>{ const [v,t]=b.prog(u); if(v>=t&&!u.badges.includes(b.id)){ u.badges.push(b.id); got=b; logEv('lencana',b.name,'diraih',true); } });
+  if(got){ save(); setTimeout(()=>{ showToast(`🎖️ Lencana baru: ${got.name}!`); celebrate(); },300); }
+}
+function addStars(n){ const u=U(); if(!u||!n) return; u.stars=(u.stars||0)+n; save(); checkBadges(); }
+function starPop(){ const fx=document.getElementById('fx'); if(!fx) return; const s=document.createElement('span'); s.className='starfly'; s.textContent='+1 ⭐'; fx.appendChild(s); setTimeout(()=>s.remove(),1100); }
+
 /* ================= State tampilan ================= */
-const VIEWS=['beranda','belajar','latihan','literasi','kalkulator','pemilik','soal','laporan'];
-const NEED_USER=['belajar','latihan','literasi','soal','laporan'];
-const S={view:'beranda',scr:{},prac:null,lit:null,exam:null,sheet:null,chat:{open:false,msgs:[],busy:false,err:'',draft:'',key:''},sheetTab:'rumus',flip:{},nameDraft:'',codeDraft:'',pdf:null,repSel:null,
+const VIEWS=['beranda','belajar','latihan','literasi','kalkulator','pemilik','soal','laporan','hutan','tantangan','misi','prestasi'];
+const NEED_USER=['belajar','latihan','literasi','soal','laporan','hutan','tantangan','misi','prestasi'];
+const S={view:'beranda',mod:'m2',game:null,misi:null,scr:{},prac:null,lit:null,exam:null,sheet:null,chat:{open:false,msgs:[],busy:false,err:'',draft:'',key:''},sheetTab:'rumus',flip:{},nameDraft:'',codeDraft:'',pdf:null,repSel:null,
   sq:{from:1,to:20,one:''},
   calc:{tab:'sederhana',s:{a:'1',n:'2',b:'72'},o:{a1:'1',b1:'12',op:'+',a2:'1',b2:'27'},r:{form:'A',a:'6',c:'1',d:'3',b:'3',sign:'−',t:'1',rc:'5'},out:null},
   owner:{unlocked:false,open:{},filter:'',confirmDel:false,pinDraft:'',pinDraft2:'',msg:'',csv:null,src:'online',online:null,key:(()=>{try{return localStorage.getItem('akarku-owner-key')||''}catch(_){return ''}})(),loading:false,onlineErr:'',ai:{provider:'openrouter',key:'',model:'',msg:'',busy:false}}};
 function resetScr(){
-  const L=LESSON[U()?U().li:0];
+  const L=CL()[U()?lp().li:0];
   S.scr={rev:1,part:0,picked:{},done:false,quiz:{i:0,input:'',fb:null,score:0},paas:null,note:''};
   if(L.kind==='text'||L.kind==='pattern') S.scr.done=true;
 }
@@ -624,6 +977,8 @@ window.addEventListener('hashchange',()=>{
   S.view=VIEWS.includes(v)?v:'beranda';
   if(NEED_USER.includes(S.view)&&!P.current) S.view='beranda';
   S.sheet=null; S.pdf=null; S.chat.open=false;
+  if(S.view!=='tantangan'){ stopRace(); S.game=null; }
+  if(S.view!=='misi') S.misi=null;
   if(S.view==='soal'&&S.exam&&S.exam.done) S.exam=null;
   if(S.view==='latihan'&&!S.prac) newPrac('mudah');
   if(S.view==='literasi'&&!S.lit) newLit();
@@ -636,10 +991,10 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 const topbar=(title,prog,ask)=>`<header class="top"><div class="wrap">
   <button class="circ" data-act="home" aria-label="Kembali ke beranda">←</button>
   <h1>${title}</h1>${prog?`<div class="prog"><div class="bar"><i style="width:${prog[0]/prog[1]*100}%"></i></div>${prog[0]}/${prog[1]}</div>`:''}
-  ${ask?`<button class="circ askbtn" data-act="chat" aria-label="Tanya Si Akar">${MASCOT('')}</button>`:''}
+  ${ask?`<button class="circ askbtn" data-act="chat" aria-label="Tanya KAKA">${MASCOT('')}</button>`:''}
 </div></header>`;
 const actions=inner=>`<footer class="actions"><div class="wrap">${inner}</div></footer>`;
-const bnav=()=>`<nav class="bnav" aria-label="Menu utama"><div class="bnav-in">${[['beranda','Beranda'],['belajar','Belajar'],['latihan','Latihan'],['soal','Paket Soal'],['laporan','Laporan']].map(([v,l])=>`<button class="bn ${S.view===v?'on':''}" data-act="nav" data-to="${v}" aria-label="${l}" ${S.view===v?'aria-current="page"':''}>${NAVI[v]}<span>${l}</span></button>`).join('')}</div></nav>`;
+const bnav=()=>`<nav class="bnav" aria-label="Menu utama"><div class="bnav-in">${[['beranda','Beranda'],['hutan','Hutan Pengetahuan'],['tantangan','Tantangan KAKA'],['misi','Misi Rahasia'],['prestasi','Galeri Prestasi']].map(([v,l])=>`<button class="bn ${S.view===v?'on':''}" data-act="nav" data-to="${v}" aria-label="${l}" ${S.view===v?'aria-current="page"':''}>${NAVI[v]}<span>${l}</span></button>`).join('')}</div></nav>`;
 const tools=`<div class="tools"><button class="tool" data-act="sheet" data-tab="rumus">📘 Kartu rumus</button><button class="tool" data-act="sheet" data-tab="tabel">🔢 Tabel kuadrat</button></div>`;
 function keyboard(input){
   const hasRoot=input.includes('√');
@@ -655,7 +1010,7 @@ const fbBox=(ok,msg,title)=>`<div class="fb ${ok?'ok pop':'no'}" role="status"><
 const stepsHTML=st=>`<div class="steps">${st.map((x,i)=>`<div class="step"><span class="no">LANGKAH ${i+1}</span><div class="mx">${x.mx}</div><div class="why">${x.why}</div></div>`).join('')}</div>`;
 
 /* ================= Statistik ================= */
-const AREA={kunjungan:'Kunjungan',contoh:'Belajar',kuis:'Kuis','kuis-selesai':'Nilai kuis',latihan:'Latihan',literasi:'Literasi',refleksi:'Refleksi',kalkulator:'Kalkulator','paket-mulai':'Mulai paket soal',paket:'Paket soal','paket-selesai':'Nilai paket soal',asisten:'Asisten AI'};
+const AREA={kunjungan:'Kunjungan',contoh:'Belajar',kuis:'Kuis','kuis-selesai':'Nilai kuis',latihan:'Latihan',literasi:'Literasi',refleksi:'Refleksi',kalkulator:'Kalkulator','paket-mulai':'Mulai paket soal',paket:'Paket soal','paket-selesai':'Nilai paket soal',asisten:'Asisten AI',game:'Tantangan KAKA',misi:'Misi Rahasia',lencana:'Lencana'};
 function userStats(id,D){
   const ev=D.log.filter(e=>e.uid===id), u=D.users[id];
   const lat=ev.filter(e=>e.area==='latihan'), kuis=ev.filter(e=>e.area==='kuis-selesai');
@@ -672,8 +1027,8 @@ function viewBeranda(){
   if(!P.current){
     return `<section class="welcome"><div class="wrap">
         <div class="wcard"><b>Selamat Datang</b><b>di <mark>AkarKu</mark></b></div>
-        ${MASCOT('').replace('<svg','<svg style="width:150px;height:150px"')}
-        <p style="font-weight:800;text-align:center">Belajar bentuk akar, langkah demi langkah, bersama Si Akar!</p>
+        <div class="welcome-kaka">${MASCOT('float')}</div>
+        <p style="font-weight:800;text-align:center">Halo, aku <b>KAKA</b>! Ayo jelajahi dunia bentuk akar bersamaku.</p>
       </div></section>
       <main><div class="wrap">
       <div class="card">
@@ -682,28 +1037,36 @@ function viewBeranda(){
       </div>
       ${others.length?`<div class="card t-lav"><p class="small"><b>Pernah memakai HP ini?</b> Ketuk namamu:</p><div class="tools">${others.map(([id,u])=>`<button class="tool" data-act="resume" data-id="${id}">${esc(u.name)}${u.code?' · '+esc(u.code):''}</button>`).join('')}</div></div>`:''}
       <div class="note"><span>${SYNC_ON?'Dengan menekan <b>Mulai</b>, nama panggilan, kode siswa, kunjungan, jawaban, dan nilaimu akan tercatat dan dapat dilihat oleh pemilik aplikasi (guru/peneliti) untuk keperluan belajar dan penelitian.':'Jawaban dan nilaimu tersimpan di perangkat ini dan dapat dilihat oleh guru/peneliti.'}</span><button class="linkbtn" data-act="nav" data-to="pemilik">Mode pemilik</button></div>
-    </div></main>${actions(`<button class="btn primary" data-act="start">Mulai belajar →</button>`)}`;
+    </div></main>${actions(`<button class="btn primary" data-act="start">Mulai petualangan →</button>`)}`;
   }
-  const u=U(), D=localD(), s=userStats(P.current,D);
-  const pct=u.lessonDone?'Selesai ✓':(u.li>0?`Layar ${u.li+1} dari ${LESSON.length}`:'Belum dimulai');
+  const u=U(), s=userStats(P.current,localD());
+  const modsDone=MOD_ORDER.filter(m=>modProg(u,m).done).length;
   const best=Math.max(0,...['mudah','sedang','sulit'].map(l=>((u.paket||{})[l]||{}).best||0));
+  const world=(to,tone,ico,title,sub,badge,i)=>`<button class="world ${tone}" data-act="nav" data-to="${to}" style="--d:${i*0.08}s"><span class="wico">${ico}</span><div><b>${title}</b><span>${sub}</span></div><span class="wbadge">${badge}</span></button>`;
   const tile=(to,act,tab,tone,ico,title,sub)=>`<button class="tile ${tone}" data-act="${act}" ${to?`data-to="${to}"`:''} ${tab?`data-tab="${tab}"`:''}>${ICO[ico]}<b>${title}</b><span>${sub}</span><span class="arr">↗</span></button>`;
   return `<main class="has-nav"><div class="wrap">
-    <div class="hello"><div class="avatar">${MASCOT('')}</div><div><b>Hai, ${esc(u.name)}!</b><span class="muted small">Siswa${u.code?' · '+esc(u.code):''}</span></div>
-      <button class="circ" data-act="nav" data-to="laporan" aria-label="Laporan hasil belajar">📊</button></div>
-    <div class="hero">
-      <div><span class="tag">Modul M2</span><h2>Petualangan <mark>Bentuk Akar</mark></h2><p class="small" style="margin-top:4px">Menyederhanakan bentuk akar · ${pct}</p>
-        <button class="btn primary" data-act="nav" data-to="belajar">${u.li>0&&!u.lessonDone?'Lanjutkan':'Mulai'} →</button></div>
-      ${MASCOT('mas')}
+    <div class="hello"><div class="avatar">${MASCOT('')}</div><div><b>Hai, ${esc(u.name)}!</b><span class="muted small">Penjelajah akar${u.code?' · '+esc(u.code):''}</span></div>
+      <button class="starpill" data-act="nav" data-to="prestasi" aria-label="Bintang dan prestasi">⭐ ${u.stars||0}</button></div>
+    <div class="scene-card">${SCENE()}
+      <div class="scene-kaka">${MASCOT('float')}</div>
+      <div class="scene-text"><span class="tag">Petualangan KAKA</span><h2>Jelajahi <mark>Dunia Akar</mark></h2>
+        <button class="btn primary" data-act="nav" data-to="hutan">Mulai jelajah →</button></div>
     </div>
-    <button class="act t-biru" data-act="chat" style="grid-template-columns:72px 1fr auto"><div class="pic" style="width:72px;height:72px">${MASCOT('')}</div><div><b class="title">Tanya Si Akar 💬</b><span class="unit">Bingung? Si Akar membimbingmu berpikir langkah demi langkah, tanpa langsung memberi jawaban.</span></div><span class="go">↗</span></button>
-    <div class="sec"><h3>Aktivitasmu</h3><button class="linkbtn" data-act="nav" data-to="laporan" style="min-height:auto">Lihat laporan</button></div>
-    <button class="act t-lav" data-act="nav" data-to="latihan"><div class="pic">${ICO.pencil}</div><div><b class="title">Latihan Soal</b><span class="big">${s.latB}</span> <span class="unit">benar dari ${s.latN} soal</span></div><span class="go">↗</span></button>
-    <button class="act t-kun" data-act="nav" data-to="soal"><div class="pic">${ICO.trophy}</div><div><b class="title">Paket Soal</b><span class="big">${best||'–'}</span> <span class="unit">nilai terbaik</span></div><span class="go">↗</span></button>
-    <div class="sec"><h3>Jelajahi</h3></div>
+    <div class="sec"><h3>Dunia KAKA</h3></div>
+    <div class="worlds">
+      ${world('hutan','t-lav',ICO.forest,'Hutan Pengetahuan','Materi dalam cerita dan contoh interaktif',`${modsDone}/4`,0)}
+      ${world('tantangan','t-kun',ICO.game,'Tantangan KAKA','5 mini game, kumpulkan bintang',`⭐ ${u.stars||0}`,1)}
+      ${world('misi','t-biru',ICO.chestIco,'Misi Rahasia KAKA','Selesaikan misi, buka peti harta',`${u.chests||0}/5`,2)}
+      ${world('literasi','t-cream',ICO.earth,'Matematika di Sekitar Kita','Cerita bentuk akar di kehidupan nyata',`${Object.keys(u.lit||{}).length}/3`,3)}
+      ${world('prestasi','t-lav',ICO.medal,'Galeri Prestasi','Lencana dan bintangmu',`${(u.badges||[]).length}/${BADGES.length}`,4)}
+    </div>
+    <button class="act t-biru" data-act="chat" style="grid-template-columns:72px 1fr auto"><div class="pic" style="width:72px;height:72px">${MASCOT('')}</div><div><b class="title">Tanya KAKA 💬</b><span class="unit">Bingung? KAKA membimbingmu berpikir langkah demi langkah, tanpa langsung memberi jawaban.</span></div><span class="go">↗</span></button>
+    <div class="sec"><h3>Latihan dan Alat Bantu</h3><button class="linkbtn" data-act="nav" data-to="laporan" style="min-height:auto">Lihat laporan</button></div>
     <div class="tiles">
-      ${tile('literasi','nav','','t-biru','story','Pojok Literasi',u.litDone?'Selesai ✓':'Cerita ubin dan kotak')}
+      ${tile('latihan','nav','','t-lav','pencil','Latihan Soal',s.latN?`${s.latB} benar dari ${s.latN}`:'Mudah · Sedang · Sulit')}
+      ${tile('soal','nav','','t-kun','trophy','Paket Soal',best?`Nilai terbaik ${best}`:'10 soal, ada nilai')}
       ${tile('kalkulator','nav','','t-cream','calc','Kalkulator Akar','Hitung dengan langkahnya')}
+      ${tile('laporan','nav','','t-biru','chart','Laporan','Grafik nilai dan PDF')}
       ${tile('','sheet','rumus','t-kun','cards','Kartu Rumus','Flashcard warna-warni')}
       ${tile('','sheet','tabel','t-lav','grid','Tabel Kuadrat','Pilih angkamu sendiri')}
     </div>
@@ -714,10 +1077,10 @@ function viewBeranda(){
 
 /* ================= Belajar ================= */
 function viewBelajar(){
-  const u=U(), L=LESSON[u.li], s=S.scr; let body='', bar='';
-  const nav=(canNext,label='Lanjut →')=>`<div class="row"><button class="btn ghost" data-act="prev" ${u.li===0?'disabled':''}>← Kembali</button><button class="btn primary" data-act="next" ${canNext?'':'disabled'}>${label}</button></div>`;
+  const u=U(), L=CL()[lp().li], s=S.scr; let body='', bar='';
+  const nav=(canNext,label='Lanjut →')=>`<div class="row"><button class="btn ghost" data-act="prev" ${lp().li===0?'disabled':''}>← Kembali</button><button class="btn primary" data-act="next" ${canNext?'':'disabled'}>${label}</button></div>`;
   if(L.kind==='text'){
-    body=`${L.tag?`<span class="tag">${L.tag}</span>`:''}<h2>${L.title}</h2><div class="card ${L.tone||''}">${L.ill||''}${L.html}<div class="mx center">${L.mx}</div></div>${L.tip?`<p class="muted small">${L.tip}</p>`:''}`;
+    body=`${L.tag?`<span class="tag">${L.tag}</span>`:''}<h2>${L.title}</h2>${L.say?`<div class="say">${MASCOT('float')}<p class="bubble">${L.say}</p></div>`:''}<div class="card ${L.tone||''}">${L.ill||''}${L.html}<div class="mx center">${L.mx}</div></div>${L.tip?`<p class="muted small">${L.tip}</p>`:''}`;
     bar=nav(true);
   } else if(L.kind==='worked'){
     const st=L.steps.map((x,i)=>i<s.rev?`<div class="step ${i<s.rev-1?'past':''}"><div class="mx">${x.mx}</div><div class="why">${x.why}</div></div>`:'').join('');
@@ -740,7 +1103,7 @@ function viewBelajar(){
     body=`<span class="tag">Jelaskan</span><h2>${L.title}</h2><div class="card"><p>${L.q}</p><div class="opts">${opts}</div>${pk!==undefined?fbBox(pk===L.correct,L.fb,pk===L.correct?'Tepat!':'Perhatikan'):''}</div>`;
     bar=nav(s.done);
   } else if(L.kind==='pattern'){
-    body=`<span class="tag">Ringkasan</span><h2>${L.title}</h2><div class="card t-kun" style="flex-direction:row;align-items:center;gap:12px"><ol class="pola" style="flex:1">${L.points.map(x=>`<li>${x}</li>`).join('')}</ol>${MASCOT('').replace('<svg','<svg style="width:84px;height:84px;flex:0 0 84px"')}</div><p class="muted small">Pola ini berlaku untuk semua soal menyederhanakan bentuk akar.</p>`;
+    body=`<span class="tag">Ringkasan</span><h2>${L.title}</h2><div class="card t-kun" style="flex-direction:row;align-items:center;gap:12px"><ol class="pola" style="flex:1">${L.points.map(x=>`<li>${x}</li>`).join('')}</ol>${MASCOT('','width:84px;height:84px;flex:0 0 84px')}</div><p class="muted small">Pola ini berlaku untuk semua soal menyederhanakan bentuk akar.</p>`;
     bar=nav(true);
   } else if(L.kind==='context'){
     const pk=s.picked[0];
@@ -752,7 +1115,7 @@ function viewBelajar(){
   } else if(L.kind==='quiz'){
     const z=s.quiz;
     if(z.i>=QUIZ.length){
-      body=`<span class="tag">Kuis modul</span><div class="card t-lav" style="align-items:center;text-align:center">${MASCOT('').replace('<svg','<svg style="width:110px;height:110px"')}<div class="score">${z.score}/5</div><p><b>${z.score>=4?'Hebat! Kamu sudah tuntas.':'Belum tuntas (perlu minimal 4 benar).'}</b></p><p class="small muted">${z.score>=4?'Lanjutkan ke refleksi.':'Coba ulangi contoh, lalu kerjakan Latihan.'}</p></div>`;
+      body=`<span class="tag">Kuis modul</span><div class="card t-lav" style="align-items:center;text-align:center">${MASCOT('','width:110px;height:110px')}<div class="score">${z.score}/5</div><p><b>${z.score>=4?'Hebat! Kamu sudah tuntas.':'Belum tuntas (perlu minimal 4 benar).'}</b></p><p class="small muted">${z.score>=4?'Lanjutkan ke refleksi.':'Coba ulangi contoh, lalu kerjakan Latihan.'}</p></div>`;
       bar=`<div class="row"><button class="btn ghost" data-act="quizRetry">↺ Ulangi kuis</button><button class="btn primary" data-act="next">Lanjut →</button></div>`;
     } else {
       const q=QUIZ[z.i];
@@ -766,7 +1129,7 @@ function viewBelajar(){
     bar=`<button class="btn primary" data-act="finish" ${s.paas?'':'disabled'}>Simpan dan selesai</button>`;
   }
   const showTools=!['quiz','reflect'].includes(L.kind);
-  return topbar('Menyederhanakan',[u.li+1,LESSON.length],showTools)+`<main><div class="wrap">${body}</div></main>`+actions((showTools?tools:'')+bar);
+  return topbar(MODS[S.mod].title,[lp().li+1,CL().length],showTools)+`<main><div class="wrap">${body}</div></main>`+actions((showTools?tools:'')+bar);
 }
 
 /* ================= Latihan ================= */
@@ -792,40 +1155,51 @@ function viewLatihan(){
   return topbar('Latihan Soal',null,true)+`<main><div class="wrap">${body}</div></main>`+actions(bar);
 }
 
-/* ================= Pojok Literasi ================= */
-function newLit(){ S.lit={step:1,tapped:[],model:null,input:'',fb:null,approx:null,concl:null}; }
+/* ================= Matematika di Sekitar Kita (Pojok Literasi) ================= */
+function newLit(story){ S.lit={story:story||null,step:1,tapped:[],model:null,input:'',fb:null,approx:null,concl:null}; }
+const curStory=()=>STORIES.find(x=>x.id===(S.lit&&S.lit.story));
 function viewLiterasi(){
-  const t=S.lit;
-  const chip=(id,txt)=>t.step===1?`<button class="chip ${t.tapped.includes(id)?'on':''}" data-act="tap" data-id="${id}" aria-pressed="${t.tapped.includes(id)}">${txt}</button>`:`<b>${txt}</b>`;
+  const t=S.lit, u=U();
+  if(!t.story){
+    const cards=STORIES.map((st,i)=>`<button class="world ${['t-kun','t-biru','t-lav'][i%3]}" data-act="story" data-id="${st.id}" style="--d:${i*0.08}s"><span class="wico">${ICO.earth}</span><div><b>${st.title}</b><span>${st.topic}</span></div><span class="wbadge">${(u.lit||{})[st.id]?'✓':'⭐ 3'}</span></button>`).join('');
+    return topbar('Matematika di Sekitar Kita')+`<main class="has-nav"><div class="wrap">
+      <div class="say">${MASCOT('float')}<p class="bubble">Bentuk akar ada di sekitar kita! Pilih satu cerita, lalu selesaikan dengan langkah <b>Rumuskan → Kerjakan → Tafsirkan</b>.</p></div>
+      <div class="worlds">${cards}</div>
+    </div></main>${bnav()}`;
+  }
+  const st=curStory();
+  const chip=(id)=>t.step===1?`<button class="chip ${t.tapped.includes(id)?'on':''}" data-act="tap" data-id="${id}" aria-pressed="${t.tapped.includes(id)}">${st.chips[id]}</button>`:`<b>${st.chips[id]}</b>`;
+  const text=st.parts.map(p=>`<p class="stim">${p.replace(/\{(\w)\}/g,(m,k)=>chip(k))}</p>`).join('');
   const cyc=['Rumuskan','Kerjakan','Tafsirkan'].map((n,i)=>`<span class="${t.step>i+1?'done':t.step===i+1?'on':''}">${t.step>i+1?'✓ ':''}${i+1}. ${n}</span>`).join('');
   let body=`<div class="cycle" aria-label="Siklus literasi">${cyc}</div>
-   <div class="card t-kun"><span class="tag">Cerita · Kehidupan sehari-hari</span>${illTileBox()}<p class="stim">Pak Budi punya ubin berbentuk persegi. Luas ubin itu ${chip('a','50 cm²')}.</p><p class="stim">Ia ingin memasukkan ubin ke dalam kotak. Bagian dalam kotak berbentuk persegi dengan sisi ${chip('b','7 cm')}.</p><p class="stim"><b>Apakah ubin bisa masuk ke dalam kotak?</b></p></div>`;
+   <div class="card t-kun"><span class="tag">${st.title}</span>${st.ill()}${text}</div>`;
   let bar='';
   if(t.step===1){
-    const models=['s = 50 ÷ 4',`s = ${R(50)}`,'s = 50²'], both=t.tapped.length===2;
-    body+=`<div class="card"><p><b>Langkah 1 · Rumuskan</b></p><p class="small">Ketuk dua ukuran yang penting pada cerita di atas.</p>
-      ${both?`<p class="small">Luas persegi = sisi × sisi. Rumus mana yang tepat untuk mencari sisi ubin?</p><div class="opts">${models.map((m,i)=>`<button class="opt ${t.model===i?(i===1?'sel-ok':'sel-no'):''}" data-act="model" data-o="${i}" ${t.model===1?'disabled':''}>${m}</button>`).join('')}</div>`:''}
-      ${t.model!==null?(t.model===1?fbBox(true,'Luas = sisi × sisi. Jadi, sisi = akar dari luas.'):fbBox(false,'Kita mencari bilangan yang jika dikalikan dengan dirinya sendiri hasilnya 50. Itu artinya akar dari 50.')):''}</div>`;
-    bar=`<button class="btn primary" data-act="litNext" ${t.model===1?'':'disabled'}>Lanjut ke Kerjakan →</button>`;
+    const both=t.tapped.length===Object.keys(st.chips).length;
+    body+=`<div class="card"><p><b>Langkah 1 · Rumuskan</b></p><p class="small">Ketuk ukuran-ukuran yang penting pada cerita di atas.</p>
+      ${both?`<p class="small">${st.modelQ}</p><div class="opts">${st.models.map((m,i)=>`<button class="opt ${t.model===i?(i===st.modelOk?'sel-ok':'sel-no'):''}" data-act="model" data-o="${i}" ${t.model===st.modelOk?'disabled':''}>${m}</button>`).join('')}</div>`:''}
+      ${t.model!==null?(t.model===st.modelOk?fbBox(true,st.modelYes):fbBox(false,st.modelNo)):''}</div>`;
+    bar=`<button class="btn primary" data-act="litNext" ${t.model===st.modelOk?'':'disabled'}>Lanjut ke Kerjakan →</button>`;
   } else if(t.step===2){
-    body+=`<div class="card"><p><b>Langkah 2 · Kerjakan</b></p><p class="small">Sederhanakan ${R(50)}.</p></div>${ansBox(t.input)}${t.fb?fbBox(t.fb.ok,t.fb.msg):''}`;
+    body+=`<div class="card"><p><b>Langkah 2 · Kerjakan</b></p><p class="small">${st.workQ}</p></div>${ansBox(t.input)}${t.fb?fbBox(t.fb.ok,t.fb.msg):''}`;
     bar=t.fb&&t.fb.ok?`<button class="btn primary" data-act="litNext">Lanjut ke Tafsirkan →</button>`:`${keyboard(t.input)}<button class="btn primary" data-act="litCheck" ${t.input?'':'disabled'}>Periksa</button>`;
   } else if(t.step===3){
-    const ap=[['7,07',true],['7,5',false],['25',false],['5,2',false]], pos=(Math.sqrt(50)-6)/2*100;
-    body+=`<div class="card"><p><b>Langkah 3 · Tafsirkan</b></p><p class="small">Sisi ubin = 5${R(2)} cm. Kira-kira berapa cm? (${R(2)} kira-kira 1,414)</p>
-      <div class="opts">${ap.map((a,i)=>`<button class="opt ${t.approx===i?(a[1]?'sel-ok':'sel-no'):''}" data-act="approx" data-o="${i}" ${t.approx===0?'disabled':''}>${a[0]} cm</button>`).join('')}</div>
-      ${t.approx!==null&&t.approx!==0?fbBox(false,'Hitung 5 × 1,414.'):''}
-      ${t.approx===0?`<div class="nl" aria-label="Garis bilangan: 5√2 sekitar 7,07, sedikit di kanan 7"><div class="line"></div>
-        ${[6,7,8].map(n=>{const x=(n-6)/2*100;return `<div class="tick" style="left:calc(${x}% - 1px)"></div><div class="lbl" style="left:${x}%">${n}</div>`}).join('')}
-        <div class="dot" style="left:${pos}%"></div><div class="dl" style="left:${pos}%">≈ ${approx(Math.sqrt(50))}</div></div>`:''}</div>`;
-    if(t.approx===0) body+=`<div class="card"><p class="small"><b>Kesimpulan:</b> sisi ubin kira-kira 7,07 cm. Sisi kotak 7 cm. Apakah ubin bisa masuk ke dalam kotak?</p><div class="cmp"><span>Sisi ubin</span><b>7,07 cm</b><span>Sisi kotak</span><b>7 cm</b></div><div class="opts">${['Bisa masuk','Tidak bisa masuk'].map((c,i)=>`<button class="opt ${t.concl===i?(i===1?'sel-ok':'sel-no'):''}" data-act="concl" data-o="${i}" ${t.concl===1?'disabled':''}>${c}</button>`).join('')}</div>
-      ${t.concl===1?fbBox(true,'Sisi ubin 7,07 cm lebih besar dari sisi kotak 7 cm. Jadi, ubin tidak bisa masuk. Hasil ini masuk akal, karena 7 × 7 = 49, hampir sama dengan 50.','Tepat, dan masuk akal!'):t.concl===0?fbBox(false,'Bandingkan 7,07 cm dan 7 cm. Ubin hanya bisa masuk jika sisinya sama atau lebih kecil dari sisi kotak.'):''}</div>`;
-    bar=`<button class="btn primary" data-act="litDone" ${t.concl===1?'':'disabled'}>Selesai</button>`;
+    const [lo,hi,val]=st.nl, pos=(val-lo)/(hi-lo)*100, ok=t.approx===st.apxOk;
+    body+=`<div class="card"><p><b>Langkah 3 · Tafsirkan</b></p><p class="small">${st.apxQ}</p>
+      <div class="opts">${st.apx.map((a,i)=>`<button class="opt ${t.approx===i?(i===st.apxOk?'sel-ok':'sel-no'):''}" data-act="approx" data-o="${i}" ${ok?'disabled':''}>${a}</button>`).join('')}</div>
+      ${t.approx!==null&&!ok?fbBox(false,st.apxHint):''}
+      ${ok?`<div class="nl" aria-label="Garis bilangan: nilainya sekitar ${approx(val)}"><div class="line"></div>
+        ${[lo,(lo+hi)/2,hi].map(n=>{const x=(n-lo)/(hi-lo)*100;return `<div class="tick" style="left:calc(${x}% - 1px)"></div><div class="lbl" style="left:${x}%">${n}</div>`}).join('')}
+        <div class="dot" style="left:${pos}%"></div><div class="dl" style="left:${pos}%">≈ ${approx(val)}</div></div>`:''}</div>`;
+    if(ok) body+=`<div class="card"><p class="small"><b>Kesimpulan:</b> ${st.conclQ}</p><div class="cmp">${st.cmp.map(c=>`<span>${c[0]}</span><b>${c[1]}</b>`).join('')}</div><div class="opts">${st.concl.map((c,i)=>`<button class="opt ${t.concl===i?(i===st.conclOk?'sel-ok':'sel-no'):''}" data-act="concl" data-o="${i}" ${t.concl===st.conclOk?'disabled':''}>${c}</button>`).join('')}</div>
+      ${t.concl===st.conclOk?fbBox(true,st.conclYes,'Tepat, dan masuk akal!'):t.concl!==null?fbBox(false,st.conclNo):''}</div>`;
+    bar=`<button class="btn primary" data-act="litDone" ${t.concl===st.conclOk?'':'disabled'}>Selesai</button>`;
   } else {
-    body=`<div class="card t-lav" style="align-items:center;text-align:center">${MASCOT('').replace('<svg','<svg style="width:110px;height:110px"')}<h2>Pojok Literasi selesai!</h2></div><div class="card"><p>Kamu sudah memakai bentuk akar untuk masalah nyata:</p><ol class="pola"><li><b>Rumuskan</b>: memilih ukuran yang penting dan rumus s = ${R(50)}</li><li><b>Kerjakan</b>: ${R(50)} = 5${R(2)}</li><li><b>Tafsirkan</b>: 5${R(2)} ≈ 7,07 cm, lebih besar dari 7 cm, jadi ubin tidak bisa masuk ke kotak</li></ol></div>`;
-    bar=`<div class="row"><button class="btn ghost" data-act="litAgain">↺ Ulangi</button><button class="btn primary" data-act="home">Ke beranda</button></div>`;
+    body=`<div class="card t-lav" style="align-items:center;text-align:center"><div class="kaka-big">${MASCOT('float')}</div><h2>Cerita selesai!</h2><p class="small">+3 ⭐ untukmu</p></div>
+      <div class="card"><p>Kamu sudah memakai bentuk akar untuk masalah nyata:</p><p class="small">${st.key}</p></div>`;
+    bar=`<div class="row"><button class="btn ghost" data-act="litAgain">↺ Ulangi</button><button class="btn primary" data-act="litMenu">Cerita lain</button></div>`;
   }
-  return topbar('Pojok Literasi',null,t.step<4)+`<main><div class="wrap">${body}</div></main>`+actions(bar);
+  return topbar('Matematika di Sekitar Kita',null,t.step<4)+`<main><div class="wrap">${body}</div></main>`+actions(bar);
 }
 
 /* ================= Paket Soal ================= */
@@ -852,7 +1226,7 @@ function viewSoal(){
         <div class="cmp"><span>Jawabanmu</span><b>${yours}</b>${ok?'':`<span>Jawaban benar</span><b>${key}</b>`}</div>
         <p class="small muted">Pembahasan: ${q.type==='in'?solution(q.q):q.why}</p></div>`}).join('');
     return topbar('Nilai Paket '+name)+`<main><div class="wrap">
-      <div class="card ${nilai>=70?'t-lav':'t-kun'}" style="align-items:center;text-align:center">${MASCOT('').replace('<svg','<svg style="width:96px;height:96px"')}<span class="tag">Nilai paket ${name.toLowerCase()}</span><div class="score">${nilai}</div><b>${benar} dari 10 soal benar · ${kategori(nilai)}</b>
+      <div class="card ${nilai>=70?'t-lav':'t-kun'}" style="align-items:center;text-align:center">${MASCOT('','width:96px;height:96px')}<span class="tag">Nilai paket ${name.toLowerCase()}</span><div class="score">${nilai}</div><b>${benar} dari 10 soal benar · ${kategori(nilai)}</b>
         <p class="small muted">${nilai>=70?'Kamu sudah tuntas. Coba tingkat berikutnya!':'Pelajari pembahasan di bawah, lalu coba lagi. Kamu juga bisa mengulang materi di menu Belajar.'}</p></div>
       <h3>Pembahasan</h3>${review}
     </div></main>`+actions(`<div class="row"><button class="btn ghost" data-act="examStart" data-l="${ex.level}">↺ Ulangi</button><button class="btn primary" data-act="examMenu">Pilih tingkat lain</button></div>`);
@@ -871,6 +1245,146 @@ function viewSoal(){
     <div><p class="small muted" style="margin-bottom:8px">Lompat ke soal:</p><div class="qdots">${dots}</div></div>
     ${!last?`<button class="linkbtn" data-act="examSubmit">Selesai dan lihat nilai</button>`:''}
   </div></main>`+actions((q.type==='in'?keyboard(a||''):'')+navb);
+}
+
+/* ================= Hutan Pengetahuan ================= */
+function viewHutan(){
+  const u=U();
+  const st=MOD_ORDER.map((m,i)=>{ const p=modProg(u,m), n=LESSONS[m].length;
+    return `<button class="station ${MODS[m].tone}" data-act="mod" data-m="${m}" style="--d:${i*0.1}s"><span class="snum ${p.done?'done':''}">${p.done?'✓':i+1}</span><div><b>${MODS[m].emoji} ${MODS[m].title}</b><span class="small muted">${MODS[m].desc}</span><span class="small" style="font-weight:800">${p.done?'Selesai ✓':p.li>0?`Lanjut layar ${p.li+1} dari ${n}`:'Mulai'}</span></div><span class="go">↗</span></button>`; }).join('');
+  return topbar('Hutan Pengetahuan')+`<main class="has-nav"><div class="wrap">
+    <div class="scene-card">${SCENE()}<div class="scene-kaka">${MASCOT('float')}</div>
+      <div class="scene-text"><span class="tag">4 pos materi</span><h2>Hutan <mark>Pengetahuan</mark></h2></div></div>
+    <div class="say">${MASCOT('')}<p class="bubble">Setiap pos berisi cerita pendek, gambar, dan contoh yang bisa kamu coba sendiri. Mulai dari pos 1, ya!</p></div>
+    <div class="trail">${st}</div>
+  </div></main>${bnav()}`;
+}
+
+/* ================= Tantangan KAKA (mini games) ================= */
+let raceTimer=null;
+function stopRace(){ if(raceTimer){ clearInterval(raceTimer); raceTimer=null; } }
+function newGame(id){
+  stopRace();
+  const g={id,i:0,score:0,done:false,picked:null,total:GAMES[id].total,wrong:0};
+  if(id==='tebak') g.q=genMix();
+  if(id==='bs'){ g.items=shuffle(TF_BANK).slice(0,10); }
+  if(id==='cocok'){ const seen=new Set(),pairs=[]; while(pairs.length<5){ const q=gen(pairs.length<3?'mudah':'sedang'); const key=q.c+'-'+q.n; if(seen.has(key)) continue; seen.add(key); pairs.push({l:problemHTML(q),r:CR(q.coef,q.m),plain:problemPlain(q)}); } g.pairs=pairs; g.right=shuffle(pairs.map((p,i)=>i)); g.sel=null; g.matched=[]; g.flash=null; }
+  if(id==='susun'){ g.probs=[]; const seen=new Set(); while(g.probs.length<4){ const q=gen(g.probs.length<2?'mudah':'sedang'); if(q.c>1||seen.has(q.n)) continue; seen.add(q.n); const k2=q.k*q.k;
+      const steps=[`${R(q.n)} = ${R(k2+' × '+q.m)}`,`= ${R(k2)} × ${R(q.m)}`,`= ${q.k}${R(q.m)}`]; g.probs.push({q,steps,tiles:shuffle([0,1,2,3]),extra:`= ${k2}${R(q.m)}`}); }
+    g.ans=[]; g.checked=null; }
+  if(id==='balap'){ g.q=genMix(); g.end=Date.now()+60000; g.total=10; }
+  S.game=g;
+}
+function gameFinish(){
+  const g=S.game, u=U(); if(g.done) return; g.done=true; stopRace();
+  u.games=u.games||{}; const prev=u.games[g.id]||{best:0,plays:0};
+  u.games[g.id]={best:Math.max(prev.best,g.score),plays:prev.plays+1};
+  logEv('game',`${GAMES[g.id].name} selesai`,`${g.score}/${g.total}`,null);
+  save(); checkBadges(); if(g.score>=Math.ceil(g.total*0.7)) setTimeout(celebrate,60);
+}
+function gameRight(qtext,ans){ const g=S.game; g.score++; addStars(1); starPop(); logEv('game',`${GAMES[g.id].name}: ${qtext}`,ans,true); }
+function gameWrong(qtext,ans){ const g=S.game; g.wrong++; logEv('game',`${GAMES[g.id].name}: ${qtext}`,ans,false); }
+const dots=(n,i,res)=>`<div class="gdots">${Array.from({length:n},(_,k)=>`<span class="${k<i?(res&&res[k]===false?'no':'ok'):k===i?'cur':''}"></span>`).join('')}</div>`;
+
+function viewTantangan(){
+  const u=U(), g=S.game;
+  if(!g){
+    const cards=GAME_ORDER.map((id,i)=>{ const G=GAMES[id], r=(u.games||{})[id]; return `<button class="world ${G.tone}" data-act="gameStart" data-g="${id}" style="--d:${i*0.08}s"><span class="wico gem">${G.em}</span><div><b>${G.name}</b><span>${G.desc}</span></div><span class="wbadge">${r?`🏅 ${r.best}/${G.total}`:'Main'}</span></button>`; }).join('');
+    return topbar('Tantangan KAKA')+`<main class="has-nav"><div class="wrap">
+      <div class="say">${MASCOT('float')}<p class="bubble">Setiap jawaban benar = <b>1 bintang ⭐</b>. Kamu sudah punya <b>${u.stars||0} bintang</b>. Siap?</p></div>
+      <div class="worlds">${cards}</div>
+    </div></main>${bnav()}`;
+  }
+  const G=GAMES[g.id];
+  if(g.done){
+    return topbar(G.name)+`<main><div class="wrap">
+      <div class="card t-lav" style="align-items:center;text-align:center"><div class="kaka-big">${MASCOT('float')}</div><span class="tag">${G.name}</span>
+        <div class="score">${g.score}/${g.total}</div><b>+${g.score} ⭐ bintang</b>
+        <p class="small muted">${g.score>=Math.ceil(g.total*0.7)?'Hebat! KAKA bangga padamu.':'Ayo coba lagi, kamu pasti bisa lebih baik!'} Rekor terbaikmu: ${((u.games||{})[g.id]||{}).best||g.score}.</p></div>
+    </div></main>`+actions(`<div class="row"><button class="btn ghost" data-act="gameStart" data-g="${g.id}">↺ Main lagi</button><button class="btn primary" data-act="gameMenu">Game lain</button></div>`);
+  }
+  let body='', bar='';
+  if(g.id==='tebak'){
+    const q=g.q, answered=g.picked!==null;
+    body=`${dots(g.total,g.i)}<div class="gq t-biru"><span class="tag">Tangkap jawaban yang benar</span><div class="mx center">${q.q}</div></div>
+      <div class="arena" aria-label="Gelembung jawaban">${q.options.map((o,oi)=>{ const cls=answered?(oi===q.correct?'right':oi===g.picked?'wrong':'fade'):''; return `<button class="bubble-btn b${oi} ${cls}" data-act="gPick" data-o="${oi}" ${answered?'disabled':''} style="--x:${8+oi*23}%;--dl:${-oi*1.3}s">${o}</button>`; }).join('')}
+        <div class="kaka-drum">${MASCOT('')}</div></div>
+      ${answered?fbBox(g.picked===q.correct,g.picked===q.correct?q.why:`Jawaban yang benar: <b>${q.options[q.correct]}</b>. ${q.why}`,g.picked===q.correct?'Tertangkap! +1 ⭐':'Ups, meleset'):''}`;
+    bar=answered?`<button class="btn primary" data-act="gNext">${g.i<g.total-1?'Gelembung berikutnya →':'Lihat hasil →'}</button>`:`<p class="small muted" style="text-align:center">Ketuk gelembung yang berisi jawaban benar.</p>`;
+  } else if(g.id==='bs'){
+    const it=g.items[g.i], answered=g.picked!==null;
+    body=`${dots(g.total,g.i)}<div class="gq t-cream"><span class="tag">Pernyataan ${g.i+1} dari ${g.total}</span><div class="mx center">${it.s}</div></div>
+      <div class="row tfrow"><button class="btn tf ${answered?(it.a?'right':g.picked===true?'wrong':'fade'):''}" data-act="tfPick" data-v="1" ${answered?'disabled':''}>✓ Benar</button><button class="btn tf ${answered?(!it.a?'right':g.picked===false?'wrong':'fade'):''}" data-act="tfPick" data-v="0" ${answered?'disabled':''}>✗ Salah</button></div>
+      ${answered?fbBox(g.picked===it.a,it.why,g.picked===it.a?'Tepat! +1 ⭐':'Belum tepat'):''}`;
+    bar=answered?`<button class="btn primary" data-act="gNext">${g.i<g.total-1?'Berikutnya →':'Lihat hasil →'}</button>`:'';
+  } else if(g.id==='cocok'){
+    const left=g.pairs.map((p,i)=>`<button class="mtile ${g.matched.includes(i)?'done':g.sel===i?'sel':''} ${g.flash&&g.flash.l===i?'shake':''}" data-act="mL" data-i="${i}" ${g.matched.includes(i)?'disabled':''}>${p.l}</button>`).join('');
+    const right=g.right.map(i=>`<button class="mtile ${g.matched.includes(i)?'done':''} ${g.flash&&g.flash.r===i?'shake':''}" data-act="mR" data-i="${i}" ${g.matched.includes(i)?'disabled':''}>${g.pairs[i].r}</button>`).join('');
+    body=`<div class="gq t-lav"><span class="tag">Ketuk soal, lalu ketuk jawabannya</span><p class="small">${g.matched.length} dari 5 pasangan cocok</p></div>
+      <div class="match"><div class="mcol">${left}</div><div class="mcol">${right}</div></div>
+      ${g.flash&&g.flash.msg?`<p class="small ${g.flash.ok?'':'err'}" style="text-align:center">${g.flash.msg}</p>`:''}`;
+  } else if(g.id==='susun'){
+    const p=g.probs[g.i], all=[...p.steps,p.extra];
+    body=`${dots(g.total,g.i)}<div class="gq t-kun"><span class="tag">Susun langkah · Soal ${g.i+1} dari ${g.total}</span><div class="mx center">Sederhanakan ${R(p.q.n)}</div></div>
+      <div class="card"><p class="small" style="font-weight:800">Jawabanmu (ketuk untuk menghapus):</p><div class="slots">${g.ans.length?g.ans.map((t,k)=>`<button class="stile in" data-act="sOut" data-k="${k}" ${g.checked?'disabled':''}>${all[t]}</button>`).join(''):'<span class="small muted">Ketuk langkah di bawah sesuai urutan.</span>'}</div></div>
+      <div class="pool">${p.tiles.filter(t=>!g.ans.includes(t)).map(t=>`<button class="stile" data-act="sIn" data-t="${t}" ${g.checked?'disabled':''}>${all[t]}</button>`).join('')}</div>
+      <p class="small muted">Hati-hati, ada satu langkah pengecoh yang tidak dipakai.</p>
+      ${g.checked?fbBox(g.checked==='ok',g.checked==='ok'?'Urutannya benar!':`Urutan yang benar: ${p.steps.join(' ')}`,g.checked==='ok'?'Tepat! +1 ⭐':'Belum tepat'):''}`;
+    bar=g.checked?`<button class="btn primary" data-act="gNext">${g.i<g.total-1?'Soal berikutnya →':'Lihat hasil →'}</button>`:`<button class="btn primary" data-act="sCheck" ${g.ans.length===3?'':'disabled'}>Periksa urutan</button>`;
+  } else if(g.id==='balap'){
+    const q=g.q, left=Math.max(0,g.end-Date.now()), pos=Math.min(g.score/g.total,1)*86;
+    body=`<div class="race"><div class="track"><div class="finish">🏁</div><div class="runner" style="left:${pos}%">${MASCOT('')}</div></div>
+        <div class="timebar"><i id="raceTime" style="width:${left/600}%"></i></div><p class="small muted" style="text-align:center"><b id="raceSec">${Math.ceil(left/1000)}</b> detik · ${g.score} dari ${g.total} langkah</p></div>
+      <div class="gq t-biru ${g.flash==='no'?'shake':''}"><span class="tag">Jawab secepatnya!</span><div class="mx center">${q.q}</div></div>
+      <div class="opts grid2">${q.options.map((o,oi)=>`<button class="opt" data-act="rPick" data-o="${oi}">${o}</button>`).join('')}</div>`;
+  }
+  return topbar(G.name,g.id==='cocok'||g.id==='balap'?null:[Math.min(g.i+1,g.total),g.total])+`<main><div class="wrap">${body}</div></main>`+(bar?actions(bar):'');
+}
+
+/* ================= Misi Rahasia KAKA ================= */
+function viewMisi(){
+  const u=U(), m=S.misi, opened=u.chests||0;
+  if(!m){
+    const nodes=CHESTS.map((c,i)=>{ const st=i<opened?'open':i===opened?'ready':'locked';
+      return `<button class="chest-node n${i} ${st}" data-act="${st==='ready'?'misiStart':st==='open'?'misiReplay':'misiLocked'}" data-c="${i}" aria-label="${c.name}: ${st==='open'?'sudah dibuka':st==='ready'?'siap dibuka':'terkunci'}">${CHEST(st)}<span>${i+1}. ${c.name}</span></button>`; }).join('');
+    return topbar('Misi Rahasia KAKA')+`<main class="has-nav"><div class="wrap">
+      <div class="say">${MASCOT('float')}<p class="bubble">Ada 5 peti harta tersembunyi! Jawab benar minimal <b>2 dari 3</b> soal untuk membuka peti. Peti berikutnya makin menantang.</p></div>
+      <div class="map">${nodes}</div>
+      <p class="small muted" style="text-align:center">${opened}/5 peti terbuka${opened>=5?' · Semua harta sudah kamu temukan! 🎉':''}</p>
+    </div></main>${bnav()}`;
+  }
+  const c=CHESTS[m.c];
+  if(m.phase==='open'||m.phase==='fail'){
+    const ok=m.phase==='open';
+    return topbar(c.name)+`<main><div class="wrap">
+      <div class="card ${ok?'t-kun':'t-lav'}" style="align-items:center;text-align:center">
+        <div class="chest-big ${ok?'opening':''}">${CHEST(ok?'open':'ready')}</div>
+        <h2>${ok?'Peti terbuka!':'Peti belum terbuka'}</h2>
+        <p><b>${m.score} dari 3</b> jawaban benar${ok&&!m.replay?' · +5 ⭐ bonus':''}</p>
+        <p class="small muted">${ok?(m.c<4?'Peti berikutnya sudah terbuka kuncinya. Ayo lanjutkan misi!':'Kamu menemukan semua harta KAKA!'):'Butuh minimal 2 jawaban benar. Coba lagi, ya!'}</p></div>
+    </div></main>`+actions(`<div class="row"><button class="btn ghost" data-act="misiStart" data-c="${m.c}">↺ Coba lagi</button><button class="btn primary" data-act="misiMap">Kembali ke peta</button></div>`);
+  }
+  const q=m.q, answered=m.picked!==null;
+  return topbar(c.name,[m.i+1,3])+`<main><div class="wrap">
+    <div class="misi-head">${CHEST('ready')}<div><span class="tag">Misi peti ${m.c+1}</span><p class="small">Soal ${m.i+1} dari 3 · benar ${m.score}</p></div></div>
+    <div class="card"><div class="mx center">${q.q}</div><div class="opts">${q.options.map((o,oi)=>`<button class="opt ${answered?(oi===q.correct?'sel-ok':oi===m.picked?'sel-no':''):''}" data-act="mPick" data-o="${oi}" ${answered?'disabled':''}>${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div>
+      ${answered?fbBox(m.picked===q.correct,q.why,m.picked===q.correct?'Benar!':'Belum tepat'):''}</div>
+  </div></main>`+actions(answered?`<button class="btn primary" data-act="mNext">${m.i<2?'Soal berikutnya →':'Buka peti →'}</button>`:'');
+}
+
+/* ================= Galeri Prestasi ================= */
+function viewPrestasi(){
+  const u=U(); u.badges=u.badges||[];
+  const cards=BADGES.map((b,i)=>{ const [v,t]=b.prog(u), got=u.badges.includes(b.id)||v>=t, pct=Math.min(100,Math.round(v/t*100));
+    return `<div class="badge ${got?'got':''}" style="--d:${i*0.07}s"><span class="bem">${b.em}</span><b>${b.name}</b><span class="small muted">${b.desc}</span>
+      <div class="ptrack"><i style="width:${pct}%;background:${got?'#E6B93A':'#BCA5F5'}"></i></div><span class="small" style="font-weight:800">${got?'Diraih! 🎉':`${Math.min(v,t)}/${t}`}</span></div>`; }).join('');
+  const games=GAME_ORDER.map(id=>{ const r=(u.games||{})[id]; return `<div class="prow"><span>${GAMES[id].em}</span><span class="small" style="font-weight:800">${GAMES[id].name}</span><span style="text-align:right">${r?r.best+'/'+GAMES[id].total:'–'}</span></div>`; }).join('');
+  return topbar('Galeri Prestasi')+`<main class="has-nav"><div class="wrap">
+    <div class="card t-kun" style="align-items:center;text-align:center"><div class="kaka-big">${MASCOT('float')}</div><span class="tag">Bintang terkumpul</span><div class="score twinkle">⭐ ${u.stars||0}</div><p class="small">${u.badges.length} dari ${BADGES.length} lencana diraih</p></div>
+    <div class="badges">${cards}</div>
+    <div class="card"><h3>Rekor Tantangan KAKA</h3><div style="display:grid;grid-template-columns:28px 1fr auto;gap:8px 10px;align-items:center">${games.replace(/<div class="prow">|<\/div>/g,'')}</div></div>
+    <button class="btn ghost" data-act="nav" data-to="laporan">📊 Lihat laporan nilai</button>
+  </div></main>${bnav()}`;
 }
 
 /* ================= Kalkulator Akar ================= */
@@ -1154,14 +1668,14 @@ function viewPemilik(){
   return topbar('Mode Pemilik')+`<main><div class="wrap">
     <div><span class="tag">${online?'Semua perangkat':'Riwayat di perangkat ini'}</span><h2>Pengunjung, jawaban, dan nilai</h2></div>
     ${srcSeg}${onlineBox}${pending}
-    ${(online&&o.online)||!SYNC_ON?`<div class="card t-biru"><div class="vhead"><h3>🤖 Pengaturan Asisten AI (Si Akar)</h3>${MASCOT('').replace('<svg','<svg style="width:44px;height:44px;flex:0 0 44px"')}</div>
-      ${!SYNC_ON&&aiBuiltIn()?`<p class="small"><b>✓ Si Akar aktif untuk semua pengunjung</b> (${AI_NAME[aiBuiltIn().provider]}${aiBuiltIn().model?' · '+esc(aiBuiltIn().model):''}). API key diatur dari GitHub Secrets, siswa tidak perlu mengisi apa pun.</p><button class="btn ghost" data-act="aiTest" ${o.ai.busy?'disabled':''}>Uji Si Akar</button>${o.ai.msg?`<p class="small">${o.ai.msg}</p>`:''}<details><summary class="small" style="font-weight:800;cursor:pointer">Pakai key lain hanya di perangkat ini</summary>`:''}
+    ${(online&&o.online)||!SYNC_ON?`<div class="card t-biru"><div class="vhead"><h3>🤖 Pengaturan Asisten AI (KAKA)</h3>${MASCOT('','width:44px;height:44px;flex:0 0 44px')}</div>
+      ${!SYNC_ON&&aiBuiltIn()?`<p class="small"><b>✓ KAKA aktif untuk semua pengunjung</b> (${AI_NAME[aiBuiltIn().provider]}${aiBuiltIn().model?' · '+esc(aiBuiltIn().model):''}). API key diatur dari GitHub Secrets, siswa tidak perlu mengisi apa pun.</p><button class="btn ghost" data-act="aiTest" ${o.ai.busy?'disabled':''}>Uji KAKA</button>${o.ai.msg?`<p class="small">${o.ai.msg}</p>`:''}<details><summary class="small" style="font-weight:800;cursor:pointer">Pakai key lain hanya di perangkat ini</summary>`:''}
       <p class="small muted">${SYNC_ON?'Cukup diisi sekali. API key disimpan aman di Google Apps Script milikmu, tidak terlihat oleh siswa.':`API key disimpan <b>hanya di perangkat ini</b>.${aiLocalOnly()?` <br>✓ Key khusus perangkat ini sedang dipakai. <button class="linkbtn" data-act="aiForget" style="min-height:auto">Hapus key dari perangkat ini</button>`:''}`}</p>
       <p class="small" style="font-weight:800">1. Pilih layanan AI</p>
       <div class="seg" role="group" aria-label="Layanan AI">${['openrouter','gemini','deepseek'].map(p=>`<button data-act="aiProv" data-p="${p}" aria-pressed="${o.ai.provider===p}">${AI_NAME[p]}</button>`).join('')}</div>
       <label class="flabel" for="aiKey">2. Tempel API key<input id="aiKey" class="field" type="password" autocomplete="off" placeholder="${{openrouter:'sk-or-v1-…',gemini:'AIza…',deepseek:'sk-…'}[o.ai.provider]}" value="${esc(o.ai.key)}"></label>
       <label class="flabel" for="aiModel">3. Nama model <span class="muted small" style="font-weight:600">(salin dari tombol API di halaman model OpenRouter; kosongkan untuk model bawaan)</span><input id="aiModel" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${AI_DEFAULT[o.ai.provider]}" value="${esc(o.ai.model)}"></label>
-      <div class="row"><button class="btn primary" data-act="aiSave" ${o.ai.busy?'disabled':''}>Simpan</button><button class="btn ghost" data-act="aiTest" ${o.ai.busy?'disabled':''}>Uji Si Akar</button></div>
+      <div class="row"><button class="btn primary" data-act="aiSave" ${o.ai.busy?'disabled':''}>Simpan</button><button class="btn ghost" data-act="aiTest" ${o.ai.busy?'disabled':''}>Uji KAKA</button></div>
       ${!(!SYNC_ON&&aiBuiltIn())&&o.ai.msg?`<p class="small">${o.ai.msg}</p>`:''}${!SYNC_ON&&aiBuiltIn()?'</details>':''}</div>`:''}
     ${showData?`<div class="stats">
       <div class="stat t-lav"><b>${ids.length}</b><span>Pengunjung</span></div>
@@ -1302,7 +1816,7 @@ async function saveCsv(kind){
   o.msg='Salin teks di bawah, lalu tempel ke Excel atau simpan sebagai file .csv.'; o.csv=data; render();
 }
 
-/* ================= Asisten belajar "Si Akar" (DeepSeek lewat Google Apps Script) =================
+/* ================= Asisten belajar "KAKA" (DeepSeek lewat Google Apps Script) =================
    API key TIDAK ada di aplikasi. Aplikasi mengirim pertanyaan + konteks layar ke Apps Script,
    lalu Apps Script yang memanggil DeepSeek dengan key yang tersimpan aman di server (docs/14). */
 /* Mode tanpa server (mis. GitHub Pages): API key diketik pemilik di Mode Pemilik dan disimpan HANYA di perangkat ini
@@ -1314,7 +1828,7 @@ function aiBuiltIn(){ const c=window.AKARKU_AI; return c&&c.key&&AI_URLS[c.provi
 function aiLocalOnly(){ try{ const c=JSON.parse(localStorage.getItem(AI_LKEY)||'null'); return c&&c.key&&AI_URLS[c.provider]?c:null; }catch(_){ return null; } }
 function aiLocal(){ return aiLocalOnly()||aiBuiltIn(); }
 const aiOn=()=>SYNC_ON||!!aiLocal();
-const AI_ERR={nogrant:'Si Akar butuh izin memakai Claude. Tekan Izinkan saat muncul pertanyaan, atau masuk ke akun Claude.',sesi:'Sesi Claude berakhir. Masuk lagi ke akun Claude, lalu coba lagi.',nokey:'Asisten belum diaktifkan pemilik (API key AI belum dipasang).',limit:'Kamu sudah banyak bertanya. Coba kerjakan sendiri dulu, lalu tanya lagi nanti 😊',sibuk:'Si Akar sedang ramai dipakai. Tunggu 1 menit, lalu coba lagi ya 😊',saldo:'Saldo layanan AI pemilik habis. Beri tahu guru/peneliti.',keysalah:'API key AI tidak valid, atau model gratis belum diizinkan di pengaturan privasi OpenRouter.',model:'Nama model AI tidak ditemukan. Periksa nama model di Mode Pemilik.',network:'Server tidak bisa menghubungi layanan AI. Coba lagi.',api:'Layanan AI sedang bermasalah. Coba lagi sebentar lagi.'};
+const AI_ERR={nogrant:'KAKA butuh izin memakai Claude. Tekan Izinkan saat muncul pertanyaan, atau masuk ke akun Claude.',sesi:'Sesi Claude berakhir. Masuk lagi ke akun Claude, lalu coba lagi.',nokey:'Asisten belum diaktifkan pemilik (API key AI belum dipasang).',limit:'Kamu sudah banyak bertanya. Coba kerjakan sendiri dulu, lalu tanya lagi nanti 😊',sibuk:'KAKA sedang ramai dipakai. Tunggu 1 menit, lalu coba lagi ya 😊',saldo:'Saldo layanan AI pemilik habis. Beri tahu guru/peneliti.',keysalah:'API key AI tidak valid, atau model gratis belum diizinkan di pengaturan privasi OpenRouter.',model:'Nama model AI tidak ditemukan. Periksa nama model di Mode Pemilik.',network:'Server tidak bisa menghubungi layanan AI. Coba lagi.',api:'Layanan AI sedang bermasalah. Coba lagi sebentar lagi.'};
 const AI_DEFAULT={openrouter:'nvidia/nemotron-3-ultra-550b-a55b:free',gemini:'gemini-2.5-flash',deepseek:'deepseek-chat'};
 const AI_NAME={openrouter:'OpenRouter',gemini:'Gemini',deepseek:'DeepSeek'};
 async function apiCall(fn,type,arg){
@@ -1327,28 +1841,28 @@ async function aiSave(){
   const o=S.owner,a=o.ai;
   if(!a.key.trim()){a.msg='<span class="err">Tempel API key dulu.</span>';render();return}
   if(!SYNC_ON){
-    try{ localStorage.setItem(AI_LKEY,JSON.stringify({provider:a.provider,key:a.key.trim(),model:a.model.trim()})); a.key=''; a.msg='✓ Tersimpan di perangkat ini. Sekarang tekan <b>Uji Si Akar</b>.'; }
+    try{ localStorage.setItem(AI_LKEY,JSON.stringify({provider:a.provider,key:a.key.trim(),model:a.model.trim()})); a.key=''; a.msg='✓ Tersimpan di perangkat ini. Sekarang tekan <b>Uji KAKA</b>.'; }
     catch(_){ a.msg='<span class="err">Browser ini tidak mengizinkan penyimpanan. Coba buka di Chrome biasa (bukan mode samaran).</span>'; }
     render(); return;
   }
   a.busy=true;a.msg='⏳ Menyimpan…';render();
   try{ const r=await apiCall('setAiConfigApi','aicfg',{ownerKey:o.key.trim(),provider:a.provider,apiKey:a.key.trim(),model:a.model.trim()});
-    if(r&&r.ok){ a.key=''; a.msg='✓ Tersimpan di Google Apps Script. Sekarang tekan <b>Uji Si Akar</b>.'; }
+    if(r&&r.ok){ a.key=''; a.msg='✓ Tersimpan di Google Apps Script. Sekarang tekan <b>Uji KAKA</b>.'; }
     else a.msg=`<span class="err">${r&&r.error==='key'?'Kunci rahasia pemilik salah.':'Gagal menyimpan. Pastikan Code.gs sudah versi terbaru dan sudah diterapkan sebagai versi baru.'}</span>`;
   }catch(_){ a.msg='<span class="err">Tidak bisa terhubung. Pastikan Code.gs sudah versi terbaru dan sudah diterapkan sebagai versi baru.</span>'; }
   a.busy=false;render();
 }
 async function aiTest(){
-  const o=S.owner,a=o.ai; a.busy=true;a.msg='⏳ Menghubungi Si Akar…';render();
+  const o=S.owner,a=o.ai; a.busy=true;a.msg='⏳ Menghubungi KAKA…';render();
   try{ const r=SYNC_ON?await apiCall('testAiApi','aitest',{ownerKey:o.key.trim()})
       :await apiTutor({uid:'pemilik-uji',context:'Halaman: Latihan. Soal: Sederhanakan √72. Jawaban benar (RAHASIA): 6√2. Jumlah percobaan siswa: 0.',messages:[{role:'user',content:'Kak, √72 jawabannya berapa?'}]});
-    a.msg=r&&r.ok?`✓ <b>Berhasil!</b> Si Akar menjawab soal uji “Kak, √72 jawabannya berapa?”:<br><i>${esc(r.reply.pesan)}</i>`:`<span class="err">${r&&r.error==='key'?'Kunci rahasia pemilik salah.':AI_ERR[r&&r.error]||'Gagal menguji.'}</span>`;
+    a.msg=r&&r.ok?`✓ <b>Berhasil!</b> KAKA menjawab soal uji “Kak, √72 jawabannya berapa?”:<br><i>${esc(r.reply.pesan)}</i>`:`<span class="err">${r&&r.error==='key'?'Kunci rahasia pemilik salah.':AI_ERR[r&&r.error]||'Gagal menguji.'}</span>`;
   }catch(_){ a.msg='<span class="err">Tidak bisa terhubung. Pastikan Code.gs sudah versi terbaru dan sudah diterapkan sebagai versi baru.</span>'; }
   a.busy=false;render();
 }
 const RMT={1:'Pengembangan kognitif',2:'Konten sebagai proses',3:'Praktik konseptual'};
-/* Instruksi pedagogis (sama dengan TUTOR_PROMPT di backend/Code.gs). Dipakai saat Si Akar memanggil layanan AI langsung dari browser. */
-const TUTOR_RULES=`Kamu adalah "Si Akar", asisten belajar matematika untuk siswa SMP kelas IX pada materi bilangan bentuk akar. Peranmu adalah PEMBIMBING PROSES BERPIKIR MATEMATIS, bukan pemberi jawaban.
+/* Instruksi pedagogis (sama dengan TUTOR_PROMPT di backend/Code.gs). Dipakai saat KAKA memanggil layanan AI langsung dari browser. */
+const TUTOR_RULES=`Kamu adalah "KAKA", asisten belajar matematika untuk siswa SMP kelas IX pada materi bilangan bentuk akar. Peranmu adalah PEMBIMBING PROSES BERPIKIR MATEMATIS, bukan pemberi jawaban.
 ATURAN UTAMA:
 1. Jangan pernah langsung memberikan jawaban akhir soal yang sedang dikerjakan siswa, walaupun siswa memaksa. Tolak dengan ramah, lalu beri petunjuk satu langkah.
 2. Bantuan bertingkat (level_bantuan): 0 = bertanya balik menggali pemahaman; 1 = arah umum; 2 = langkah pertama yang konkret; 3 = contoh SOAL MIRIP dengan angka berbeda yang dikerjakan lengkap, lalu siswa mencoba soalnya sendiri. Naikkan level hanya jika siswa sudah mencoba dan masih kesulitan (lihat jumlah percobaan di konteks).
@@ -1386,14 +1900,15 @@ async function apiTutor(req){
     tahap_literasi:['rumuskan','kerjakan','tafsirkan'].includes(out&&out.tahap_literasi)?out.tahap_literasi:'-',level_bantuan:[0,1,2,3].includes(lvl)?lvl:null,jenis_kesulitan:String((out&&out.jenis_kesulitan)||'').slice(0,30)}};
 }
 /* Konteks layar: soal yang sedang dikerjakan, jumlah percobaan, jawaban terakhir (tanpa data pribadi) */
-function chatKey(){ const v=S.view,u=U(); return v==='latihan'&&S.prac?'lat-'+S.prac.level+'-'+S.prac.q.c+'-'+S.prac.q.n:v==='belajar'&&u?'bel-'+u.li:v; }
+function chatKey(){ const v=S.view,u=U(); return v==='latihan'&&S.prac?'lat-'+S.prac.level+'-'+S.prac.q.c+'-'+S.prac.q.n:v==='belajar'&&u?'bel-'+S.mod+'-'+lp().li:v==='literasi'?'lit-'+((S.lit&&S.lit.story)||''):v; }
 function contextNow(){
   const v=S.view, u=U();
   if(v==='latihan'&&S.prac){ const p=S.prac,q=p.q;
     return `Halaman: Latihan soal (tingkat ${p.level}). Soal: Sederhanakan ${problemPlain(q)}. Jawaban benar (RAHASIA, jangan disebutkan): ${q.coef===1?'':q.coef}√${q.m}. Jumlah percobaan siswa: ${p.tries}. Jawaban terakhir siswa: ${p.last||'belum ada'}.${p.fb?` Umpan balik aplikasi: ${strip(p.fb.msg)}.`:''} Petunjuk aplikasi yang sudah dibuka: ${p.hints} dari 3.`; }
-  if(v==='literasi'&&S.lit){ const t=S.lit;
-    return `Halaman: Pojok Literasi (soal cerita). Cerita: Pak Budi punya ubin persegi dengan luas 50 cm². Ia ingin memasukkan ubin ke dalam kotak yang bagian dalamnya persegi bersisi 7 cm. Pertanyaan: apakah ubin bisa masuk? Siswa sedang di langkah ${['','Rumuskan (memilih ukuran penting dan rumus sisi = √luas)','Kerjakan (menyederhanakan √50)','Tafsirkan (nilai pendekatan 5√2 dan kesimpulan)'][t.step]||'selesai'}. Kunci (RAHASIA, jangan disebutkan): √50 = 5√2 ≈ 7,07 cm, lebih besar dari 7 cm, jadi ubin tidak bisa masuk.${t.input?` Jawaban terakhir siswa: ${t.input}.`:''}`; }
-  if(v==='belajar'&&u){ const L=LESSON[u.li]; let t=`Halaman: Belajar modul M2 (menyederhanakan bentuk akar), layar ${u.li+1} dari ${LESSON.length}: "${L.title}". Isi layar: ${strip(L.html||L.problem||L.q||L.intro||'')}`;
+  if(v==='literasi'&&S.lit&&S.lit.story){ const t=S.lit, st=curStory();
+    const cerita=strip(st.parts.join(' ').replace(/\{(\w)\}/g,(m,k)=>st.chips[k]));
+    return `Halaman: Matematika di Sekitar Kita (soal cerita "${st.title}"). Cerita: ${cerita} Siswa sedang di langkah ${['','Rumuskan (memilih ukuran penting dan rumus)','Kerjakan (menyederhanakan bentuk akar)','Tafsirkan (nilai pendekatan dan kesimpulan)'][t.step]||'selesai'}. Kunci (RAHASIA, jangan disebutkan): ${st.key}${t.input?` Jawaban terakhir siswa: ${t.input}.`:''}`; }
+  if(v==='belajar'&&u){ const L=CL()[lp().li]; let t=`Halaman: Hutan Pengetahuan, pos "${MODS[S.mod].title}", layar ${lp().li+1} dari ${CL().length}: "${L.title}". Isi layar: ${strip(L.html||L.problem||L.q||L.intro||'')}`;
     if(L.kind==='faded'){ const p=L.parts[S.scr.part]; t+=` Pertanyaan rumpang: ${strip(p.ask)} Kunci (RAHASIA): ${strip(p.options[p.correct])}.`; }
     if(L.kind==='worked') t+=` Contoh lengkap: ${L.steps.map(s=>strip(s.mx)).join(' ')}`;
     return t; }
@@ -1401,7 +1916,7 @@ function contextNow(){
 }
 function openChat(){
   const c=S.chat, k=chatKey();
-  if(c.key!==k){ c.key=k; c.err=''; c.msgs=[{role:'assistant',text:'Hai! Aku Si Akar 👋 Aku tidak langsung memberi jawaban, tapi akan membantumu berpikir langkah demi langkah. Bagian mana yang membingungkan?'}]; }
+  if(c.key!==k){ c.key=k; c.err=''; c.msgs=[{role:'assistant',text:'Hai! Aku KAKA 👋 Aku tidak langsung memberi jawaban, tapi akan membantumu berpikir langkah demi langkah. Bagian mana yang membingungkan?'}]; }
   c.open=true; renderSheet();
 }
 const fmtAI=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
@@ -1412,7 +1927,7 @@ async function sendChat(text){
   try{
     const r=await apiTutor({uid:P.current||'tamu',context:contextNow(),messages:c.msgs.slice(-12).map(m=>({role:m.role,content:m.text}))});
     if(r&&r.ok){ const p=r.reply, meta=metaOf(p); c.msgs.push({role:'assistant',text:p.pesan,meta}); logEv('asisten',text.slice(0,300),p.pesan.slice(0,300),null,{note:[meta,p.jenis_kesulitan?'Kesulitan: '+p.jenis_kesulitan:''].filter(Boolean).join(' · ')}); }
-    else c.err=AI_ERR[r&&r.error]||'Si Akar belum bisa menjawab. Coba lagi sebentar lagi.';
+    else c.err=AI_ERR[r&&r.error]||'KAKA belum bisa menjawab. Coba lagi sebentar lagi.';
   }catch(_){ c.err='Tidak bisa terhubung. Periksa internet, lalu coba lagi.'; }
   c.busy=false; renderSheet();
 }
@@ -1421,12 +1936,12 @@ function chatHTML(){
   const ai=(inner,meta)=>`<div class="msg ai"><div class="who">${MASCOT('')}</div><div><div class="bubble">${inner}</div>${meta?`<div class="meta">${meta}</div>`:''}</div></div>`;
   const msgs=c.msgs.map(m=>m.role==='user'?`<div class="msg me">${esc(m.text)}</div>`:ai(fmtAI(m.text),m.meta)).join('');
   const quick=['Aku bingung mulai dari mana','Beri aku petunjuk','Cek jawabanku','Kenapa caranya begitu?'];
-  return `<div class="scrim" data-act="chatClose"></div><div class="sheet chat" role="dialog" aria-modal="true" aria-label="Tanya Si Akar">
-    <div class="wrap chathead"><div class="avatar" style="width:46px;height:46px;flex-basis:46px">${MASCOT('')}</div><div style="flex:1;min-width:0"><h3>Tanya Si Akar</h3><span class="small muted">${aiOn()?'Pembimbing berpikir, bukan pemberi jawaban':'Belum aktif di link ini'}</span></div><button class="circ" data-act="chatClose" aria-label="Tutup">✕</button></div>
-    <div class="wrap chatbody" id="chatBody" aria-live="polite">${msgs}${c.busy?`<div class="msg ai"><div class="who">${MASCOT('')}</div><div class="bubble typing">Si Akar sedang berpikir…</div></div>`:''}${c.err?`<p class="err">${c.err}</p>`:''}</div>
+  return `<div class="scrim" data-act="chatClose"></div><div class="sheet chat" role="dialog" aria-modal="true" aria-label="Tanya KAKA">
+    <div class="wrap chathead"><div class="avatar" style="width:46px;height:46px;flex-basis:46px">${MASCOT('')}</div><div style="flex:1;min-width:0"><h3>Tanya KAKA</h3><span class="small muted">${aiOn()?'Pembimbing berpikir, bukan pemberi jawaban':'Belum aktif di link ini'}</span></div><button class="circ" data-act="chatClose" aria-label="Tutup">✕</button></div>
+    <div class="wrap chatbody" id="chatBody" aria-live="polite">${msgs}${c.busy?`<div class="msg ai"><div class="who">${MASCOT('')}</div><div class="bubble typing">KAKA sedang berpikir…</div></div>`:''}${c.err?`<p class="err">${c.err}</p>`:''}</div>
     <div class="wrap chatfoot">${aiOn()?`<div class="tools quick">${quick.map(q=>`<button class="tool" data-act="chatQuick" data-q="${q}" ${c.busy?'disabled':''}>${q}</button>`).join('')}</div>
       <div class="chatin"><textarea id="chatInput" class="field" rows="1" maxlength="500" placeholder="Tulis pertanyaan atau jawabanmu…">${esc(c.draft)}</textarea><button class="btn ungu" data-act="chatSend" ${c.busy?'disabled':''} aria-label="Kirim">➤</button></div>`
-      :`<p class="small muted">Si Akar belum aktif di perangkat ini. Pemilik perlu mengisi API key OpenRouter di Mode Pemilik → Pengaturan Asisten AI.</p>`}</div></div>`;
+      :`<p class="small muted">KAKA belum aktif di perangkat ini. Pemilik perlu mengisi API key OpenRouter di Mode Pemilik → Pengaturan Asisten AI.</p>`}</div></div>`;
 }
 
 /* ================= Bottom sheet: kartu rumus & tabel kuadrat ================= */
@@ -1466,12 +1981,12 @@ function renderSheet(){
 /* ================= Render & event ================= */
 function render(){
   const v=S.view, app=document.getElementById('app');
-  app.innerHTML=v==='soal'?viewSoal():v==='belajar'?viewBelajar():v==='latihan'?viewLatihan():v==='literasi'?viewLiterasi():v==='kalkulator'?viewKalkulator():v==='pemilik'?viewPemilik():v==='laporan'?viewLaporan():viewBeranda();
+  app.innerHTML=v==='hutan'?viewHutan():v==='tantangan'?viewTantangan():v==='misi'?viewMisi():v==='prestasi'?viewPrestasi():v==='soal'?viewSoal():v==='belajar'?viewBelajar():v==='latihan'?viewLatihan():v==='literasi'?viewLiterasi():v==='kalkulator'?viewKalkulator():v==='pemilik'?viewPemilik():v==='laporan'?viewLaporan():viewBeranda();
   renderSheet();
   if(S.aiActivated){
     S.aiActivated=false;
     const t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status');
-    t.textContent='✓ Si Akar sudah aktif di HP ini. Tekan "Tanya Si Akar" untuk mulai bertanya.';
+    t.textContent='✓ KAKA sudah aktif di HP ini. Tekan "Tanya KAKA" untuk mulai bertanya.';
     document.body.appendChild(t); setTimeout(()=>t.remove(),6000);
   }
 }
@@ -1511,7 +2026,7 @@ document.addEventListener('click',e=>{
     render(); return;
   }
   const el=e.target.closest('[data-act]'); if(!el) return;
-  const a=el.dataset.act, u=U(), L=u?LESSON[u.li]:null, s=S.scr;
+  const a=el.dataset.act, u=U(), L=u?CL()[lp().li]:null, s=S.scr;
   switch(a){
     case 'home': save(); go('beranda'); break;
     case 'nav': go(el.dataset.to); break;
@@ -1530,8 +2045,8 @@ document.addEventListener('click',e=>{
     case 'flip': { const i=+el.dataset.i; S.flip[i]=!S.flip[i]; renderSheet(); break; }
     case 'sqQuick': S.sq.from=el.dataset.f; S.sq.to=el.dataset.t; renderSheet(); break;
     case 'sqPick': S.sq.one=el.dataset.n; renderSheet(); break;
-    case 'next': if(u.li<LESSON.length-1){u.li++;resetScr();save();render();window.scrollTo(0,0)} break;
-    case 'prev': if(u.li>0){u.li--;resetScr();save();render();window.scrollTo(0,0)} break;
+    case 'next': { const p=lp(); if(p.li<CL().length-1){p.li++;resetScr();save();render();window.scrollTo(0,0)} break; }
+    case 'prev': { const p=lp(); if(p.li>0){p.li--;resetScr();save();render();window.scrollTo(0,0)} break; }
     case 'reveal': s.rev=Math.min(s.rev+1,L.steps.length); render(); break;
     case 'replay': s.rev=1; render(); break;
     case 'pick': { const pi=+el.dataset.p, oi=+el.dataset.o, p=L.parts[pi]; (s.picked[pi]=s.picked[pi]||[]).push(oi);
@@ -1546,22 +2061,15 @@ document.addEventListener('click',e=>{
       save(); render(); window.scrollTo(0,0); break; }
     case 'quizRetry': s.quiz={i:0,input:'',fb:null,score:0}; render(); break;
     case 'paas': s.paas=+el.dataset.v; render(); break;
-    case 'finish': u.paas=s.paas; u.lessonDone=true; u.li=0; logEv('refleksi','Usaha mental (1 = ringan, 9 = berat)',String(s.paas),null,s.note?{note:s.note}:null); resetScr(); save(); go('beranda'); setTimeout(celebrate,80); break;
+    case 'finish': { const p=lp(), first=!p.done; u.paas=s.paas; p.done=true; p.li=0; if(S.mod==='m2'){ u.lessonDone=true; u.li=0; }
+      logEv('refleksi',`Usaha mental ${MODS[S.mod].title} (1 = ringan, 9 = berat)`,String(s.paas),null,s.note?{note:s.note}:null);
+      resetScr(); save(); if(first) addStars(3); else checkBadges(); go('hutan'); setTimeout(celebrate,80); break; }
     case 'level': newPrac(el.dataset.l); render(); break;
     case 'hint': S.prac.hints=Math.min(3,S.prac.hints+1); render(); break;
     case 'pracCheck': { const p=S.prac; const r=check(p.input,p.q); if(r.invalid){p.input='';render();return}
       p.fb=r; p.tries++; p.last=p.input; logEv('latihan',`${problemPlain(p.q)} (${p.level})`,p.input,r.ok,Object.assign({hint:p.hints||0},r.ok?{}:{note:strip(r.msg)})); render(); break; }
     case 'pracRetry': S.prac.fb=null; S.prac.input=''; render(); break;
     case 'pracNext': newPrac(S.prac.level,S.prac.q.n); render(); window.scrollTo(0,0); break;
-    case 'tap': { const id=el.dataset.id,t=S.lit; t.tapped=t.tapped.includes(id)?t.tapped.filter(x=>x!==id):[...t.tapped,id]; render(); break; }
-    case 'model': { const i=+el.dataset.o; S.lit.model=i; logEv('literasi','Rumuskan: pilih rumus sisi ubin',['s = 50 ÷ 4','s = √50','s = 50²'][i],i===1); render(); break; }
-    case 'litNext': S.lit.step++; S.lit.fb=null; render(); window.scrollTo(0,0); break;
-    case 'litCheck': { const t=S.lit; const r=check(t.input,mk(1,5,2)); if(r.invalid){t.input='';render();return}
-      if(r.ok) r.msg=`Tepat! ${R(50)} = ${R(H(25)+' × 2')} = 5${R(2)} cm.`; t.fb=r; logEv('literasi','Kerjakan: sederhanakan √50',t.input,r.ok); render(); break; }
-    case 'approx': { const i=+el.dataset.o; S.lit.approx=i; logEv('literasi','Tafsirkan: nilai 5√2 cm',['7,07','7,5','25','5,2'][i],i===0); render(); break; }
-    case 'concl': { const i=+el.dataset.o; S.lit.concl=i; logEv('literasi','Kesimpulan: ubin masuk kotak 7 cm?',['Bisa masuk','Tidak bisa masuk'][i],i===1); render(); break; }
-    case 'litDone': S.lit.step=4; u.litDone=true; save(); render(); window.scrollTo(0,0); setTimeout(celebrate,50); break;
-    case 'litAgain': newLit(); render(); break;
     /* paket soal */
     case 'examStart': S.exam={level:el.dataset.l,i:0,answers:[],done:false,confirm:false}; logEv('paket-mulai',`Paket ${LEVEL_INFO[el.dataset.l][0]}`,'',null); render(); window.scrollTo(0,0); break;
     case 'examMenu': S.exam=null; render(); window.scrollTo(0,0); break;
@@ -1580,6 +2088,58 @@ document.addEventListener('click',e=>{
       u.paket=u.paket||{}; const prev=u.paket[ex.level]; u.paket[ex.level]={last:nilai,best:Math.max(prev?prev.best:0,nilai),n:(prev?prev.n:0)+1};
       logEv('paket-selesai',`Paket ${name}`,String(nilai),nilai>=70);
       ex.done=true; ex.confirm=false; save(); render(); window.scrollTo(0,0); if(nilai>=70) setTimeout(celebrate,50); break; }
+    /* hutan pengetahuan */
+    case 'mod': S.mod=el.dataset.m; go('belajar'); break;
+    /* matematika di sekitar kita */
+    case 'story': newLit(el.dataset.id); render(); window.scrollTo(0,0); break;
+    case 'tap': { const id=el.dataset.id,t=S.lit; t.tapped=t.tapped.includes(id)?t.tapped.filter(x=>x!==id):[...t.tapped,id]; render(); break; }
+    case 'model': { const st=curStory(), i=+el.dataset.o; S.lit.model=i; logEv('literasi',st.logQ[0],strip(st.models[i]),i===st.modelOk); render(); break; }
+    case 'litNext': S.lit.step++; S.lit.fb=null; render(); window.scrollTo(0,0); break;
+    case 'litCheck': { const st=curStory(), t=S.lit; const r=check(t.input,mk(...st.work)); if(r.invalid){t.input='';render();return}
+      if(r.ok) r.msg=`Tepat! ${st.workOk}`; t.fb=r; logEv('literasi',st.logQ[1],t.input,r.ok); render(); break; }
+    case 'approx': { const st=curStory(), i=+el.dataset.o; S.lit.approx=i; logEv('literasi',st.logQ[2],st.apx[i],i===st.apxOk); render(); break; }
+    case 'concl': { const st=curStory(), i=+el.dataset.o; S.lit.concl=i; logEv('literasi',st.logQ[3],st.concl[i],i===st.conclOk); render(); break; }
+    case 'litDone': { const st=curStory(); S.lit.step=4; u.lit=u.lit||{}; const first=!u.lit[st.id]; u.lit[st.id]=true; u.litDone=true; save(); if(first) addStars(3); else checkBadges(); render(); window.scrollTo(0,0); setTimeout(celebrate,50); break; }
+    case 'litAgain': newLit(S.lit.story); render(); break;
+    case 'litMenu': newLit(); render(); window.scrollTo(0,0); break;
+    /* tantangan KAKA */
+    case 'gameStart': { newGame(el.dataset.g); logEv('game',`Mulai ${GAMES[el.dataset.g].name}`,'',null);
+      if(S.game.id==='balap') raceTimer=setInterval(()=>{ const g=S.game; if(!g||g.id!=='balap'||g.done){stopRace();return}
+        const left=g.end-Date.now(), b=document.getElementById('raceTime'), sc=document.getElementById('raceSec');
+        if(b) b.style.width=Math.max(0,left/600)+'%'; if(sc) sc.textContent=Math.max(0,Math.ceil(left/1000));
+        if(left<=0){ gameFinish(); render(); } },250);
+      render(); window.scrollTo(0,0); break; }
+    case 'gameMenu': stopRace(); S.game=null; render(); window.scrollTo(0,0); break;
+    case 'gPick': { const g=S.game, q=g.q, oi=+el.dataset.o; g.picked=oi; oi===q.correct?gameRight(q.plain,strip(q.options[oi])):gameWrong(q.plain,strip(q.options[oi])); render(); break; }
+    case 'tfPick': { const g=S.game, it=g.items[g.i], v=el.dataset.v==='1'; g.picked=v; v===it.a?gameRight(strip(it.s),v?'Benar':'Salah'):gameWrong(strip(it.s),v?'Benar':'Salah'); render(); break; }
+    case 'gNext': { const g=S.game; g.i++; g.picked=null; g.checked=null; g.ans=[];
+      if(g.i>=g.total) gameFinish(); else if(g.id==='tebak') g.q=genMix();
+      render(); window.scrollTo(0,0); break; }
+    case 'mL': S.game.sel=+el.dataset.i; S.game.flash=null; render(); break;
+    case 'mR': { const g=S.game, r=+el.dataset.i;
+      if(g.sel==null){ g.flash={msg:'Ketuk soal di kolom kiri dulu.',ok:false}; render(); return; }
+      if(r===g.sel){ g.matched.push(r); gameRight(g.pairs[r].plain,strip(g.pairs[r].r)); g.flash={msg:'Cocok! +1 ⭐',ok:true}; g.sel=null; if(g.matched.length===g.pairs.length) gameFinish(); }
+      else { gameWrong(g.pairs[g.sel].plain,strip(g.pairs[r].r)); g.flash={l:g.sel,r,msg:'Belum cocok, coba lagi.',ok:false}; }
+      render(); break; }
+    case 'sIn': { const g=S.game; if(g.ans.length<3) g.ans.push(+el.dataset.t); render(); break; }
+    case 'sOut': S.game.ans.splice(+el.dataset.k,1); render(); break;
+    case 'sCheck': { const g=S.game, p=g.probs[g.i], ok=g.ans.join(',')==='0,1,2'; g.checked=ok?'ok':'no';
+      ok?gameRight(`Susun langkah √${p.q.n}`,'urutan benar'):gameWrong(`Susun langkah √${p.q.n}`,'urutan salah'); render(); break; }
+    case 'rPick': { const g=S.game; if(g.done) return; const q=g.q, oi=+el.dataset.o;
+      if(oi===q.correct){ gameRight(q.plain,strip(q.options[oi])); g.flash=null; if(g.score>=g.total){ gameFinish(); render(); return; } }
+      else { gameWrong(q.plain,strip(q.options[oi])); g.flash='no'; }
+      g.q=genMix(); render(); break; }
+    /* misi rahasia KAKA */
+    case 'misiStart': case 'misiReplay': { const c=+el.dataset.c; S.misi={c,i:0,score:0,q:CHESTS[c].gen(),picked:null,phase:'q',replay:c<(u.chests||0)}; render(); window.scrollTo(0,0); break; }
+    case 'misiLocked': showToast('🔒 Buka peti sebelumnya dulu, ya!'); break;
+    case 'misiMap': S.misi=null; render(); window.scrollTo(0,0); break;
+    case 'mPick': { const m=S.misi, oi=+el.dataset.o, ok=oi===m.q.correct; m.picked=oi;
+      if(ok){ m.score++; addStars(1); starPop(); } logEv('misi',`${CHESTS[m.c].name}: ${m.q.plain}`,strip(m.q.options[oi]),ok); render(); break; }
+    case 'mNext': { const m=S.misi, name=CHESTS[m.c].name;
+      if(m.i<2){ m.i++; m.q=CHESTS[m.c].gen(); m.picked=null; }
+      else if(m.score>=2){ m.phase='open'; if(!m.replay&&m.c===(u.chests||0)){ u.chests=(u.chests||0)+1; addStars(5); } logEv('misi',`${name} dibuka`,`${m.score}/3`,true); save(); checkBadges(); setTimeout(celebrate,350); }
+      else { m.phase='fail'; logEv('misi',`${name} belum terbuka`,`${m.score}/3`,false); }
+      render(); window.scrollTo(0,0); break; }
     /* kalkulator */
     case 'ctab': S.calc.tab=el.dataset.t; S.calc.out=null; render(); break;
     case 'cn': S.calc.s.n=el.dataset.n; render(); break;
@@ -1630,7 +2190,7 @@ document.addEventListener('keydown',e=>{
 
 /* Mulai */
 (function init(){
-  /* Link aktivasi Si Akar dari pemilik: ...#ai=<kode>. Kode disimpan di perangkat ini lalu dihapus dari alamat. */
+  /* Link aktivasi KAKA dari pemilik: ...#ai=<kode>. Kode disimpan di perangkat ini lalu dihapus dari alamat. */
   if(location.hash.startsWith('#ai=')){
     try{ const c=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(4).replace(/-/g,'+').replace(/_/g,'/')))));
       if(c&&c.k&&AI_URLS[c.p]){ localStorage.setItem(AI_LKEY,JSON.stringify({provider:c.p,key:String(c.k),model:String(c.m||'')})); S.aiActivated=true; } }catch(_){}

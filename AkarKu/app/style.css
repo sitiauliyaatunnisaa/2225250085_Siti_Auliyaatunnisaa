@@ -264,7 +264,7 @@ table.tbl{border-collapse:collapse;font-size:.875rem;min-width:520px;width:100%}
 .sqone{display:flex;flex-direction:column;gap:8px;border-radius:20px;padding:14px;background:var(--kun-soft)}
 .sqone .out{font-size:1.3rem;font-weight:900;font-variant-numeric:tabular-nums}
 
-/* Asisten Si Akar (chat) */
+/* Asisten KAKA (chat) */
 .sheet.chat{height:90%;max-height:90%}
 .sheet.chat .wrap{overflow:visible}
 .sheet.chat .chathead{flex-direction:row;align-items:center;gap:10px;padding-block:12px 6px}
@@ -292,3 +292,145 @@ table.tbl{border-collapse:collapse;font-size:.875rem;min-width:520px;width:100%}
 
 /* Pemberitahuan singkat */
 .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:70;background:var(--dark);color:#fff;padding:12px 18px;border-radius:18px;font-weight:800;font-size:.9375rem;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(31,26,46,.35)}
+
+/* ================= KAKA & dunia petualangan ================= */
+img.kaka{display:block;width:100%;height:auto;mix-blend-mode:multiply;user-select:none;-webkit-user-drag:none}
+.avatar img.kaka,.msg.ai .who img.kaka{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.askbtn img.kaka{width:40px;height:40px;object-fit:cover;object-position:50% 20%;border-radius:50%}
+.act .pic img.kaka{width:72px;height:72px;object-fit:cover;object-position:50% 25%;border-radius:18px}
+.float{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.welcome-kaka{width:170px}
+.kaka-big{width:120px}
+.starpill{border:0;border-radius:999px;background:var(--kuning);font-weight:900;padding:0 14px;min-height:44px;cursor:pointer;box-shadow:var(--shadow)}
+
+/* Pemandangan hutan beranimasi */
+.scene-card{position:relative;border-radius:28px;overflow:hidden;min-height:190px;box-shadow:var(--shadow);background:#D6EEFC}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.scene .cloud{animation:drift 26s linear infinite}
+.scene .cloud.c2{animation-duration:34s;animation-delay:-10s}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(420px)}}
+.scene .tree{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.scene .leaf{animation:fallleaf 7s linear infinite}
+@keyframes fallleaf{0%{transform:translate(0,-10px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(40px,140px) rotate(320deg);opacity:0}}
+.scene .sun{transform-box:fill-box;transform-origin:center;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.scene-kaka{position:absolute;right:6px;bottom:4px;width:132px}
+.scene-text{position:relative;padding:18px 140px 18px 18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.scene-text h2{font-size:1.45rem}
+.scene-text mark{background:var(--kuning);padding:0 6px;border-radius:6px;color:var(--ink)}
+.scene-text .btn{min-height:46px;margin-top:4px}
+
+/* Gelembung ucapan KAKA */
+.say{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:end}
+.say img.kaka{width:76px}
+.say .bubble{background:var(--surface);border-radius:20px 20px 20px 6px;padding:12px 14px;box-shadow:var(--shadow);font-size:.95rem}
+
+/* Kartu dunia & pos materi (muncul bergantian) */
+.worlds,.trail{display:flex;flex-direction:column;gap:12px}
+.world,.station{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;border:0;border-radius:24px;padding:14px;text-align:left;cursor:pointer;width:100%;touch-action:manipulation;animation:rise .5s ease both;animation-delay:var(--d,0s)}
+.world b,.station b{font-size:1.05rem;font-weight:900;display:block}
+.world span,.station span{display:block}
+.world .wico{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.65);display:grid;place-items:center}
+.world .wico svg{width:40px;height:40px;animation:wiggle 3s ease-in-out infinite}
+.world .wico.gem{font-size:1.9rem}
+.world .wbadge{font-weight:900;font-size:.85rem;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.world>div span{font-size:.85rem;color:var(--muted);font-weight:600}
+.world:active,.station:active{transform:scale(.98)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-8deg)}96%{transform:rotate(8deg)}}
+.station .snum{width:52px;height:52px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:900;font-size:1.3rem;box-shadow:var(--shadow);position:relative;z-index:1}
+.station .snum.done{background:var(--success);color:#fff}
+.trail{position:relative}
+.trail::before{content:"";position:absolute;left:39px;top:30px;bottom:30px;border-left:4px dashed var(--lavender)}
+
+/* Mini game umum */
+.gq{border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.gq .mx{font-size:1.9rem}
+.gdots{display:flex;gap:6px;justify-content:center}
+.gdots span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.gdots span.ok{background:var(--ungu)}
+.gdots span.cur{background:var(--kuning);transform:scale(1.3)}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.starfly{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-weight:900;font-size:1.6rem;color:#C99A1E;animation:starfly 1s ease-out forwards;text-shadow:0 2px 0 #fff}
+@keyframes starfly{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-90px) scale(1.4)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr}
+.grid2 .opt{text-align:center;font-size:1.2rem;font-weight:800}
+
+/* Game 1: Tangkap Jawaban (gelembung naik) */
+.arena{position:relative;height:330px;border-radius:26px;overflow:hidden;background:#123C3A}
+.arena::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(123,196,127,.35),transparent 40%),radial-gradient(circle at 80% 30%,rgba(139,197,245,.25),transparent 45%)}
+.bubble-btn{position:absolute;left:var(--x);bottom:-80px;width:74px;height:74px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:radial-gradient(circle at 30% 30%,#fff,#BCA5F5 45%,#8061C9);color:var(--ink);font-weight:900;font-size:1.05rem;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:riseb 7s linear infinite;animation-delay:var(--dl);display:grid;place-items:center;padding:4px}
+.bubble-btn.b1{background:radial-gradient(circle at 30% 30%,#fff,#8BC5F5 45%,#4A90C8)}
+.bubble-btn.b2{background:radial-gradient(circle at 30% 30%,#fff,#F5A3C7 45%,#D45C93)}
+.bubble-btn.b3{background:radial-gradient(circle at 30% 30%,#fff,#FFE18A 45%,#E6B93A)}
+@keyframes riseb{0%{transform:translate(0,0)}25%{transform:translate(8px,-110px)}50%{transform:translate(-8px,-220px)}75%{transform:translate(6px,-330px)}100%{transform:translate(0,-440px)}}
+.bubble-btn.right{animation-play-state:paused;border-color:#4ADE80;box-shadow:0 0 0 6px rgba(74,222,128,.5)}
+.bubble-btn.wrong{animation-play-state:paused;border-color:#F87171}
+.bubble-btn.fade{animation-play-state:paused;opacity:.3}
+.kaka-drum{position:absolute;right:8px;bottom:8px;width:92px;border-radius:20px;overflow:hidden;background:#fff}
+.kaka-drum img.kaka{mix-blend-mode:normal}
+
+/* Game 2: Cocokkan */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcol{display:flex;flex-direction:column;gap:10px}
+.mtile{min-height:56px;border:2px solid var(--line);border-radius:18px;background:var(--surface);font-size:1.2rem;font-weight:800;cursor:pointer;touch-action:manipulation}
+.mtile.sel{border-color:var(--ungu);background:var(--lav-soft)}
+.mtile.done{border-color:var(--success);background:var(--success-bg);opacity:.75}
+
+/* Game 3: Susun langkah */
+.slots,.pool{display:flex;flex-direction:column;gap:8px}
+.stile{min-height:52px;border:2px dashed var(--lavender);border-radius:16px;background:var(--surface);font-size:1.15rem;font-weight:800;cursor:pointer;text-align:left;padding:8px 14px;touch-action:manipulation;animation:rise .3s ease both}
+.stile.in{border-style:solid;border-color:var(--ungu);background:var(--lav-soft)}
+
+/* Game 4: Benar atau Salah */
+.tfrow .tf{min-height:64px;font-size:1.15rem;background:var(--surface);box-shadow:var(--shadow)}
+.tf.right{background:var(--success-bg);color:var(--success);box-shadow:0 0 0 3px var(--success)}
+.tf.wrong{background:var(--danger-bg);color:var(--danger)}
+.tf.fade{opacity:.4}
+
+/* Game 5: Balapan KAKA */
+.race{display:flex;flex-direction:column;gap:8px}
+.track{position:relative;height:84px;border-radius:20px;background:repeating-linear-gradient(90deg,#9AD69D 0 28px,#8CCB8F 28px 56px);overflow:hidden}
+.track .finish{position:absolute;right:8px;top:22px;font-size:1.8rem}
+.runner{position:absolute;bottom:6px;width:64px;transition:left .5s ease}
+.runner img.kaka{border-radius:14px;mix-blend-mode:normal;animation:hop .5s ease-in-out infinite alternate}
+@keyframes hop{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.timebar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.timebar i{display:block;height:100%;background:var(--accent);transition:width .25s linear}
+
+/* Misi Rahasia: peta peti harta */
+.map{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px;border-radius:28px;background:linear-gradient(#BDE6F6,#A8DDA9 35%,#7BC47F)}
+.chest-node{border:0;background:rgba(255,255,255,.6);border-radius:22px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-weight:800;font-size:.85rem;text-align:center;touch-action:manipulation}
+.chest-node.n4{grid-column:1 / -1;justify-self:center;width:60%}
+.chest-node svg{width:90px;height:80px}
+.chest-node.ready svg{animation:glow 1.6s ease-in-out infinite}
+.chest-node.locked{opacity:.7}
+@keyframes glow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #FFE18A)}50%{transform:scale(1.07);filter:drop-shadow(0 0 10px #FFE18A)}}
+.chest-big svg{width:170px;height:150px}
+.chest-big.opening .coins{animation:coins 1s .2s ease both}
+@keyframes coins{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.chest-big.opening{animation:pop .5s ease}
+.misi-head{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center}
+.misi-head svg{width:70px;height:62px}
+
+/* Galeri Prestasi */
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.badge{border-radius:22px;padding:14px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;filter:grayscale(1);opacity:.75;animation:rise .5s ease both;animation-delay:var(--d,0s);min-width:0}
+.badge .bem{font-size:2.2rem}
+.badge.got{filter:none;opacity:1;background:var(--kun-soft);position:relative;overflow:hidden}
+.badge.got::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.twinkle{animation:pulse 2.2s ease-in-out infinite;display:inline-block}
+
+@media (max-width:360px){ .scene-text{padding-right:108px} .scene-kaka{width:104px} .match{gap:8px} .mtile{font-size:1.05rem} }
+@media (prefers-reduced-motion: reduce){
+  .float,.scene .cloud,.scene .tree,.scene .leaf,.scene .sun,.world,.station,.world .wico svg,.runner img.kaka,.chest-node.ready svg,.chest-big,.chest-big .coins,.badge,.badge.got::after,.twinkle,.stile,.starfly{animation:none!important}
+  .bubble-btn{animation-duration:30s}
+}
+
+/* Foto profil KAKA tetap bulat dan menampilkan wajah */
+.hello > .avatar{flex:0 0 56px;width:56px}
+.avatar img.kaka,.msg.ai .who img.kaka{transform:scale(1.5) translateY(6%)}

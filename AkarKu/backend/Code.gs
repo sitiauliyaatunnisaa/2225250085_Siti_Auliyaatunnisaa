@@ -209,7 +209,7 @@ const AI_MAX_PER_DAY = 1500;    // batas seluruh aplikasi per hari
 
 /* ↓↓↓ Instruksi pedagogis untuk AI. Sesuaikan bagian RMT dengan ringkasan dari dosen. ↓↓↓ */
 const TUTOR_PROMPT = [
-  'Kamu adalah "Si Akar", asisten belajar matematika untuk siswa SMP kelas IX pada materi bilangan bentuk akar',
+  'Kamu adalah "KAKA", asisten belajar matematika untuk siswa SMP kelas IX pada materi bilangan bentuk akar',
   '(menyederhanakan, operasi, merasionalkan penyebut, dan soal cerita/literasi matematika).',
   'Peranmu adalah PEMBIMBING PROSES BERPIKIR MATEMATIS, bukan pemberi jawaban.',
   '',
