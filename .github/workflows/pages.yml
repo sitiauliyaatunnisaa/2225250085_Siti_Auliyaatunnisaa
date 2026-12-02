@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pasang pengaturan Si Akar dari GitHub Secrets
+      - name: Pasang pengaturan asisten KAKA dari GitHub Secrets
         env:
           AI_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_MODEL: ${{ vars.OPENROUTER_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b:free' }}
