@@ -34,14 +34,17 @@ Urutan yang disarankan: **Masuk → Hutan Pengetahuan → Tantangan KAKA → Mis
 7. Tombol **📘 Kartu rumus** dan **🔢 Tabel kuadrat** di bagian bawah bisa dibuka kapan saja.
 
 ### 3. Mini game (🎮 Tantangan KAKA)
-Setiap jawaban benar memberi **1 bintang ⭐**. Ada 5 game:
-- **🫧 Tangkap Jawaban:** ketuk gelembung yang berisi jawaban benar (10 soal).
-- **🔗 Cocokkan Pasangan:** ketuk soal di kiri, lalu jawabannya di kanan (5 pasang).
-- **🧩 Susun Langkah:** ketuk langkah-langkah penyelesaian sesuai urutan yang benar, lalu tekan **Periksa** (4 soal).
-- **⚖️ Benar atau Salah?:** tentukan apakah pernyataan tentang bentuk akar itu benar (10 soal).
-- **🏁 Balapan KAKA:** jawab cepat agar KAKA sampai garis finis dalam 60 detik (10 soal).
+Setiap jawaban benar memberi **1 bintang ⭐**. Jawaban benar berturut-turut memunculkan 🔥. Ada 6 game:
+- **🫧 Tangkap Jawaban!:** gelembung bergelantungan di sulur hutan. Ketuk gelembung berisi jawaban benar supaya ditangkap KAKA (8 soal, makin lama makin sulit).
+- **🧩 Susun Puzzle Akar:** ketuk kepingan puzzle sesuai urutan langkah penyelesaian sampai puzzle utuh. Hati-hati, ada 1 keping pengecoh (4 puzzle).
+- **🚪 Buka Pintu Ajaib:** pilih kunci berisi jawaban benar untuk membuka pintu. Ada 6 pintu, dari mudah sampai sulit. Kunci yang salah boleh diganti kunci lain.
+- **⏱️ Siapa Paling Cepat?:** jawab 5 soal sebelum jam sampai garis finis (75 detik). Setelah selesai, skor, waktu, dan **pembahasan setiap soal** tampil.
+- **🔗 Cocokkan Pasangan:** ketuk kartu soal (ungu), lalu kartu jawabannya (kuning) (5 pasang).
+- **⚖️ Benar atau Salah?:** tentukan apakah pernyataan KAKA benar (8 soal).
 
-Setelah game selesai, skor dan bintang tampil. Tekan **Main lagi** atau kembali ke daftar game.
+Setelah game selesai, skor dan bintang tampil. Tekan **Main lagi** atau **Game lain**.
+
+> 🔊 **Musik:** AkarKu memutar musik santai, dan musik ceria saat bermain game. Tekan tombol 🔊/🔇 di pojok kanan atas untuk menyalakan atau mematikan musik. Musik otomatis diam saat mengerjakan kuis dan Paket Soal.
 
 ### 4. Buka peti harta (🧰 Misi Rahasia KAKA)
 1. Ada **5 peti harta** yang makin sulit: Kuadrat Sempurna → Akar Mudah → Akar Sedang → Akar Sejenis → Kali dan Bagi.
@@ -60,9 +63,19 @@ Lihat jumlah bintangmu dan 6 lencana beserta kemajuannya:
 - **🌳 Penjelajah Akar:** selesaikan 4 pos Hutan Pengetahuan.
 - **⭐ Bintang Ketelitian:** kumpulkan 30 bintang.
 - **🧠 Master Penyederhanaan:** jawab benar 10 soal Latihan.
-- **🏆 Juara Tantangan KAKA:** mainkan kelima game.
+- **🏆 Juara Tantangan KAKA:** mainkan semua game.
 - **💰 Pemburu Harta:** buka 5 peti Misi Rahasia.
 - **🌏 Penjelajah Cerita:** selesaikan 3 cerita Matematika di Sekitar Kita.
+
+Di halaman ini juga ada:
+- **🎨 Kostum KAKA:** pakaikan kostum yang terbuka dengan bintang, yaitu Pita (10 ⭐), Kacamata (20 ⭐), Mahkota (35 ⭐), Aura Bintang (50 ⭐), dan Pelangi (75 ⭐).
+- **🏆 Papan Prestasi:** rekap materi, komik, game, peti, cerita, dan Soal Hari Ini.
+
+### Fitur kejutan di Beranda
+- **💬 Pesan dari KAKA:** motivasi dan tips belajar yang berganti setiap hari.
+- **🎯 Soal Hari Ini:** satu soal baru setiap hari. Jawab benar dapat **+3 ⭐**.
+- **🌱 Benih Pengetahuan:** pohon KAKA tumbuh setiap kamu menyelesaikan pos materi, dari benih sampai pohon berbuah.
+- **📖 Komik Matematika:** 3 cerita bergambar (Kebun Persegi, Rahasia Akar Sejenis, Tangga Pak RT). Satu panel per layar, tekan **Lanjut →**. Komik yang selesai dibaca memberi **+2 ⭐**.
 
 ### 7. Berlatih (✏️ Latihan Soal)
 1. Buka **Latihan Soal** dari bagian *Latihan dan Alat Bantu* di Beranda. Pilih tingkat **Mudah**, **Sedang**, atau **Sulit**.

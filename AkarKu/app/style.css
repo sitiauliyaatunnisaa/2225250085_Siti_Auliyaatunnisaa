@@ -434,3 +434,237 @@ img.kaka{display:block;width:100%;height:auto;mix-blend-mode:multiply;user-selec
 /* Foto profil KAKA tetap bulat dan menampilkan wajah */
 .hello > .avatar{flex:0 0 56px;width:56px}
 .avatar img.kaka,.msg.ai .who img.kaka{transform:scale(1.5) translateY(6%)}
+
+/* ===== Musik, game baru, komik, kostum, soal harian ===== */
+.center{text-align:center}
+.circ.snd{font-size:1.15rem}
+@media (max-width:380px){ .top .prog .bar{display:none} .top .wrap{gap:6px} }
+.hello .snd{flex:0 0 44px;width:44px;height:44px}
+.emo{font-size:2rem}
+
+/* KAKA berkostum */
+.kwrap{position:relative;display:block;font-size:24px;line-height:1}
+.kwrap.float{animation:bob 3.2s ease-in-out infinite}
+.kwrap.jump{animation:jump 1s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px) rotate(-3deg)}60%{transform:translateY(-14px) rotate(3deg)}}
+.kwrap .acc{position:absolute;font-style:normal;pointer-events:none;z-index:2;line-height:1}
+.acc.pita{left:14%;top:8%;font-size:1.5em;transform:rotate(-20deg)}
+.acc.kaca{left:47%;top:44%;font-size:1.7em;transform:translate(-50%,-50%)}
+.acc.mahkota{left:58%;top:-10%;font-size:1.9em;transform:translateX(-50%) rotate(10deg)}
+.acc.s1,.acc.s2,.acc.s3{font-size:1.1em;animation:orbit 3s ease-in-out infinite}
+.acc.s1{left:4%;top:20%} .acc.s2{right:2%;top:8%;animation-delay:-1s} .acc.s3{right:8%;bottom:20%;animation-delay:-2s}
+@keyframes orbit{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.2) rotate(20deg);opacity:1}}
+.cos-aura img.kaka{filter:drop-shadow(0 0 8px #FFE18A) drop-shadow(0 0 4px #FFE18A);mix-blend-mode:normal}
+.acc.pelangi{left:50%;top:6%;font-size:3.2em;transform:translateX(-50%);opacity:.65;z-index:0}
+.cos-pelangi img.kaka{position:relative;z-index:1}
+.welcome-kaka .kwrap{font-size:34px}
+
+/* Pesan KAKA, soal hari ini, pohon */
+.kmsg img.kaka{width:64px} .kmsg{grid-template-columns:64px 1fr}
+.daily .dhead{display:flex;gap:12px;align-items:center}
+.daily .dhead b{display:block;font-size:1.1rem;font-weight:900}
+.dico{font-size:2rem;animation:wiggle 3s ease-in-out infinite;display:inline-block}
+.daily .mx{font-size:1.6rem}
+.daily .opt{text-align:center;font-weight:800}
+.tree-card{flex-direction:row;align-items:center;gap:14px}
+.tree-card b{display:block;font-size:1.1rem;font-weight:900}
+.tree-card>div:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.treebox{flex:0 0 96px;width:96px}
+.treebox svg{display:block;width:100%}
+.treesway{transform-origin:60px 100px;animation:sway 4s ease-in-out infinite}
+.fruit{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+/* Menu game: kartu arkade */
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{border:0;border-radius:24px;padding:10px 10px 12px;text-align:left;display:flex;flex-direction:column;gap:6px;cursor:pointer;touch-action:manipulation;min-width:0;box-shadow:var(--shadow);animation:rise .5s ease both;animation-delay:var(--d,0s);background:var(--surface)}
+.gcard:active{transform:scale(.97)}
+.gcard .gart svg{display:block;width:100%;height:auto;border-radius:16px}
+.gcard b{font-size:1rem;font-weight:900;line-height:1.25}
+.gcard .gdesc{font-size:.8rem;color:var(--muted);font-weight:600;line-height:1.35}
+.gcard .gfoot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto}
+.grec{font-size:.75rem;font-weight:800;background:rgba(255,255,255,.8);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.gplay{font-size:.8rem;font-weight:900;color:#fff;background:var(--dark);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.g-hutan{background:#E3F5EC} .g-puzzle{background:var(--biru-soft)} .g-pintu{background:var(--lav-soft)} .g-cepat{background:var(--kun-soft)} .g-cocok{background:#FDECF4} .g-bs{background:var(--cream)}
+.wrap.gstage{display:flex;flex-direction:column;gap:14px;padding-top:4px;padding-bottom:16px}
+.swing{animation:swing 2.6s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.wob{animation:wob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) rotate(2deg)}}
+.glowdoor{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.keyfly{animation:wob 1.8s ease-in-out infinite;transform-box:fill-box}
+.hand{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tilt{animation:tilt 3s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.dash{animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.ff{animation:blink 1.6s ease-in-out infinite}
+
+/* HUD game */
+.hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.hpill{background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:900;font-size:.9rem;box-shadow:var(--shadow)}
+.hpill.fire{background:#FFE4D6;animation:pulse 1s ease-in-out infinite}
+
+/* Game 1: Tangkap Jawaban (hutan dan sulur) */
+.jungle{position:relative;height:400px;border-radius:26px;overflow:hidden;background:linear-gradient(#0F3D3A,#155E57 55%,#1E7A63);box-shadow:inset 0 -30px 40px rgba(0,0,0,.25)}
+.canopy{position:absolute;left:-10%;right:-10%;top:-30px;height:70px;background:radial-gradient(circle at 10% 60%,#1F6B4A 0 28px,transparent 29px),radial-gradient(circle at 30% 50%,#25805A 0 34px,transparent 35px),radial-gradient(circle at 52% 60%,#1F6B4A 0 30px,transparent 31px),radial-gradient(circle at 74% 50%,#25805A 0 34px,transparent 35px),radial-gradient(circle at 94% 60%,#1F6B4A 0 30px,transparent 31px)}
+.fireflies i{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:#FDE68A;box-shadow:0 0 10px 3px rgba(253,230,138,.7);animation:firefly 4s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes firefly{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(14px,-18px);opacity:1}}
+.jg-q{position:absolute;left:12px;right:12px;top:14px;z-index:3;background:radial-gradient(circle at 50% 50%,#fff 60%,#FCE7F3);border:4px solid #F472B6;border-radius:26px;padding:6px 12px 6px 44px;box-shadow:0 0 0 6px rgba(244,114,182,.25),0 8px 20px rgba(0,0,0,.25)}
+.jg-q .petal{position:absolute;left:8px;top:50%;margin-top:-.8rem;font-size:1.6rem;line-height:1;animation:spin 8s linear infinite}
+.jg-q .mx{font-size:1.5rem;text-align:center;color:var(--ink)}
+.vines{position:absolute;left:0;right:0;top:86px;display:grid;grid-template-columns:repeat(3,1fr);height:230px}
+.vine{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite;animation-delay:var(--dl)}
+.vine .stem{display:block;width:4px;height:var(--len);background:repeating-linear-gradient(#4ADE80 0 10px,#22A55A 10px 14px);border-radius:2px}
+.berry{width:84px;height:84px;margin-top:-4px;border-radius:50%;border:3px solid rgba(167,243,208,.9);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9) 0 8%,rgba(45,212,191,.55) 30%,rgba(15,61,58,.85) 75%);color:#fff;font-weight:900;font-size:1.15rem;cursor:pointer;touch-action:manipulation;box-shadow:0 0 18px rgba(45,212,191,.6),inset 0 -6px 12px rgba(0,0,0,.25);display:grid;place-items:center;padding:4px;text-shadow:0 2px 4px rgba(0,0,0,.5);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.berry:active{transform:scale(.92)}
+.berry.caught{animation:catch .8s cubic-bezier(.5,-0.4,.7,1) forwards;border-color:#4ADE80;box-shadow:0 0 0 6px rgba(74,222,128,.55),0 0 30px #4ADE80}
+@keyframes catch{0%{transform:scale(1.15)}30%{transform:scale(1.25)}100%{transform:translate(var(--tx),190px) scale(.2);opacity:0}}
+.berry.right{border-color:#4ADE80;box-shadow:0 0 0 6px rgba(74,222,128,.55),0 0 30px #4ADE80;animation:pulse 1s ease-in-out infinite}
+.berry.wrong{background:radial-gradient(circle at 35% 30%,#7C5AA6,#3B1F6E 70%);border-color:#F87171;animation:shake .4s ease 2}
+.berry.fade{opacity:.35;animation:none}
+.jg-kaka{position:absolute;right:10px;bottom:10px;width:96px;z-index:2;animation:bob 2.6s ease-in-out infinite}
+.jg-kaka img.kaka{mix-blend-mode:normal;border-radius:22px;background:#FFF9F0;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.jg-kaka.happy{animation:jump .7s ease-in-out 2}
+.jg-kaka.sad{filter:saturate(.6)}
+.jg-kaka .plus{position:absolute;left:-30px;top:-20px;font-weight:900;color:#FDE68A;font-size:1.3rem;text-shadow:0 2px 6px rgba(0,0,0,.5);animation:starfly2 1.2s ease-out forwards}
+@keyframes starfly2{from{opacity:0;transform:translateY(10px)}30%{opacity:1}to{opacity:0;transform:translateY(-50px) scale(1.3)}}
+
+/* Game 2: Susun Puzzle Akar */
+.pz-board{position:relative;display:flex;flex-direction:column;padding:16px 14px 20px;border-radius:26px;background:repeating-radial-gradient(circle at 10px 10px,rgba(255,255,255,.7) 0 3px,transparent 3px 20px),#7DD3C8;box-shadow:var(--shadow)}
+.pz{position:relative;min-height:62px;border:3px solid #1F1A2E;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 10px;font-weight:800;background:#fff;color:var(--ink);touch-action:manipulation;box-sizing:border-box;width:100%;font-family:inherit}
+.pz .mx{font-size:1.3rem;padding:2px 0;max-width:100%}
+.pz-board .pz+.pz{margin-top:-3px}
+.pz-board .pz::after{content:"";position:absolute;left:50%;bottom:-14px;width:20px;height:20px;margin-left:-13px;border-radius:50%;background:inherit;border:3px solid #1F1A2E;border-top-color:transparent;border-left-color:transparent;transform:rotate(45deg);z-index:1}
+.pz-board .pz.c3::after{display:none}
+.pz.c0{background:#FFE18A} .pz.c1{background:#BCA5F5} .pz.c2{background:#8BC5F5} .pz.c3{background:#F5A3C7}
+.pz.slot{background:rgba(255,255,255,.5);border-style:dashed;color:rgba(31,26,46,.45);font-size:1.4rem}
+.pz.slot::after{background:#C9EDE8!important;border-style:dashed}
+.pz.in{cursor:pointer;animation:snap .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes snap{from{transform:scale(1.15) rotate(-4deg)}to{transform:none}}
+.pz.in.bad{box-shadow:0 0 0 4px var(--danger);animation:shake .4s ease}
+.pz-board.solved .pz{box-shadow:0 0 0 3px #4ADE80;animation:glowpz 1.2s ease-in-out 2}
+@keyframes glowpz{50%{filter:brightness(1.15)}}
+.pz-owl{position:absolute;right:10px;top:-14px;font-size:2rem;animation:jump .8s ease-in-out infinite;z-index:3}
+.pz-pool{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;padding-right:10px}
+.pz.loose{cursor:pointer;background:#fff;transform:rotate(var(--r));animation:rise .4s ease both;animation-delay:var(--d);box-shadow:0 6px 0 rgba(31,26,46,.18)}
+.pz.loose:nth-child(4n+1){background:#E4F2FE} .pz.loose:nth-child(4n+2){background:#FFF5D1} .pz.loose:nth-child(4n+3){background:#EFE8FF} .pz.loose:nth-child(4n){background:#FDECF4}
+.pz.loose::before{content:"";position:absolute;right:-13px;top:50%;width:16px;height:16px;margin-top:-11px;border-radius:50%;background:inherit;border:3px solid #1F1A2E;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(45deg)}
+.pz.loose .mx{font-size:1.05rem}
+.pz[disabled]{cursor:default}
+
+/* Game 3: Buka Pintu Ajaib */
+.mforest{position:relative;border-radius:26px;overflow:hidden;padding:12px 12px 52px;display:flex;flex-direction:column;align-items:center;gap:8px;background:radial-gradient(circle at 50% 40%,#6D3FB8 0,#3B1F6E 60%,#24124A)}
+.mf-bg .mush{position:absolute;bottom:0;width:46px;height:56px}
+.mush::before{content:"";position:absolute;left:0;right:0;top:0;height:28px;border-radius:28px 28px 8px 8px;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.mush::after{content:"";position:absolute;left:17px;width:12px;top:24px;bottom:0;background:#FFF9F0;border-radius:4px}
+.mush.m1{left:8px;--c:#F472B6} .mush.m2{right:10px;--c:#2DD4BF;transform:scale(1.2);transform-origin:bottom} .mush.m3{left:60px;--c:#FBBF24;transform:scale(.7);transform-origin:bottom}
+.dpath{position:relative;z-index:2;display:flex;align-items:center}
+.dpath i{width:12px;height:3px;background:rgba(255,255,255,.35)}
+.dstep{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:900;background:rgba(255,255,255,.2);color:#fff}
+.dstep.done{background:#FFE18A;color:#5B3FA3}
+.dstep.cur{background:#F472B6;box-shadow:0 0 0 4px rgba(244,114,182,.4);animation:pulse 1.2s ease-in-out infinite}
+.door-wrap{position:relative;z-index:2;width:140px}
+.door-svg{display:block;width:100%;overflow:visible}
+.door-leaf{transform-origin:30px 100px;transform-box:view-box;transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+.door-wrap.open .door-leaf{transform:scaleX(.18) skewY(-6deg)}
+.door-wrap.open{filter:drop-shadow(0 0 22px rgba(255,225,138,.8))}
+.door-burst{animation:pulse 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.door-q{position:relative;z-index:2;width:100%;box-sizing:border-box;background:rgba(255,255,255,.95);border-radius:20px;padding:8px 12px;text-align:center}
+.door-q .mx{font-size:1.45rem;text-align:center}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keybtn{min-height:84px;border:0;border-radius:20px;background:linear-gradient(#FFF5D1,#FFE18A);box-shadow:0 6px 0 #E6B93A;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:900;font-size:1.1rem;padding:6px;min-width:0;color:var(--ink)}
+.keybtn .keyico{width:44px;animation:wob 2s ease-in-out infinite}
+.keybtn:active{transform:translateY(4px);box-shadow:0 2px 0 #E6B93A}
+.keybtn.wrong{background:var(--danger-bg);box-shadow:0 6px 0 #F3B4AE;opacity:.7;animation:shake .4s ease}
+.keybtn.right{background:var(--success-bg);box-shadow:0 0 0 4px var(--success)}
+.keybtn.right .keyico{animation:keyturn .6s ease forwards}
+@keyframes keyturn{to{transform:rotate(90deg) scale(1.1)}}
+.keybtn.fade{opacity:.35}
+
+/* Game 4: Siapa Paling Cepat? */
+.cepat{display:flex;flex-direction:column;gap:12px}
+.clockrow{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.clock{position:relative;width:96px;animation:bob 2s ease-in-out infinite}
+.clock svg{display:block;width:100%}
+.clock b{position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-size:1rem;font-weight:900;background:var(--dark);color:#fff;border-radius:999px;width:46px;margin:0 auto}
+.clock.hurry{animation:shake .5s ease infinite}
+.lanes{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lane{display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:center}
+.lname{font-size:.75rem;font-weight:900;color:var(--muted)}
+.ltrack{position:relative;height:40px;border-radius:12px;background:repeating-linear-gradient(90deg,#E4F2FE 0 14px,#fff 14px 28px)}
+.runner2{position:absolute;top:2px;width:36px;height:36px;transition:left .4s ease;display:grid;place-items:center;font-size:1.5rem}
+.runner2 img.kaka{border-radius:10px;mix-blend-mode:normal;animation:hop .4s ease-in-out infinite alternate}
+.runner2.jam{transition:left .25s linear}
+.ltrack .flag{position:absolute;right:2px;top:6px;font-size:1.2rem}
+.fastopts{gap:12px}
+.fastopts .opt{min-height:64px;font-size:1.3rem;border:0;color:var(--ink);box-shadow:0 5px 0 rgba(31,26,46,.12)}
+.fo0{background:#DCFCE7} .fo1{background:#E0E7FF} .fo2{background:#FFF5D1} .fo3{background:#E4F2FE}
+.fastopts .opt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(31,26,46,.12)}
+.rv{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.rv:first-of-type{border-top:0}
+.rvno{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff}
+.rv.ok .rvno{background:var(--success)} .rv.no .rvno{background:var(--danger)}
+.rv .mx{font-size:1.2rem}
+.rv p{margin:2px 0}
+
+/* Benar atau Salah */
+.bs-stage{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:end}
+.bs-kaka{animation:bob 2.6s ease-in-out infinite}
+.bs-kaka.happy{animation:jump .7s ease-in-out 2} .bs-kaka.sad{filter:saturate(.5)}
+.bs-card{background:var(--surface);border-radius:24px 24px 24px 6px;padding:14px;box-shadow:var(--shadow);min-width:0;animation:pop .4s ease}
+.bs-card .mx{font-size:1.5rem}
+.bsrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bsbtn{min-height:96px;border:0;border-radius:26px;font-weight:900;font-size:1.15rem;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--surface);box-shadow:0 6px 0 var(--line);color:var(--ink)}
+.bsbtn span{font-size:2rem}
+.bsbtn.yes{background:#E8F6EC} .bsbtn.nope{background:#FDECEA}
+.bsbtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.bsbtn.right{box-shadow:0 0 0 4px var(--success);animation:pop .4s ease}
+.bsbtn.wrong{box-shadow:0 0 0 4px var(--danger);animation:shake .4s ease}
+.bsbtn.fade{opacity:.4}
+
+/* Cocokkan: kartu warna */
+.mtile{animation:rise .4s ease both;animation-delay:var(--d,0s);border:0;box-shadow:0 5px 0 rgba(31,26,46,.1)}
+.mtile.ml{background:var(--lav-soft)} .mtile.mr{background:var(--kun-soft)}
+.mtile.sel{box-shadow:0 0 0 4px var(--ungu);transform:scale(1.04)}
+.mtile.done{animation:matched .5s ease forwards}
+@keyframes matched{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(.92);opacity:.35}}
+
+/* Hasil game */
+.starsrow{display:flex;gap:6px;justify-content:center}
+.bigstar{font-size:2.4rem;filter:grayscale(1);opacity:.35}
+.bigstar.on{filter:none;opacity:1;animation:starin .5s cubic-bezier(.3,1.6,.6,1) both;animation-delay:var(--d)}
+@keyframes starin{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+
+/* Komik */
+.comic{position:relative;border:4px solid var(--dark);border-radius:22px;overflow:hidden;height:min(62vh,440px);min-height:340px;width:100%;box-sizing:border-box;background:#fff;animation:pop .35s ease}
+.comic .cbg{position:absolute;inset:0;width:100%;height:100%}
+.cbubble{position:absolute;left:12px;right:12px;top:12px;background:#fff;border:3px solid var(--dark);border-radius:20px;padding:10px 14px;font-weight:800;font-size:1rem;z-index:2;animation:rise .4s ease both}
+.cbubble::after{content:"";position:absolute;left:34px;bottom:-14px;border:12px solid transparent;border-top-color:var(--dark);border-bottom:0}
+.cmx{position:absolute;left:12px;right:12px;top:40%;z-index:2;text-align:center;border-radius:16px;padding:6px 10px;background:rgba(255,255,255,.92);animation:rise .5s ease both;animation-delay:.15s}
+.cmx .mx{font-size:1.35rem;white-space:normal;text-align:center}
+.cmx.chalk{background:transparent;color:#fff}
+.ckaka{position:absolute;left:8px;bottom:6px;width:40%;max-width:170px;z-index:1}
+.ckaka img.kaka{mix-blend-mode:normal;border-radius:20px;background:#fff}
+.cno{position:absolute;right:10px;bottom:10px;background:var(--dark);color:#fff;border-radius:999px;font-weight:900;padding:2px 10px;font-size:.85rem}
+.sway2{animation:sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+
+/* Kostum dan papan prestasi */
+.cosgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cos{border:0;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;cursor:pointer;touch-action:manipulation;min-width:0;color:var(--ink)}
+.cos b{font-size:.8rem;font-weight:900;line-height:1.2}
+.cos .small{font-size:.72rem}
+.cos .cprev{width:64px;height:64px;display:grid;place-items:center}
+.cos .cprev .kwrap{width:64px;font-size:13px}
+.cos.on{box-shadow:0 0 0 3px var(--ungu);background:var(--lav-soft)}
+.cos.locked{opacity:.6}
+.cos .lock{font-size:1.8rem}
+.pboard{display:grid;grid-template-columns:28px 1fr auto;gap:8px 10px;align-items:center}
+.pboard .pv{text-align:right;font-weight:900}
+
+@media (max-width:360px){ .gcards{gap:8px} .gcard{padding:8px} .berry{width:74px;height:74px;font-size:1rem} .keybtn{font-size:1rem} .cosgrid{gap:6px} }
+@media (prefers-reduced-motion: reduce){
+  .kwrap.float,.kwrap.jump,.acc,.dico,.treesway,.fruit,.gcard,.swing,.wob,.glowdoor,.keyfly,.hand,.tilt,.dash,.ff,.hpill.fire,.fireflies i,.jg-q .petal,.vine,.berry,.jg-kaka,.pz.loose,.pz-owl,.dstep.cur,.door-burst,.keybtn .keyico,.clock,.runner2 img.kaka,.bs-kaka,.mtile,.bigstar.on,.comic,.cbubble,.cmx,.sway2{animation:none!important}
+  .door-leaf{transition:none}
+}
