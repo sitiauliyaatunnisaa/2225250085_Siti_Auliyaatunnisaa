@@ -454,6 +454,42 @@ function genAdd(){ const m=pick([2,3,5,6,7]); let a=rnd(1,7),b=rnd(1,6); const p
 function genMul(){ const m=pick([2,3,5,6]),k=rnd(2,4),a=m,b=m*k*k; return mcq(`${R(a)} × ${R(b)} = …`,`√${a} × √${b}`,String(m*k),[String(a+b),String(m*k*2),String(a*b)],`${R(a)} × ${R(b)} = ${R(a*b)} = ${m*k}.`); }
 function genRat(){ const b=pick([2,3,5,6,7]),t=rnd(1,4),a=b*t; return mcq(`${FR(num(a),R(b))} = …`,`${a}/√${b}`,CR(t,b),[CR(a,b),String(t),R(a)],`Kalikan dengan ${FR(R(b),R(b))}: ${FR(a+R(b),b)} = ${CR(t,b)}.`); }
 const genMix=()=>Math.random()<.5?genPerfect():genSimp('mudah');
+/* ================= Soal cerita (Latihan dan game) =================
+   Cerita pendek (maksimal ±40 kata) dari kehidupan anak SMP. Setiap cerita berujung pada satu bentuk akar
+   yang perlu disederhanakan, lalu jawaban ditafsirkan dengan nilai pendekatan dan satuannya. */
+const STORY_SQ=[
+ {em:'🌷',unit:'m',t:n=>`Bu Sari membuat taman bunga berbentuk persegi di depan kelas. Luas tamannya ${n} m².`,ask:'Berapa panjang sisi taman?',sym:'s'},
+ {em:'🦢',unit:'cm',t:n=>`Dina punya kertas origami persegi seluas ${n} cm². Ia ingin melipatnya menjadi burung bangau.`,ask:'Berapa panjang sisi kertas itu?',sym:'s'},
+ {em:'🐟',unit:'dm',t:n=>`Pak Budi membuat kolam ikan koi berbentuk persegi. Luas dasar kolamnya ${n} dm².`,ask:'Berapa panjang sisi kolam?',sym:'s'},
+ {em:'🎤',unit:'m',t:n=>`Panggung pentas seni kelas IX berbentuk persegi. Luas panggungnya ${n} m².`,ask:'Berapa panjang sisi panggung?',sym:'s'},
+ {em:'🥬',unit:'m',t:n=>`Klub sains menanam sayur hidroponik di lahan persegi seluas ${n} m².`,ask:'Berapa panjang sisi lahan itu?',sym:'s'},
+ {em:'📰',unit:'dm',t:n=>`OSIS mencetak poster persegi untuk mading sekolah. Luas posternya ${n} dm².`,ask:'Berapa panjang sisi poster?',sym:'s'},
+ {em:'🐱',unit:'dm',t:n=>`Rina menjahit alas tidur persegi untuk kucingnya, Mochi. Luas alasnya ${n} dm².`,ask:'Berapa panjang sisi alas itu?',sym:'s'}
+];
+const STORY_DIAG=[
+ {em:'🧱',unit:'cm',t:k=>`Rafi memasang ubin persegi bersisi ${k} cm. Ia menempel pita hias tepat di diagonal ubin.`,ask:k=>`Panjang pita = √(${k}² + ${k}²). Berapa panjangnya?`,sym:'d'},
+ {em:'🪁',unit:'dm',t:k=>`Kerangka layang-layang Bima berbentuk persegi bersisi ${k} dm. Sebatang bambu dipasang di diagonalnya.`,ask:k=>`Panjang bambu = √(${k}² + ${k}²). Berapa panjangnya?`,sym:'d'},
+ {em:'⚽',unit:'m',t:k=>`Lapangan latihan berbentuk persegi bersisi ${k} m. Dimas berlari lurus dari satu pojok ke pojok seberangnya.`,ask:k=>`Jarak larinya = √(${k}² + ${k}²). Berapa meter?`,sym:'d'}
+];
+/** Soal dengan angka di depan akar = 1 (cocok untuk cerita). */
+function genC1(level,avoid){ for(let t=0;t<300;t++){ const q=gen(level,avoid); if(q.c===1) return q; } return mk(1,3,2); }
+/** Memilih cerita yang cocok untuk soal q. */
+function storyOf(q){
+  if(q.m===2&&Math.random()<.6){ const s=pick(STORY_DIAG); return {em:s.em,unit:s.unit,text:s.t(q.k),ask:s.ask(q.k),sym:s.sym}; }
+  const s=pick(STORY_SQ); return {em:s.em,unit:s.unit,text:s.t(q.n),ask:s.ask,sym:s.sym};
+}
+/** Nilai pendekatan 2 desimal dengan koma, misalnya 7,07. */
+const apxOf=q=>(q.coef*Math.sqrt(q.m)).toFixed(2).replace('.',',');
+/** Kartu cerita (dipakai di Latihan dan game). */
+const storyCard=st=>`<div class="storyq"><span class="semo" aria-hidden="true">${st.em}</span><div><span class="tag">📖 Soal cerita</span><p>${st.text}</p><p><b>${st.ask}</b></p></div></div>`;
+/** Soal cerita pilihan ganda untuk game. */
+function genStory(level){
+  const q=genC1(level==='sulit'?'sedang':(level||'mudah')), st=storyOf(q);
+  const m=mcq(`${st.sym} = ${R(q.n)} = …`,`Cerita: ${st.text} ${st.ask}`,CR(q.coef,q.m),[q.coef>1&&q.m!==q.coef?CR(q.m,q.coef):'',`${q.k*q.k}${R(q.m)}`,CR(q.coef+1,q.m),CR(q.coef,q.m*2)],`${solution(q)} ≈ ${apxOf(q)} ${st.unit}.`);
+  m.story=st; return m;
+}
+/** Kartu cerita untuk soal game, kosong jika bukan soal cerita. */
+const SQ=q=>q&&q.story?storyCard(q.story):'';
 const TF_BANK=[
  {s:`${R(9)} + ${R(16)} = ${R(25)}`,a:false,why:'√9 + √16 = 3 + 4 = 7, sedangkan √25 = 5.'},
  {s:`${R(12)} = 2${R(3)}`,a:true,why:'12 = 4 × 3, jadi √12 = 2√3.'},
@@ -468,7 +504,10 @@ const TF_BANK=[
  {s:`${R(45)} = 9${R(5)}`,a:false,why:'45 = 9 × 5, jadi √45 = 3√5 (√9 = 3, bukan 9).'},
  {s:`${R(48)} ÷ ${R(3)} = 4`,a:true,why:'√48 ÷ √3 = √16 = 4.'},
  {s:`7${R(3)} − 2${R(3)} = 5${R(3)}`,a:true,why:'Akar sejenis: (7 − 2)√3 = 5√3.'},
- {s:`${FR(6,R(3))} = 2${R(3)}`,a:true,why:'6/√3 × √3/√3 = 6√3/3 = 2√3.'}
+ {s:`${FR(6,R(3))} = 2${R(3)}`,a:true,why:'6/√3 × √3/√3 = 6√3/3 = 2√3.'},
+ {s:`🌷 Taman Bu Sari berbentuk persegi seluas 50 m². Sisinya 5${R(2)} m`,a:true,why:'Sisi = √50 = √(25 × 2) = 5√2 ≈ 7,07 m.'},
+ {s:`🦢 Kertas origami Dina seluas 18 cm². Sisinya 9${R(2)} cm`,a:false,why:'√18 = √(9 × 2) = 3√2 cm, bukan 9√2.'},
+ {s:`⚽ Lapangan persegi bersisi 4 m. Jarak pojok ke pojok seberangnya kurang dari 6 m`,a:true,why:'d = √(16 + 16) = √32 = 4√2 ≈ 5,66 m, kurang dari 6 m.'}
 ];
 const GAMES={
  tebak:{name:'Tangkap Jawaban!',em:'🫧',desc:'Bantu KAKA menangkap gelembung berisi jawaban benar',tone:'g-hutan',total:8},
@@ -481,14 +520,14 @@ const GAMES={
 const GAME_ORDER=['tebak','puzzle','pintu','cepat','cocok','bs'];
 /** Ambil 3 pilihan (1 benar + 2 pengecoh) dari soal pilihan ganda. */
 function three(q){ const right=q.options[q.correct], opts=shuffle([right,...shuffle(q.options.filter((_,i)=>i!==q.correct)).slice(0,2)]); return Object.assign({},q,{options:opts,correct:opts.indexOf(right)}); }
-const TEBAK_GEN=i=>three(i<3?genPerfect():i<6?genSimp('mudah'):Math.random()<.5?genAdd():genMul());
-const DOORS=[{lv:'Mudah',gen:genPerfect},{lv:'Mudah',gen:genPerfect},{lv:'Sedang',gen:()=>genSimp('mudah')},{lv:'Sedang',gen:genAdd},{lv:'Sulit',gen:()=>genSimp('sedang')},{lv:'Sulit',gen:()=>Math.random()<.5?genMul():genRat()}];
-const CEPAT_GEN=[genPerfect,()=>genSimp('mudah'),genAdd,genMul,()=>genSimp('sedang')];
+const TEBAK_GEN=i=>three(i===4||i===7?genStory(i<6?'mudah':'sedang'):i<3?genPerfect():i<6?genSimp('mudah'):Math.random()<.5?genAdd():genMul());
+const DOORS=[{lv:'Mudah',gen:genPerfect},{lv:'Mudah',gen:genPerfect},{lv:'Sedang',gen:()=>genSimp('mudah')},{lv:'Sedang',gen:genAdd},{lv:'Sulit',gen:()=>genStory('sedang')},{lv:'Sulit',gen:()=>Math.random()<.5?genMul():genRat()}];
+const CEPAT_GEN=[genPerfect,()=>genSimp('mudah'),genAdd,()=>genStory('mudah'),()=>genSimp('sedang')];
 const CEPAT_SEC=75;
 function pzSimp(level,avoid){
   let q=null; for(let t=0;t<200;t++){ const c=gen(level); if(c.c===1&&c.n!==avoid){ q=c; break; } } if(!q) q=mk(1,3,2);
   const k2=q.k*q.k;
-  return {n:q.n,top:R(q.n),plain:`√${q.n}`,steps:[`= ${R(k2+' × '+q.m)}`,`= ${R(k2)} × ${R(q.m)}`,`= ${q.k}${R(q.m)}`],extra:`= ${k2}${R(q.m)}`};
+  return {n:q.n,k:q.k,m:q.m,top:R(q.n),plain:`√${q.n}`,steps:[`= ${R(k2+' × '+q.m)}`,`= ${R(k2)} × ${R(q.m)}`,`= ${q.k}${R(q.m)}`],extra:`= ${k2}${R(q.m)}`};
 }
 function pzAdd(){
   const m=pick([2,3,5]), p=rnd(2,3), s=p===2?pick([3,4]):pick([2,4]);
@@ -503,7 +542,7 @@ function pzRat(){
 const CHESTS=[
  {name:'Peti Kuadrat Sempurna',gen:genPerfect},
  {name:'Peti Akar Mudah',gen:()=>genSimp('mudah')},
- {name:'Peti Akar Sedang',gen:()=>genSimp('sedang')},
+ {name:'Peti Akar Sedang',gen:()=>Math.random()<.5?genStory('sedang'):genSimp('sedang')},
  {name:'Peti Akar Sejenis',gen:genAdd},
  {name:'Peti Kali dan Bagi',gen:()=>Math.random()<.5?genMul():genRat()}
 ];
@@ -652,7 +691,7 @@ const todayKey=()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.g
 const dayNum=()=>{ const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); };
 /** Menjalankan fn dengan angka acak tetap (sama untuk semua siswa pada hari yang sama). */
 function seeded(seed,fn){ const orig=Math.random; let s=(seed>>>0)||1; Math.random=()=>{ s=(Math.imul(s,1664525)+1013904223)>>>0; return s/4294967296; }; try{ return fn(); } finally{ Math.random=orig; } }
-const DAILY_GEN=[genPerfect,()=>genSimp('mudah'),genAdd,()=>genSimp('sedang'),genMul,genRat];
+const DAILY_GEN=[genPerfect,()=>genSimp('mudah'),()=>genStory('mudah'),genAdd,()=>genSimp('sedang'),genMul,genRat];
 function dailyQ(){ const k=todayKey(); if(!S.dq||S.dq.key!==k){ const n=dayNum(); S.dq={key:k,q:seeded(n*7919+13,()=>DAILY_GEN[n%DAILY_GEN.length]())}; } return S.dq.q; }
 
 const TREE_NAME=['Benih','Tunas kecil','Pohon muda','Pohon rindang','Pohon berbuah'];
@@ -670,35 +709,100 @@ function TREE(st){
   return `<svg viewBox="0 0 120 120" aria-hidden="true">${ground}<g class="treesway">${trunk}${crown}${fruit}</g></svg>`;
 }
 
-/* Komik Matematika: satu panel per layar, dibuka dengan tombol */
+/* Komik Matematika: halaman komik multi-panel. Panel dibuka satu per satu dengan tombol (tanpa perpindahan otomatis). */
+/** Tokoh siswa SMP bergaya chibi (SVG). who: rani | dimas. mood: ask | happy | think | wow | talk */
+function KID(who,mood){
+  const girl=who==='rani', hair=girl?'#6B3E26':'#26232F', skin='#F6D2B3', navy='#2B3A67';
+  const back=girl?`<path d="M18 52q-2 44 10 62h44q12-18 10-62z" fill="${hair}"/>`:'';
+  const front=girl?`<path d="M20 50q4-32 30-32t30 32q-10-14-22-16q-4 8-16 10q-14 2-22 6z" fill="${hair}"/><circle cx="74" cy="34" r="5" fill="#F5A3C7"/>`
+    :`<path d="M19 50q0-34 31-34t31 34q-6-12-14-14l-4 6-4-8q-10 6-26 6q-8 2-14 10z" fill="${hair}"/>`;
+  const eyes=mood==='happy'?`<path d="M34 58q5-6 10 0M56 58q5-6 10 0" stroke="#221C35" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    :mood==='wow'?`<ellipse cx="39" cy="57" rx="5" ry="6.5" fill="#221C35"/><ellipse cx="61" cy="57" rx="5" ry="6.5" fill="#221C35"/><circle cx="41" cy="54.5" r="2" fill="#fff"/><circle cx="63" cy="54.5" r="2" fill="#fff"/>`
+    :`<ellipse cx="39" cy="${mood==='think'?55:57}" rx="4" ry="5" fill="#221C35"/><ellipse cx="61" cy="${mood==='think'?55:57}" rx="4" ry="5" fill="#221C35"/><circle cx="40.5" cy="${mood==='think'?53:55}" r="1.6" fill="#fff"/><circle cx="62.5" cy="${mood==='think'?53:55}" r="1.6" fill="#fff"/>`;
+  const mouth=mood==='wow'?`<ellipse cx="50" cy="71" rx="4" ry="5" fill="#9B2C2C"/>`:mood==='think'?`<path d="M45 71h9" stroke="#9B2C2C" stroke-width="2.6" stroke-linecap="round"/>`
+    :mood==='happy'?`<path d="M42 67q8 10 16 0z" fill="#9B2C2C"/>`:`<path d="M44 68q6 6 12 0" stroke="#9B2C2C" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const mark=mood==='ask'?`<text x="88" y="26" font-size="22" font-weight="900" fill="#8061C9">?</text>`:mood==='wow'?`<text x="88" y="26" font-size="22" font-weight="900" fill="#F59E0B">!</text>`
+    :mood==='think'?`<circle cx="86" cy="22" r="3" fill="#8061C9"/><circle cx="93" cy="14" r="4" fill="#8061C9"/>`:mood==='happy'?`<text x="84" y="24" font-size="16" fill="#F59E0B">✦</text>`:'';
+  const legs=girl?`<path d="M30 118h40l6 16H24z" fill="${navy}"/><rect x="34" y="134" width="7" height="8" fill="${skin}"/><rect x="59" y="134" width="7" height="8" fill="${skin}"/>`
+    :`<rect x="31" y="118" width="17" height="24" rx="3" fill="${navy}"/><rect x="52" y="118" width="17" height="24" rx="3" fill="${navy}"/>`;
+  const arm=mood==='think'?`<path d="M70 96q10 -6 2 -22" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="71" cy="74" r="5" fill="${skin}"/>`
+    :mood==='ask'||mood==='wow'?`<path d="M72 96q12-10 12-26" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="84" cy="68" r="5" fill="${skin}"/>`
+    :`<path d="M72 96q6 10 4 20" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="76" cy="118" r="5" fill="${skin}"/>`;
+  return `<svg class="kid" viewBox="0 0 100 150" aria-hidden="true">${back}
+    ${legs}<rect x="22" y="146" width="56" height="4" rx="2" fill="#000" opacity=".12"/>
+    <path d="M26 92q24-10 48 0v28H26z" fill="#fff" stroke="#D9D3E6" stroke-width="1.5"/><path d="M42 88l8 10 8-10" fill="#fff" stroke="#D9D3E6"/><path d="M48 96h4l2 16-4 4-4-4z" fill="${navy}"/>
+    <path d="M28 96q-6 10-4 20" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="24" cy="118" r="5" fill="${skin}"/>${arm}
+    <rect x="44" y="78" width="12" height="12" fill="${skin}"/><circle cx="50" cy="54" r="30" fill="${skin}"/>
+    ${front}${eyes}<circle cx="31" cy="66" r="4.5" fill="#F5A3C7" opacity=".7"/><circle cx="69" cy="66" r="4.5" fill="#F5A3C7" opacity=".7"/>${mouth}${mark}</svg>`;
+}
+const CAST_NAME={rani:'Rani',dimas:'Dimas',kaka:'KAKA'};
+/** Latar panel komik. */
+function CBG(bg){
+  const svg=b=>`<svg class="cbg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`;
+  const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="0" r="12" fill="#fff"/><circle cx="14" cy="-6" r="15" fill="#fff"/><circle cx="30" cy="0" r="12" fill="#fff"/><rect x="0" y="0" width="30" height="12" fill="#fff"/></g>`;
+  if(bg==='langit') return svg(`<rect width="320" height="200" fill="#BFE3FF"/>${cloud(30,40,1)}${cloud(230,28,.8)}${cloud(150,60,.6)}<path d="M0 160q80-40 160-10t160-10v60H0z" fill="#9AD69D"/><path d="M0 175q90-25 180 0t140-5v30H0z" fill="#7BC47F"/><g transform="translate(236 92)"><rect x="0" y="20" width="56" height="44" fill="#E9DEFF"/><rect x="-6" y="6" width="16" height="58" fill="#D5C6FA"/><rect x="46" y="6" width="16" height="58" fill="#D5C6FA"/><path d="M-8 6l10-16 10 16zM44 6l10-16 10 16z" fill="#8061C9"/><path d="M20 64v-16a8 8 0 0 1 16 0v16z" fill="#8061C9"/><path d="M28 20v-18" stroke="#8061C9" stroke-width="2"/><path d="M28 2h14l-4 5 4 5H28z" fill="#F59E0B"/><text x="31" y="11" font-size="7" font-weight="900" fill="#fff">√</text></g>`);
+  if(bg==='kelas') return svg(`<rect width="320" height="200" fill="#FFF5D1"/><rect y="150" width="320" height="50" fill="#E8D3B0"/><rect x="18" y="26" width="84" height="66" rx="4" fill="#BFE3FF" stroke="#C9A27A" stroke-width="6"/><path d="M60 26v66M18 59h84" stroke="#C9A27A" stroke-width="4"/><rect x="140" y="22" width="160" height="80" rx="6" fill="#2F5D50" stroke="#C9A27A" stroke-width="6"/><text x="156" y="56" font-size="18" fill="#fff" opacity=".7" font-weight="700">√9 = 3</text><text x="210" y="86" font-size="14" fill="#fff" opacity=".5">x² = 16</text><rect x="20" y="132" width="110" height="10" rx="3" fill="#C9A27A"/>`);
+  if(bg==='papan') return svg(`<rect width="320" height="200" fill="#2F5D50"/><rect x="6" y="6" width="308" height="188" rx="10" fill="none" stroke="#C9A27A" stroke-width="10"/><path d="M30 176q40-6 80 0M220 30q30 6 70-2" stroke="#fff" stroke-opacity=".18" stroke-width="3" fill="none"/>`);
+  if(bg==='taman') return svg(`<rect width="320" height="200" fill="#E4F2FE"/><circle cx="276" cy="36" r="20" fill="#FFE18A"/>${cloud(40,36,.8)}<rect y="140" width="320" height="60" fill="#9AD69D"/>${[26,70,114,250,292].map((x,i)=>`<path d="M${x} 168v-22" stroke="#5FAE63" stroke-width="3"/><circle cx="${x}" cy="142" r="7" fill="${['#F5A3C7','#FFE18A','#BCA5F5','#F5A3C7','#FFE18A'][i]}"/>`).join('')}<rect x="150" y="120" width="70" height="40" fill="#F3E3C7" stroke="#C9A27A" stroke-width="2"/><path d="M150 160L220 120" stroke="#E5484D" stroke-width="3" stroke-dasharray="6 4"/>`);
+  if(bg==='pasar') return svg(`<rect width="320" height="200" fill="#FFF5D1"/><path d="M10 30h300l-14 34H24z" fill="#F5A3C7"/><path d="M10 30h40l-6 34H24zM96 30h40l-4 34H92zM182 30h40l2 34h-40zM268 30h42l-14 34h-30z" fill="#fff" opacity=".7"/><rect x="24" y="136" width="272" height="56" rx="8" fill="#C9A27A"/>${[50,74,98,220,244,268].map((x,i)=>`<circle cx="${x}" cy="128" r="11" fill="${i<3?'#E5484D':'#F59E0B'}"/>`).join('')}`);
+  if(bg==='rumah') return svg(`<rect width="320" height="200" fill="#BFE3FF"/><rect y="168" width="320" height="32" fill="#9AD69D"/><rect x="196" y="24" width="110" height="144" fill="#F3E3C7"/><path d="M240 24v-20" stroke="#8B5E3C" stroke-width="3"/><path d="M240 4h28v10h-28z" fill="#E5484D"/><path d="M240 14h28v10h-28z" fill="#fff"/><path d="M150 168L206 40" stroke="#8B5E3C" stroke-width="7" stroke-linecap="round"/>${[0,1,2,3,4,5].map(i=>`<path d="M${158+i*9} ${150-i*20}h14" stroke="#8B5E3C" stroke-width="3"/>`).join('')}`);
+  return svg(`<rect width="320" height="200" fill="#F6F2FD"/>`);
+}
+/* Data komik. Setiap panel: bg, head (kotak narasi), say [{w,t}], cast [{w,mood}], box {h,mx,note}, wide, kind (title|end), list */
 const COMICS=[
- {id:'kebun',title:'KAKA dan Kebun Persegi',em:'🌻',tone:'t-kun',panels:[
-  {bg:'kebun',say:'Halo! Aku mau membuat kebun bunga berbentuk persegi.'},
-  {bg:'kebun',say:'Luas kebunnya harus 50 m². Berapa panjang sisinya, ya?',mx:'s × s = 50'},
-  {bg:'papan',say:'Sisi persegi adalah akar dari luasnya.',mx:`s = ${R(50)}`},
-  {bg:'papan',say:'50 = 25 × 2. Angka 25 adalah kuadrat sempurna!',mx:`${R(50)} = ${R('25 × 2')} = 5${R(2)}`},
-  {bg:'papan',say:'Jadi sisinya 5√2 meter, kira-kira 7,07 meter.',mx:`s = 5${R(2)} ≈ 7,07 m`},
-  {bg:'kebun',say:'Hore! Pagar kebunku siap dibuat. Matematika itu berguna!'}]},
- {id:'apel',title:'Rahasia Akar Sejenis',em:'🍎',tone:'t-lav',panels:[
-  {bg:'pasar',say:'KAKA membeli 2 apel, lalu membeli 3 apel lagi.'},
-  {bg:'pasar',say:'Totalnya 5 apel. Mudah, kan?',mx:'2 🍎 + 3 🍎 = 5 🍎'},
-  {bg:'papan',say:'Akar sejenis juga begitu. Anggap √3 sebagai "apel".',mx:`2${R(3)} + 3${R(3)}`},
-  {bg:'papan',say:'Jumlahkan angka di depannya saja. Akarnya tetap.',mx:`2${R(3)} + 3${R(3)} = 5${R(3)}`},
-  {bg:'papan',say:'Apel dan jeruk tidak bisa digabung. √3 dan √2 juga tidak!',mx:`2${R(3)} + 3${R(2)} ≠ 5${R(5)}`},
-  {bg:'pasar',say:'Ingat: hanya akar sejenis yang bisa dijumlahkan. Sampai jumpa!'}]},
- {id:'tangga',title:'Tangga Pak RT',em:'🪜',tone:'t-biru',panels:[
-  {bg:'rumah',say:'Pak RT bersandar tangga 6 m ke tembok untuk memasang lampu.'},
-  {bg:'rumah',say:'Kaki tangga berjarak 2 m dari tembok. Setinggi apa ujung tangga?'},
-  {bg:'papan',say:'Tangga, tembok, dan tanah membentuk segitiga siku-siku.',mx:`t = ${R('6² − 2²')}`},
-  {bg:'papan',say:'Hitung dulu: 36 − 4 = 32. Lalu 32 = 16 × 2.',mx:`t = ${R(32)} = ${R('16 × 2')}`},
-  {bg:'papan',say:'Jadi tingginya 4√2 m, kira-kira 5,66 m.',mx:`t = 4${R(2)} ≈ 5,66 m`},
-  {bg:'rumah',say:'Lampunya 5,5 m. Tangganya cukup tinggi. Terima kasih, Pythagoras!'}]}
+ {id:'akar',title:'Apa Itu Bentuk Akar?',em:'🌱',tone:'t-biru',hero:'rani',panels:[
+  {kind:'title',bg:'langit',cast:[{w:'rani',mood:'wow'},{w:'kaka'}]},
+  {bg:'kelas',head:'Di kelas IX-A…',say:[{w:'rani',t:'KAKA, bentuk akar itu apa, sih?'},{w:'kaka',t:'Ayo mulai dari akar kuadrat dulu!'}],cast:[{w:'rani',mood:'ask'},{w:'kaka'}]},
+  {bg:'papan',say:[{w:'kaka',t:'Akar kuadrat mencari bilangan yang jika dikuadratkan menghasilkan angka di dalam akar.'}],box:{h:'Contoh',mx:`${R(9)} = 3`,note:'karena 3² = 9'},cast:[{w:'rani',mood:'think'},{w:'kaka'}]},
+  {bg:'papan',say:[{w:'rani',t:'Kalau √2, hasilnya berapa?'},{w:'kaka',t:'Tidak ada bilangan bulat yang kuadratnya 2!'}],box:{h:'Ini bentuk akar',mx:`${R(2)} ≈ 1,414…`,note:'Desimalnya tidak berhenti dan tidak berulang.'},cast:[{w:'rani',mood:'ask'},{w:'kaka'}]},
+  {bg:'kelas',say:[{w:'rani',t:'Oh! Jadi √4 bukan bentuk akar, karena hasilnya 2.'},{w:'kaka',t:'Tepat! √2, √3, dan √5 adalah bentuk akar.'}],box:{h:'Bandingkan',mx:`${R(4)} = 2 · ${R(25)} = 5`,note:'Hasilnya bilangan bulat, jadi bukan bentuk akar.'},cast:[{w:'rani',mood:'wow'},{w:'kaka'}]},
+  {bg:'taman',wide:true,head:'Penerapan dalam Kehidupan Sehari-hari',say:[{w:'kaka',t:'Diagonal ubin persegi bersisi 1 m ternyata panjangnya √2 m!'}],box:{h:'Diagonal persegi (Pythagoras)',mx:`d = ${R('1² + 1²')} = ${R(2)} ≈ 1,41 m`,note:'Masuk akal: diagonal lebih panjang dari sisinya.'},cast:[{w:'kaka'},{w:'rani',mood:'happy'}]},
+  {kind:'end',bg:'langit',list:['Akar kuadrat mencari bilangan yang kuadratnya sama dengan isi akar.','√9 = 3, karena 3² = 9.','Bentuk akar hasilnya bukan bilangan bulat, misalnya √2.'],say:[{w:'rani',t:'Sekarang aku paham!'}],cast:[{w:'rani',mood:'happy'},{w:'kaka'}]}]},
+ {id:'sederhana',title:'Menyederhanakan √72',em:'🍃',tone:'t-lav',hero:'dimas',panels:[
+  {kind:'title',bg:'langit',cast:[{w:'dimas',mood:'wow'},{w:'kaka'}]},
+  {bg:'kelas',head:'Saat mengerjakan PR…',say:[{w:'dimas',t:'√72 besar sekali. Bisa dibuat lebih sederhana?'},{w:'kaka',t:'Bisa! Kita cari kuadrat sempurna.'}],cast:[{w:'dimas',mood:'think'},{w:'kaka'}]},
+  {bg:'papan',say:[{w:'kaka',t:'Kuadrat sempurna: 4, 9, 16, 25, 36, 49, …'},{w:'dimas',t:'36 membagi 72! 36 = 6 × 6.'}],box:{h:'Langkah 1: cari faktor kuadrat sempurna terbesar',mx:`72 = ${H(36)} × 2`},cast:[{w:'dimas',mood:'wow'},{w:'kaka'}]},
+  {bg:'papan',say:[{w:'kaka',t:'Akar dari perkalian boleh dipisah.'}],box:{h:'Langkah 2: pisahkan akarnya',mx:`${R(72)} = ${R(36)} × ${R(2)}`},cast:[{w:'dimas',mood:'think'},{w:'kaka'}]},
+  {bg:'papan',say:[{w:'dimas',t:'√36 = 6. Jadi √72 = 6√2!'},{w:'kaka',t:'Hebat, Dimas!'}],box:{h:'Langkah 3: hitung akar kuadrat sempurna',mx:`${R(36)} × ${R(2)} = ${H('6')}${R(2)}`},cast:[{w:'dimas',mood:'happy'},{w:'kaka'}]},
+  {bg:'kelas',wide:true,head:'Awas jebakan!',say:[{w:'dimas',t:'Kalau aku pakai 72 = 4 × 18, boleh?'},{w:'kaka',t:'Boleh, tapi 2√18 belum paling sederhana. 18 masih punya faktor 9.'}],box:{h:'Lanjutkan sampai tuntas',mx:`2${R(18)} = 2 × 3${R(2)} = 6${R(2)}`},cast:[{w:'dimas',mood:'ask'},{w:'kaka'}]},
+  {kind:'end',bg:'langit',list:['Cari faktor kuadrat sempurna terbesar.','Pisahkan: √(a × b) = √a × √b.','Cek lagi: isi akar tidak punya faktor kuadrat sempurna.'],say:[{w:'dimas',t:'√72 = 6√2. Mudah!'}],cast:[{w:'dimas',mood:'happy'},{w:'kaka'}]}]},
+ {id:'apel',title:'Rahasia Akar Sejenis',em:'🍎',tone:'t-kun',hero:'rani',panels:[
+  {kind:'title',bg:'langit',cast:[{w:'rani',mood:'happy'},{w:'kaka'}]},
+  {bg:'pasar',head:'Di pasar buah…',say:[{w:'rani',t:'Aku beli 2 apel, lalu 3 apel lagi.'},{w:'kaka',t:'Jadi semuanya 5 apel!'}],box:{h:'Benda sejenis',mx:'2 🍎 + 3 🍎 = 5 🍎'},cast:[{w:'rani',mood:'talk'},{w:'kaka'}]},
+  {bg:'papan',say:[{w:'kaka',t:'Anggap √3 sebagai apel.'}],box:{h:'Akar sejenis',mx:`2${R(3)} + 3${R(3)} = ${H('5')}${R(3)}`,note:'Jumlahkan angka di depan akar. Akarnya tetap.'},cast:[{w:'rani',mood:'think'},{w:'kaka'}]},
+  {bg:'pasar',say:[{w:'rani',t:'Kalau 2 apel + 3 jeruk?'},{w:'kaka',t:'Tidak bisa jadi 5 apel. √3 dan √2 juga begitu!'}],box:{h:'Tidak sejenis',mx:`2${R(3)} + 3${R(2)}`,note:'Tidak bisa digabung menjadi satu suku.'},cast:[{w:'rani',mood:'ask'},{w:'kaka'}]},
+  {bg:'papan',head:'Awas jebakan!',say:[{w:'rani',t:'Apakah √9 + √16 = √25?'},{w:'kaka',t:'Coba hitung satu per satu.'}],box:{h:'Ternyata berbeda',mx:`${R(9)} + ${R(16)} = 3 + 4 = 7`,note:'Padahal √25 = 5. Jadi √a + √b ≠ √(a + b).'},cast:[{w:'rani',mood:'wow'},{w:'kaka'}]},
+  {bg:'papan',wide:true,head:'Trik: sederhanakan dulu',say:[{w:'kaka',t:'Kadang akar baru terlihat sejenis setelah disederhanakan.'}],box:{h:'Contoh',mx:`${R(8)} + ${R(18)} = 2${R(2)} + 3${R(2)} = 5${R(2)}`},cast:[{w:'kaka'},{w:'rani',mood:'happy'}]},
+  {kind:'end',bg:'langit',list:['Hanya akar sejenis yang bisa dijumlah atau dikurang.','Jumlahkan angka di depan akar, akarnya tetap.','√a + √b tidak sama dengan √(a + b).'],say:[{w:'rani',t:'Seperti apel dan jeruk!'}],cast:[{w:'rani',mood:'happy'},{w:'kaka'}]}]},
+ {id:'kali',title:'Kali, Bagi, dan Merasionalkan',em:'🌻',tone:'t-cream',hero:'dimas',panels:[
+  {kind:'title',bg:'langit',cast:[{w:'dimas',mood:'happy'},{w:'kaka'}]},
+  {bg:'kelas',head:'Jam istirahat…',say:[{w:'dimas',t:'KAKA, bagaimana cara mengalikan bentuk akar?'},{w:'kaka',t:'Kalikan angka di dalam akarnya.'}],cast:[{w:'dimas',mood:'ask'},{w:'kaka'}]},
+  {bg:'papan',say:[{w:'kaka',t:'Hasilnya ternyata bilangan bulat!'}],box:{h:'Perkalian',mx:`${R(2)} × ${R(8)} = ${R(16)} = 4`},cast:[{w:'dimas',mood:'wow'},{w:'kaka'}]},
+  {bg:'papan',say:[{w:'dimas',t:'Pembagian juga begitu?'},{w:'kaka',t:'Ya! Bagi angka di dalam akarnya.'}],box:{h:'Pembagian',mx:`${R(48)} ÷ ${R(3)} = ${R(16)} = 4`},cast:[{w:'dimas',mood:'ask'},{w:'kaka'}]},
+  {bg:'kelas',say:[{w:'dimas',t:'Kalau 6/√3? Penyebutnya masih ada akar.'},{w:'kaka',t:'Kita rasionalkan. Kalikan dengan √3/√3.'}],cast:[{w:'dimas',mood:'think'},{w:'kaka'}]},
+  {bg:'papan',wide:true,say:[{w:'kaka',t:'√3 × √3 = 3, jadi penyebutnya menjadi bilangan bulat.'}],box:{h:'Merasionalkan penyebut',mx:`${FR(6,R(3))} × ${FR(R(3),R(3))} = ${FR('6'+R(3),3)} = 2${R(3)}`},cast:[{w:'dimas',mood:'happy'},{w:'kaka'}]},
+  {kind:'end',bg:'langit',list:['√a × √b = √(a × b).','√a ÷ √b = √(a ÷ b).','Untuk a/√b, kalikan dengan √b/√b.'],say:[{w:'dimas',t:'Ternyata seru juga!'}],cast:[{w:'dimas',mood:'happy'},{w:'kaka'}]}]},
+ {id:'tangga',title:'Tangga Pak RT',em:'🪜',tone:'t-biru',hero:'rani',panels:[
+  {kind:'title',bg:'langit',cast:[{w:'rani',mood:'happy'},{w:'kaka'}]},
+  {bg:'rumah',head:'Persiapan lomba 17 Agustus…',say:[{w:'rani',t:'Pak RT mau memasang bendera setinggi 5,5 m.'},{w:'kaka',t:'Tangganya 6 m. Kakinya 2 m dari tembok.'}],cast:[{w:'rani',mood:'talk'},{w:'kaka'}]},
+  {bg:'rumah',say:[{w:'rani',t:'Apakah ujung tangganya cukup tinggi?'},{w:'kaka',t:'Ayo kita hitung bersama!'}],cast:[{w:'rani',mood:'ask'},{w:'kaka'}]},
+  {bg:'papan',head:'Rumuskan',say:[{w:'kaka',t:'Tangga, tembok, dan tanah membentuk segitiga siku-siku.'}],box:{h:'Tangga adalah sisi miring',mx:`t = ${R('6² − 2²')} = ${R('36 − 4')}`},cast:[{w:'rani',mood:'think'},{w:'kaka'}]},
+  {bg:'papan',head:'Kerjakan',say:[{w:'rani',t:'36 − 4 = 32. Lalu 32 = 16 × 2.'}],box:{h:'Sederhanakan',mx:`t = ${R(32)} = ${R(H(16)+' × 2')} = 4${R(2)}`},cast:[{w:'rani',mood:'talk'},{w:'kaka'}]},
+  {bg:'rumah',wide:true,head:'Tafsirkan',say:[{w:'rani',t:'5,66 m lebih dari 5,5 m. Tangganya cukup!'},{w:'kaka',t:'Masuk akal, karena masih lebih pendek dari tangga 6 m.'}],box:{h:'Nilai pendekatan',mx:`4${R(2)} ≈ 4 × 1,414 ≈ 5,66 m`},cast:[{w:'rani',mood:'wow'},{w:'kaka'}]},
+  {kind:'end',bg:'langit',list:['Rumuskan: tulis rumus dari situasi nyata.','Kerjakan: sederhanakan bentuk akarnya.','Tafsirkan: hitung nilai pendekatan, lalu cek kewajarannya.'],say:[{w:'rani',t:'Matematika membantu Pak RT!'}],cast:[{w:'rani',mood:'happy'},{w:'kaka'}]}]}
 ];
-function COMIC_BG(bg){
-  if(bg==='kebun') return `<svg class="cbg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#E4F2FE"/><circle cx="270" cy="34" r="20" fill="#FFE18A" class="sun"/><rect y="120" width="320" height="60" fill="#9AD69D"/>${[30,70,110,150,190].map((x,i)=>`<g class="sway2" style="animation-delay:${i*.4}s"><path d="M${x} 150v-22" stroke="#5FAE63" stroke-width="3"/><circle cx="${x}" cy="124" r="7" fill="${['#F5A3C7','#FFE18A','#BCA5F5','#F5A3C7','#FFE18A'][i]}"/><circle cx="${x}" cy="124" r="3" fill="#fff"/></g>`).join('')}<rect x="16" y="140" width="200" height="4" fill="#C9A27A"/><rect x="16" y="156" width="200" height="4" fill="#C9A27A"/></svg>`;
-  if(bg==='pasar') return `<svg class="cbg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#FFF5D1"/><path d="M20 40h280l-14 30H34z" fill="#F5A3C7"/><path d="M20 40h40l-6 30H34zM100 40h40l-4 30h-40zM180 40h40l2 30h-40zM260 40h40l-14 30h-28z" fill="#fff" opacity=".7"/><rect x="40" y="110" width="240" height="50" rx="8" fill="#C9A27A"/>${[70,95,120,200,225,250].map((x,i)=>`<circle cx="${x}" cy="104" r="11" fill="${i<3?'#E5484D':'#F59E0B'}"/>`).join('')}</svg>`;
-  if(bg==='rumah') return `<svg class="cbg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#E4F2FE"/><rect y="150" width="320" height="30" fill="#9AD69D"/><rect x="200" y="30" width="90" height="120" fill="#F3E3C7"/><rect x="232" y="20" width="26" height="12" rx="3" fill="#FFE18A" class="sun"/><path d="M150 150 L205 40" stroke="#8B5E3C" stroke-width="6" stroke-linecap="round"/>${[0,1,2,3,4].map(i=>`<path d="M${160+i*10} ${130-i*20}h14" stroke="#8B5E3C" stroke-width="3"/>`).join('')}</svg>`;
-  return `<svg class="cbg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#2F5D50"/><rect x="8" y="8" width="304" height="164" rx="10" fill="none" stroke="#C9A27A" stroke-width="8"/><path d="M30 150q30-6 60 0" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/></svg>`;
+/** Satu tokoh di panel. */
+const castHTML=c=>c.w==='kaka'?`<div class="cchar kk">${KAKA_DRESS('')}<span class="cname">KAKA</span></div>`:`<div class="cchar">${KID(c.w,c.mood||'talk')}<span class="cname">${CAST_NAME[c.w]}</span></div>`;
+/** Satu panel komik. */
+function panelHTML(c,p,i,isNew){
+  const cast=p.cast||[], side=w=>cast.findIndex(x=>x.w===w)>0?'r':'l';
+  const says=(p.say||[]).map(s=>`<div class="cb ${side(s.w)}"><b>${CAST_NAME[s.w]}:</b> ${s.t}</div>`).join('');
+  const box=p.box?`<div class="cbox"><span>${p.box.h}</span><div class="mx">${p.box.mx}</div>${p.box.note?`<p>${p.box.note}</p>`:''}</div>`:'';
+  let inner;
+  if(p.kind==='title') inner=`<div class="ctitle"><span class="csign">Komik Matematika</span><b class="clogo">AkarKu</b><span class="cribbon">${c.title}</span><span class="csub">Petualangan KAKA di Dunia Bilangan Akar</span></div>`;
+  else if(p.kind==='end') inner=`<div class="cend"><h3>Kesimpulan</h3><ul>${p.list.map(t=>`<li>${t}</li>`).join('')}</ul></div>${says}<span class="cyuk">Yuk, lanjut belajar bersama AkarKu! ⭐</span>`;
+  else inner=`${p.head?`<span class="chead">${p.head}</span>`:''}${says}${box}`;
+  return `<section class="cpanel ${p.wide||p.kind?'wide':''} ${p.kind?'k-'+p.kind:''} ${isNew?'cnew':''}" id="cp${i}" aria-label="Panel ${i+1}">${CBG(p.bg)}<div class="cin">${inner}</div><div class="ccast">${cast.map(castHTML).join('')}</div><span class="cno">${i+1}</span></section>`;
 }
 
 /* Kostum KAKA: terbuka dengan bintang */
@@ -819,7 +923,7 @@ function viewBeranda(){
     </div>
     ${(()=>{ const q=dailyQ(), d=u.daily&&u.daily.key===todayKey()?u.daily:null;
       return `<div class="card daily t-biru"><div class="dhead"><span class="dico">🎯</span><div><b>Soal Hari Ini</b><span class="small muted">${d?'Kembali lagi besok untuk soal baru!':'Jawab benar dapat +3 ⭐'}</span></div></div>
-        <div class="mx center">${q.q}</div>
+        ${SQ(q)}<div class="mx center">${q.q}</div>
         <div class="opts grid2">${q.options.map((o,oi)=>`<button class="opt ${d?(oi===q.correct?'sel-ok':oi===d.pick?'sel-no':''):''}" data-act="dPick" data-o="${oi}" ${d?'disabled':''}>${o}</button>`).join('')}</div>
         ${d?fbBox(d.ok,q.why,d.ok?'Benar! +3 ⭐':'Belum tepat'):''}</div>`; })()}
     <div class="card tree-card t-cream"><div class="treebox">${TREE(Math.min(4,modsDone))}</div><div><span class="tag">🌱 Benih Pengetahuan</span><b>${TREE_NAME[Math.min(4,modsDone)]}</b><span class="small muted">Selesaikan pos materi di Hutan Pengetahuan untuk menumbuhkan pohon KAKA (${modsDone}/4).</span></div></div>
@@ -896,7 +1000,12 @@ function viewBelajar(){
 }
 
 /* ================= Latihan ================= */
-function newPrac(level,avoid){ S.prac={level,q:gen(level,avoid),input:'',hints:0,fb:null,ex:gen(level,avoid),tries:0,last:''}; }
+/** Soal latihan baru. Setiap soal ke-3 adalah soal cerita (literasi). */
+function newPrac(level,avoid){
+  S.pracCount=(S.pracCount||0)+1; const story=S.pracCount%3===0;
+  const q=story?genC1(level==='sulit'?'sedang':level,avoid):gen(level,avoid); if(story) q.story=storyOf(q);
+  S.prac={level,q,input:'',hints:0,fb:null,ex:gen(level,avoid),tries:0,last:''};
+}
 function viewLatihan(){
   const p=S.prac,q=p.q;
   const pr=P.log.filter(e=>e.uid===P.current&&e.area==='latihan'), pb=pr.filter(e=>e.ok).length;
@@ -906,11 +1015,12 @@ function viewLatihan(){
     `Contoh mirip: ${solution(mk(1,p.ex.k,p.ex.m))}`];
   const hints=hintTexts.slice(0,p.hints).map((h,i)=>`<div class="hint"><span class="tag">Petunjuk ${i+1} dari 3</span><div>${h}</div></div>`).join('');
   const body=`<div class="seg" role="group" aria-label="Tingkat kesulitan">${seg}</div>
-    <div class="card t-biru"><span class="tag">Sederhanakan</span><div class="mx center" style="font-size:2rem">${problemHTML(q)}</div></div>
+    ${q.story?`${storyCard(q.story)}<div class="card t-biru"><span class="tag">Tulis dalam bentuk paling sederhana</span><div class="mx center" style="font-size:1.6rem">${q.story.sym} = ${problemHTML(q)} = …</div></div>`
+      :`<div class="card t-biru"><span class="tag">Sederhanakan</span><div class="mx center" style="font-size:2rem">${problemHTML(q)}</div></div>`}
     ${ansBox(p.input)}
     ${!p.fb&&p.hints<3?`<button class="hintbtn" data-act="hint">💡 Butuh petunjuk? (${p.hints}/3)</button>`:''}
     ${hints}
-    ${p.fb?fbBox(p.fb.ok,p.fb.ok?p.fb.msg:p.fb.msg+`<br><span class="muted small">Pembahasan: ${solution(q)}</span>`):''}
+    ${p.fb?fbBox(p.fb.ok,p.fb.ok?p.fb.msg+(q.story?`<br>Tafsirkan: ${q.story.sym} = ${CR(q.coef,q.m)} ≈ <b>${apxOf(q)} ${q.story.unit}</b>. Masuk akal, karena ${Math.floor(Math.sqrt(q.n))}² &lt; ${q.n} &lt; ${Math.floor(Math.sqrt(q.n))+1}², jadi nilainya di antara ${Math.floor(Math.sqrt(q.n))} dan ${Math.floor(Math.sqrt(q.n))+1}.`:''):p.fb.msg+`<br><span class="muted small">Pembahasan: ${solution(q)}</span>`):''}
     <p class="muted small" style="font-variant-numeric:tabular-nums">Hasilmu: ${pb} benar dari ${pr.length} soal. Petunjuk tidak mengurangi nilai.</p>`;
   let bar;
   if(p.fb) bar=p.fb.ok?`<button class="btn primary" data-act="pracNext">Soal berikutnya →</button>`:`<div class="row"><button class="btn ghost" data-act="pracRetry">Coba lagi</button><button class="btn primary" data-act="pracNext">Coba soal mirip →</button></div>`;
@@ -1047,7 +1157,7 @@ function newGame(id){
   if(id==='tebak') g.q=TEBAK_GEN(0);
   if(id==='bs') g.items=shuffle(TF_BANK).slice(0,g.total);
   if(id==='cocok'){ const seen=new Set(),pairs=[]; let t=0; while(pairs.length<5&&t++<300){ const q=gen(pairs.length<3?'mudah':'sedang'); const key=q.c+'-'+q.n; if(seen.has(key)) continue; seen.add(key); pairs.push({l:problemHTML(q),r:CR(q.coef,q.m),plain:problemPlain(q)}); } g.pairs=pairs; g.right=shuffle(pairs.map((p,i)=>i)); g.sel=null; g.matched=[]; g.flash=null; }
-  if(id==='puzzle'){ const a=pzSimp('mudah'); g.probs=[a,pzSimp('sedang',a.n),pzAdd(),pzRat()].map(p=>Object.assign(p,{tiles:shuffle([0,1,2,3]),rot:shuffle([-5,4,-3,6])})); g.ans=[]; g.checked=null; }
+  if(id==='puzzle'){ const a=pzSimp('mudah'); const b=pzSimp('sedang',a.n); b.story=storyOf(mk(1,b.k,b.m)); g.probs=[a,b,pzAdd(),pzRat()].map(p=>Object.assign(p,{tiles:shuffle([0,1,2,3]),rot:shuffle([-5,4,-3,6])})); g.ans=[]; g.checked=null; }
   if(id==='pintu'){ g.q=three(DOORS[0].gen()); g.tried=[]; g.open=false; }
   if(id==='cepat'){ g.qs=CEPAT_GEN.map(f=>f()); g.answers=[]; g.start=Date.now(); g.end=g.start+CEPAT_SEC*1000; g.flash=null; }
   S.game=g;
@@ -1083,7 +1193,7 @@ function viewTantangan(){
     const pct=g.score/g.total, title=pct===1?'Sempurna!':pct>=.7?'Hebat sekali!':pct>=.4?'Bagus, terus berlatih!':'Ayo coba lagi!';
     const starsRow=[1,2,3].map(k=>`<span class="bigstar ${pct>=[.01,.5,.9][k-1]?'on':''}" style="--d:${k*.18}s">⭐</span>`).join('');
     const review=g.id==='cepat'?`<div class="card"><h3>Pembahasan</h3>${g.qs.map((q,k)=>{ const a=g.answers[k]; const ok=a!=null&&a===q.correct;
-        return `<div class="rv ${ok?'ok':'no'}"><span class="rvno">${ok?'✓':'✗'}</span><div><div class="mx">${q.q}</div><p class="small">Jawabanmu: <b>${a==null?'(tidak sempat)':q.options[a]}</b>${ok?'':` · Benar: <b>${q.options[q.correct]}</b>`}</p><p class="small muted">${q.why}</p></div></div>`; }).join('')}</div>`:'';
+        return `<div class="rv ${ok?'ok':'no'}"><span class="rvno">${ok?'✓':'✗'}</span><div>${q.story?`<p class="small">${q.story.em} ${q.story.text} ${q.story.ask}</p>`:''}<div class="mx">${q.q}</div><p class="small">Jawabanmu: <b>${a==null?'(tidak sempat)':q.options[a]}</b>${ok?'':` · Benar: <b>${q.options[q.correct]}</b>`}</p><p class="small muted">${q.why}</p></div></div>`; }).join('')}</div>`:'';
     const extra=g.id==='cepat'?`<p class="small">⏱️ Waktu: <b>${g.used} detik</b>${g.newRecord?' · 🎉 Rekor baru!':(((u.games||{}).cepat||{}).time?` · Rekor: ${((u.games||{}).cepat||{}).time} detik`:'')}</p>`:g.best>=3?`<p class="small">🔥 Jawaban benar beruntun terbaik: <b>${g.best}</b></p>`:'';
     return topbar(G.name)+`<main><div class="wrap">
       <div class="card result ${G.tone}" style="align-items:center;text-align:center"><div class="kaka-big">${KAKA_DRESS('jump')}</div>
@@ -1098,7 +1208,7 @@ function viewTantangan(){
     const q=g.q, answered=g.picked!==null, ok=g.picked===q.correct;
     const vines=q.options.map((o,oi)=>{ const cls=answered?(oi===q.correct?(ok?'caught':'right'):oi===g.picked?'wrong':'fade'):'';
       return `<div class="vine" style="--len:${[70,120,90][oi]}px;--dl:${-oi*.9}s;--tx:${[150,80,10][oi]}px"><i class="stem"></i><button class="berry b${oi} ${cls}" data-act="gPick" data-o="${oi}" ${answered?'disabled':''} aria-label="Jawaban ${strip(o)}">${o}</button></div>`; }).join('');
-    body=`${hud(g)}<div class="jungle">
+    body=`${hud(g)}${SQ(q)}<div class="jungle">
         <div class="canopy" aria-hidden="true"></div>${FIREFLIES}
         <div class="jg-q"><span class="petal">🌸</span><div class="mx">${q.q}</div></div>
         <div class="vines">${vines}</div>
@@ -1111,7 +1221,7 @@ function viewTantangan(){
     const slots=[0,1,2].map(k=>{ const t=g.ans[k]; const st=g.checked?(g.checked==='ok'?'good':(t===k?'good':'bad')):'';
       return t==null?`<div class="pz slot c${k+1}" aria-label="Tempat keping ${k+1}"><span>${k+1}</span></div>`:`<button class="pz in c${k+1} ${st}" data-act="sOut" data-k="${k}" ${g.checked?'disabled':''}><span class="mx">${all[t]}</span></button>`; }).join('');
     const pool=p.tiles.filter(t=>!g.ans.includes(t)).map((t,k)=>`<button class="pz loose" style="--r:${p.rot[k]}deg;--d:${k*.06}s" data-act="sIn" data-t="${t}" ${g.checked||full?'disabled':''}><span class="mx">${all[t]}</span></button>`).join('');
-    body=`${hud(g)}<div class="pz-board ${g.checked==='ok'?'solved':''}">
+    body=`${hud(g)}${SQ(p)}<div class="pz-board ${g.checked==='ok'?'solved':''}">
         <div class="pz top c0"><span class="small">Sederhanakan</span><span class="mx">${p.top}</span></div>${slots}
         ${g.checked==='ok'?'<span class="pz-owl" aria-hidden="true">🦉</span>':''}
       </div>
@@ -1121,7 +1231,7 @@ function viewTantangan(){
     const q=g.q, D=DOORS[g.i];
     const path=DOORS.map((d,k)=>`<span class="dstep ${k<g.i||(k===g.i&&g.open)?'done':k===g.i?'cur':''}">${k<g.i||(k===g.i&&g.open)?'✓':k+1}</span>`).join('<i></i>');
     const keys=q.options.map((o,oi)=>{ const st=g.open?(oi===q.correct?'right':'fade'):g.tried.includes(oi)?'wrong':''; return `<button class="keybtn ${st}" data-act="kPick" data-o="${oi}" ${g.open||g.tried.includes(oi)?'disabled':''}>${KEYSVG}<span>${o}</span></button>`; }).join('');
-    body=`${hud(g)}<div class="mforest">
+    body=`${hud(g)}${SQ(q)}<div class="mforest">
         <div class="mf-bg" aria-hidden="true"><span class="mush m1"></span><span class="mush m2"></span><span class="mush m3"></span></div>${FIREFLIES}
         <div class="dpath">${path}</div>
         <div class="door-wrap ${g.open?'open':''} ${g.flash==='no'?'shake':''}">${DOOR(g.open)}</div>
@@ -1137,7 +1247,7 @@ function viewTantangan(){
           <div class="lanes"><div class="lane"><span class="lname">KAKA</span><div class="ltrack"><span class="runner2" style="left:${g.i/g.total*82}%">${MASCOT('')}</span><span class="flag">🏁</span></div></div>
             <div class="lane"><span class="lname">Jam</span><div class="ltrack"><span id="cJam" class="runner2 jam" style="left:${(1-frac)*82}%">⏳</span><span class="flag">🏁</span></div></div></div></div>
         ${hud(g)}
-        <div class="gq t-biru ${g.flash==='no'?'shake':g.flash==='ok'?'pop':''}"><span class="tag">Soal ${g.i+1} dari ${g.total} · cepat!</span><div class="mx center">${q.q}</div></div>
+        ${SQ(q)}<div class="gq t-biru ${g.flash==='no'?'shake':g.flash==='ok'?'pop':''}"><span class="tag">Soal ${g.i+1} dari ${g.total} · cepat!</span><div class="mx center">${q.q}</div></div>
         <div class="opts grid2 fastopts">${q.options.map((o,oi)=>`<button class="opt fo${oi}" data-act="cPick" data-o="${oi}">${o}</button>`).join('')}</div>
       </div>`;
   } else if(g.id==='bs'){
@@ -1174,23 +1284,21 @@ function cepatTimer(){
 function viewKomik(){
   const u=U(), k=S.komik;
   if(!k){
-    const list=COMICS.map((c,i)=>`<button class="world ${c.tone}" data-act="comic" data-id="${c.id}" style="--d:${i*.08}s"><span class="wico gem">${c.em}</span><div><b>${c.title}</b><span>${c.panels.length} panel bergambar</span></div><span class="wbadge">${(u.komik||{})[c.id]?'✓ Dibaca':'Baca'}</span></button>`).join('');
+    const list=COMICS.map((c,i)=>`<button class="world ${c.tone}" data-act="comic" data-id="${c.id}" style="--d:${i*.08}s"><span class="wico gem">${c.em}</span><div><b>${c.title}</b><span>Bersama ${CAST_NAME[c.hero]} · ${c.panels.length} panel</span></div><span class="wbadge">${(u.komik||{})[c.id]?'✓ Dibaca':'Baca'}</span></button>`).join('');
     return topbar('Komik Matematika')+`<main class="has-nav"><div class="wrap">
-      <div class="say">${KAKA_DRESS('float')}<p class="bubble">Baca petualangan KAKA! Satu panel per layar. Tekan <b>Lanjut</b> kalau sudah siap.</p></div>
+      <div class="say">${KAKA_DRESS('float')}<p class="bubble">Ayo baca komik bersama Rani, Dimas, dan aku! Panel muncul satu per satu saat kamu menekan <b>Lanjut</b>.</p></div>
       <div class="worlds">${list}</div></div></main>${bnav()}`;
   }
-  const c=COMICS.find(x=>x.id===k.id), p=c.panels[k.p], last=k.p===c.panels.length-1;
-  return topbar(c.title,[k.p+1,c.panels.length])+`<main><div class="wrap">
-    <div class="comic" style="--d:0s">
-      ${COMIC_BG(p.bg)}
-      <div class="cbubble">${p.say}</div>
-      ${p.mx?`<div class="cmx ${p.bg==='papan'?'chalk':''}"><span class="mx">${p.mx}</span></div>`:''}
-      <div class="ckaka">${KAKA_DRESS('float')}</div>
-      <span class="cno">${k.p+1}</span>
-    </div>
-    <div class="gdots">${c.panels.map((_,i)=>`<span class="${i<k.p?'ok':i===k.p?'cur':''}"></span>`).join('')}</div>
+  const c=COMICS.find(x=>x.id===k.id), last=k.p>=c.panels.length-1;
+  const panels=c.panels.slice(0,k.p+1).map((p,i)=>panelHTML(c,p,i,i===k.p&&k.p>0)).join('');
+  return topbar(c.title,[k.p+1,c.panels.length])+`<main><div class="wrap wide-comic">
+    <div class="comic-page">${panels}</div>
+    ${last?'':`<button class="linkbtn small" data-act="cAll">Tampilkan semua panel sekaligus</button>`}
   </div></main>`+actions(`<div class="row"><button class="btn ghost" data-act="cPrev" ${k.p===0?'disabled':''}>← Kembali</button><button class="btn primary" data-act="${last?'cDone':'cNext'}">${last?'Selesai ✓':'Lanjut →'}</button></div>`);
 }
+/** Gulir ke panel terbaru setelah tampil. */
+function comicScroll(){ requestAnimationFrame(()=>{ if(!S.komik) return; const el=document.getElementById('cp'+S.komik.p); if(el) el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); }); }
+
 /* ================= Misi Rahasia KAKA ================= */
 function viewMisi(){
   const u=U(), m=S.misi, opened=u.chests||0;
@@ -1217,7 +1325,7 @@ function viewMisi(){
   const q=m.q, answered=m.picked!==null;
   return topbar(c.name,[m.i+1,3])+`<main><div class="wrap">
     <div class="misi-head">${CHEST('ready')}<div><span class="tag">Misi peti ${m.c+1}</span><p class="small">Soal ${m.i+1} dari 3 · benar ${m.score}</p></div></div>
-    <div class="card"><div class="mx center">${q.q}</div><div class="opts">${q.options.map((o,oi)=>`<button class="opt ${answered?(oi===q.correct?'sel-ok':oi===m.picked?'sel-no':''):''}" data-act="mPick" data-o="${oi}" ${answered?'disabled':''}>${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div>
+    <div class="card">${SQ(q)}<div class="mx center">${q.q}</div><div class="opts">${q.options.map((o,oi)=>`<button class="opt ${answered?(oi===q.correct?'sel-ok':oi===m.picked?'sel-no':''):''}" data-act="mPick" data-o="${oi}" ${answered?'disabled':''}>${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div>
       ${answered?fbBox(m.picked===q.correct,q.why,m.picked===q.correct?'Benar!':'Belum tepat'):''}</div>
   </div></main>`+actions(answered?`<button class="btn primary" data-act="mNext">${m.i<2?'Soal berikutnya →':'Buka peti →'}</button>`:'');
 }
@@ -1790,7 +1898,7 @@ document.addEventListener('click',e=>{
     case 'level': newPrac(el.dataset.l); render(); break;
     case 'hint': S.prac.hints=Math.min(3,S.prac.hints+1); render(); break;
     case 'pracCheck': { const p=S.prac; const r=check(p.input,p.q); if(r.invalid){p.input='';render();return}
-      p.fb=r; p.tries++; p.last=p.input; logEv('latihan',`${problemPlain(p.q)} (${p.level})`,p.input,r.ok,Object.assign({hint:p.hints||0},r.ok?{}:{note:strip(r.msg)})); render(); break; }
+      p.fb=r; p.tries++; p.last=p.input; logEv('latihan',`${p.q.story?'Cerita: ':''}${problemPlain(p.q)} (${p.level})`,p.input,r.ok,Object.assign({hint:p.hints||0},r.ok?{}:{note:strip(r.msg)})); render(); break; }
     case 'pracRetry': S.prac.fb=null; S.prac.input=''; render(); break;
     case 'pracNext': newPrac(S.prac.level,S.prac.q.n); render(); window.scrollTo(0,0); break;
     /* paket soal */
@@ -1859,8 +1967,9 @@ document.addEventListener('click',e=>{
       render(); break; }
     /* komik, soal hari ini, kostum, suara */
     case 'comic': S.komik={id:el.dataset.id,p:0}; logEv('komik',`Membaca komik: ${COMICS.find(c=>c.id===el.dataset.id).title}`,'',null); render(); window.scrollTo(0,0); break;
-    case 'cNext': S.komik.p++; sfx('tap'); render(); window.scrollTo(0,0); break;
-    case 'cPrev': if(S.komik.p>0) S.komik.p--; render(); window.scrollTo(0,0); break;
+    case 'cNext': S.komik.p++; sfx('tap'); render(); comicScroll(); break;
+    case 'cPrev': if(S.komik.p>0) S.komik.p--; render(); comicScroll(); break;
+    case 'cAll': S.komik.p=COMICS.find(c=>c.id===S.komik.id).panels.length-1; render(); break;
     case 'cDone': { const id=S.komik.id; u.komik=u.komik||{}; if(!u.komik[id]){ u.komik[id]=Date.now(); addStars(2); showToast('📖 Komik selesai! +2 ⭐'); }
       logEv('komik',`Selesai komik: ${COMICS.find(c=>c.id===id).title}`,'',true); save(); S.komik=null; render(); window.scrollTo(0,0); break; }
     case 'dPick': { const q=dailyQ(), oi=+el.dataset.o, k=todayKey(); if(u.daily&&u.daily.key===k) return;

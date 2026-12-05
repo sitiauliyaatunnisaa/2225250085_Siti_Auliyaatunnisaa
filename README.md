@@ -44,6 +44,8 @@ Setiap jawaban benar memberi **1 bintang ⭐**. Jawaban benar berturut-turut mem
 
 Setelah game selesai, skor dan bintang tampil. Tekan **Main lagi** atau **Game lain**.
 
+> 📖 **Soal cerita di game:** beberapa soal di Tangkap Jawaban, Puzzle, Pintu Ajaib, Siapa Paling Cepat, Benar atau Salah, Misi Rahasia, dan Soal Hari Ini berupa cerita pendek. Contohnya taman bunga Bu Sari, origami Dina, atau layang-layang Bima. Baca ceritanya, lalu pilih jawabannya.
+
 > 🔊 **Musik:** AkarKu memutar musik santai, dan musik ceria saat bermain game. Tekan tombol 🔊/🔇 di pojok kanan atas untuk menyalakan atau mematikan musik. Musik otomatis diam saat mengerjakan kuis dan Paket Soal.
 
 ### 4. Buka peti harta (🧰 Misi Rahasia KAKA)
@@ -75,11 +77,12 @@ Di halaman ini juga ada:
 - **💬 Pesan dari KAKA:** motivasi dan tips belajar yang berganti setiap hari.
 - **🎯 Soal Hari Ini:** satu soal baru setiap hari. Jawab benar dapat **+3 ⭐**.
 - **🌱 Benih Pengetahuan:** pohon KAKA tumbuh setiap kamu menyelesaikan pos materi, dari benih sampai pohon berbuah.
-- **📖 Komik Matematika:** 3 cerita bergambar (Kebun Persegi, Rahasia Akar Sejenis, Tangga Pak RT). Satu panel per layar, tekan **Lanjut →**. Komik yang selesai dibaca memberi **+2 ⭐**.
+- **📖 Komik Matematika:** 5 komik bergambar bersama **Rani, Dimas, dan KAKA**: *Apa Itu Bentuk Akar?*, *Menyederhanakan √72*, *Rahasia Akar Sejenis*, *Kali, Bagi, dan Merasionalkan*, dan *Tangga Pak RT*. Setiap komik punya panel judul, panel cerita dengan balon kata dan kotak rumus, serta panel **Kesimpulan**. Panel muncul satu per satu saat kamu menekan **Lanjut →**. Ingin membaca sekaligus? Tekan **Tampilkan semua panel sekaligus**. Komik yang selesai dibaca memberi **+2 ⭐**.
 
 ### 7. Berlatih (✏️ Latihan Soal)
 1. Buka **Latihan Soal** dari bagian *Latihan dan Alat Bantu* di Beranda. Pilih tingkat **Mudah**, **Sedang**, atau **Sulit**.
 2. Soal muncul, misalnya *Sederhanakan √72*. Ketik jawabanmu, misalnya `6√2`, lalu tekan **Periksa**.
+   - Setiap **soal ke-3 adalah soal cerita**, misalnya kolam ikan Pak Budi atau ubin Rafi. Jawab dalam bentuk akar paling sederhana. Setelah benar, KAKA menunjukkan nilai pendekatannya beserta satuan (langkah *Tafsirkan*).
 3. Kalau bingung, tekan **💡 Butuh petunjuk?**. Ada 3 petunjuk bertahap: arah umum → langkah pertama → contoh soal mirip. Petunjuk **tidak mengurangi nilai**.
 4. Setelah memeriksa:
    - **Benar:** tekan **Soal berikutnya →**.
