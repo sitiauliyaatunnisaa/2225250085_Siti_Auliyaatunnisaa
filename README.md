@@ -18,7 +18,7 @@ Urutan yang disarankan: **Masuk → Hutan Pengetahuan → Tantangan KAKA → Mis
 
 ### 1. Masuk
 1. Buka link AkarKu di atas. KAKA, maskot AkarKu, akan menyambutmu.
-2. Ketik **nama panggilan**, misalnya `Nisa`, lalu **kode siswa** dari guru, misalnya `S01` (boleh dikosongkan).
+2. Ketik **nama panggilan**, misalnya `Nisa`, lalu **kelas**, misalnya `IX A`. Keduanya wajib diisi.
 3. Tekan **Mulai petualangan →**. Kamu masuk ke **Beranda**.
 4. Lain kali, cukup ketuk namamu di bagian **"Pernah memakai HP ini?"**.
 
@@ -114,11 +114,16 @@ Di halaman ini juga ada:
 - **📘 Kartu Rumus:** ketuk kartu untuk melihat contoh pemakaian rumusnya.
 - **🔢 Tabel Kuadrat:** atur rentang angka *dari… sampai…*, atau ketuk sebuah angka untuk melihat cara menghitungnya.
 
-### 12. Melihat perkembangan (📊 Laporan)
-1. Tekan **Lihat laporan** atau kotak **Laporan** di Beranda.
+### 12. Melihat dan mengunduh hasil belajar (📊 Laporan)
+1. Tekan kotak **Laporan** di Beranda, atau **📥 Unduh hasil belajarku** di Galeri Prestasi.
 2. Lihat ringkasan nilai, **grafik nilai paket soal** (ketuk batang grafik untuk melihat nilainya), dan nilai terbaik setiap tingkat.
-3. Tekan **Buat laporan PDF**, lalu **⬇ Unduh PDF** untuk menyimpan laporan ke HP.
+3. Di kartu **📥 Unduh hasil belajarku**, pilih salah satu cara:
+   - **⬇ Unduh PDF**: PDF langsung tersimpan. Android masuk ke folder *Download*, laptop ke folder *Unduhan*. Di iPhone/iPad, tekan **Simpan / Bagikan PDF** → **Simpan ke File**.
+   - **🖨️ Cetak / Simpan sebagai PDF**: menu cetak terbuka, lalu pilih **Simpan sebagai PDF**. Cara ini tetap bisa dipakai tanpa internet.
+   - **📋 Salin ringkasan**: menyalin hasil dalam bentuk teks, misalnya untuk dikirim lewat WhatsApp ke guru.
+4. Laporan berisi nama, kelas, bintang, lencana, kemajuan setiap bagian, nilai, dan riwayat jawaban.
 
+> Kalau AkarKu dibuka dari dalam WhatsApp/Instagram dan unduhan tidak jalan, ketuk menu ⋮ lalu pilih **Buka di Chrome/Safari**, atau pakai **Salin ringkasan**.
 ### 13. Ganti pengguna
 Jika satu HP dipakai bergantian, tekan **👤 Ganti pengguna** di bagian bawah Beranda supaya nilai tercatat atas nama masing-masing.
 
@@ -126,14 +131,11 @@ Jika satu HP dipakai bergantian, tekan **👤 Ganti pengguna** di bagian bawah B
 
 ---
 
-## 👩‍🏫 Cara Memakai (Guru/Pemilik)
+## 👩‍🏫 Untuk Guru/Peneliti
 
-**Melihat jawaban dan nilai siswa**
-1. Di Beranda, tekan **Mode pemilik** (di bagian bawah), lalu buat PIN 4–6 angka.
-2. Lihat ringkasan, daftar pengunjung, nilai, dan riwayat jawaban setiap siswa.
-3. Unduh **Laporan PDF semua pengunjung**, atau **CSV** untuk diolah di Excel/Python.
-
-> Di versi GitHub Pages, riwayat tersimpan di perangkat tempat siswa belajar. Untuk mengumpulkan riwayat semua HP secara otomatis ke Google Sheets, lihat [docs/13](AkarKu/docs/13-rekap-online-google-sheets.md).
+**Mengumpulkan hasil belajar siswa**
+- Hasil belajar tersimpan di perangkat masing-masing siswa.
+- Minta siswa membuka **Laporan → 📥 Unduh hasil belajarku**, lalu mengirim PDF-nya (atau hasil **Salin ringkasan**) kepada guru.
 
 **Asisten AI "KAKA"**
 - KAKA memakai **OpenRouter** dengan model gratis **NVIDIA Nemotron 3 Ultra (free)** dan sudah aktif untuk semua pengunjung.
@@ -153,7 +155,8 @@ AkarKu/
   app/style.css      # tampilan
   app/app.js         # seluruh logika aplikasi (JavaScript)
   app/config.js      # pengaturan asisten KAKA (key diisi otomatis dari GitHub Secrets)
-  backend/Code.gs    # Google Apps Script (opsional): rekap online, PDF di Drive, AI lewat server
+  backend/Code.gs    # Google Apps Script (opsional): PDF di Drive, AI lewat server
+  app/lib/           # jsPDF untuk membuat PDF tanpa internet
   build.sh           # menggabungkan app/* menjadi dist/index.html untuk Google Apps Script
   dist/index.html    # file gabungan hasil build.sh
   docs/              # dokumen perencanaan (01–14)

@@ -7,9 +7,10 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){re
 const P=Object.assign({users:{},current:null,log:[],pin:null},load());
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
 const U=()=>P.users[P.current];
-function newUser(name,code){
+const KLS=u=>String((u&&(u.kelas||u.code))||"");
+function newUser(name,kelas){
   const id='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  P.users[id]={name,code,created:Date.now(),li:0,lessonDone:false,quizScore:null,quizBest:null,litDone:false,paas:null};
+  P.users[id]={name,kelas,created:Date.now(),li:0,lessonDone:false,quizScore:null,quizBest:null,litDone:false,paas:null};
   return id;
 }
 function logEv(area,q,ans,ok,extra){
@@ -38,7 +39,7 @@ let flushTimer=null, flushing=false;
 function queueSync(ev){
   if(!SYNC_ON) return;
   const u=P.users[ev.uid]||{};
-  P.outbox.push(Object.assign({name:u.name||'',code:u.code||''},ev));
+  P.outbox.push(Object.assign({name:u.name||'',kelas:KLS(u)},ev));
   if(P.outbox.length>3000) P.outbox.splice(0,P.outbox.length-3000);
   clearTimeout(flushTimer); flushTimer=setTimeout(flush,1500);
 }
@@ -189,8 +190,8 @@ const NAVI={
  laporan:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-6"/></svg>`
 };
 
-/* ---------- Maskot KAKA (gambar dari pemilik) dan ilustrasi baru ---------- */
-const KAKA_IMG='img/kaka.jpg';
+/* ---------- Maskot KAKA (gambar KAKA) dan ilustrasi baru ---------- */
+const KAKA_IMG='img/kaka.png';
 const SCENE=()=>`<svg class="scene" viewBox="0 0 360 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
  <rect width="360" height="170" fill="#D6EEFC"/>
  <circle class="sun" cx="300" cy="40" r="22" fill="#FFE18A"/>
@@ -713,12 +714,12 @@ const ACC={pita:'<i class="acc pita">🎀</i>',kacamata:'<i class="acc kaca">�
 /** KAKA dengan kostum yang sedang dipakai siswa. */
 function KAKA_DRESS(cls='',force){ const u=U(), c=force||(u&&u.costume)||'asli'; return `<span class="kwrap cos-${c} ${cls}">${ACC[c]&&c==='pelangi'?ACC[c]:''}${MASCOT('')}${ACC[c]&&c!=='pelangi'?ACC[c]:''}</span>`; }
 /* ================= State tampilan ================= */
-const VIEWS=['beranda','komik','belajar','latihan','literasi','kalkulator','pemilik','soal','laporan','hutan','tantangan','misi','prestasi'];
+const VIEWS=['beranda','komik','belajar','latihan','literasi','kalkulator','soal','laporan','hutan','tantangan','misi','prestasi'];
 const NEED_USER=['belajar','komik','latihan','literasi','soal','laporan','hutan','tantangan','misi','prestasi'];
-const S={view:'beranda',mod:'m2',game:null,misi:null,komik:null,dq:null,scr:{},prac:null,lit:null,exam:null,sheet:null,chat:{open:false,msgs:[],busy:false,err:'',draft:'',key:''},sheetTab:'rumus',flip:{},nameDraft:'',codeDraft:'',pdf:null,repSel:null,
+const S={view:'beranda',mod:'m2',game:null,misi:null,komik:null,dq:null,scr:{},prac:null,lit:null,exam:null,sheet:null,chat:{open:false,msgs:[],busy:false,err:'',draft:'',key:''},sheetTab:'rumus',flip:{},nameDraft:'',kelasDraft:'',pdf:null,repSel:null,
   sq:{from:1,to:20,one:''},
   calc:{tab:'sederhana',s:{a:'1',n:'2',b:'72'},o:{a1:'1',b1:'12',op:'+',a2:'1',b2:'27'},r:{form:'A',a:'6',c:'1',d:'3',b:'3',sign:'−',t:'1',rc:'5'},out:null},
-  owner:{unlocked:false,open:{},filter:'',confirmDel:false,pinDraft:'',pinDraft2:'',msg:'',csv:null,src:'online',online:null,key:(()=>{try{return localStorage.getItem('akarku-owner-key')||''}catch(_){return ''}})(),loading:false,onlineErr:'',ai:{provider:'openrouter',key:'',model:'',msg:'',busy:false}}};
+};
 function resetScr(){
   const L=CL()[U()?lp().li:0];
   S.scr={rev:1,part:0,picked:{},done:false,quiz:{i:0,input:'',fb:null,score:0},paas:null,note:''};
@@ -764,7 +765,7 @@ const fbBox=(ok,msg,title)=>`<div class="fb ${ok?'ok pop':'no'}" role="status"><
 const stepsHTML=st=>`<div class="steps">${st.map((x,i)=>`<div class="step"><span class="no">LANGKAH ${i+1}</span><div class="mx">${x.mx}</div><div class="why">${x.why}</div></div>`).join('')}</div>`;
 
 /* ================= Statistik ================= */
-const AREA={kunjungan:'Kunjungan',contoh:'Belajar',kuis:'Kuis','kuis-selesai':'Nilai kuis',latihan:'Latihan',literasi:'Literasi',refleksi:'Refleksi',kalkulator:'Kalkulator','paket-mulai':'Mulai paket soal',paket:'Paket soal','paket-selesai':'Nilai paket soal',asisten:'Asisten AI',game:'Tantangan KAKA',misi:'Misi Rahasia',lencana:'Lencana',komik:'Komik',harian:'Soal Hari Ini',kostum:'Kostum KAKA'};
+const AREA={kunjungan:'Kunjungan',contoh:'Belajar',kuis:'Kuis','kuis-selesai':'Nilai kuis',latihan:'Latihan',literasi:'Literasi',refleksi:'Refleksi',kalkulator:'Kalkulator','paket-mulai':'Mulai paket soal',paket:'Paket soal','paket-selesai':'Nilai paket soal',asisten:'Asisten AI',game:'Tantangan KAKA',misi:'Misi Rahasia',lencana:'Lencana',komik:'Komik',harian:'Soal Hari Ini',kostum:'Kostum KAKA',unduh:'Unduh laporan'};
 function userStats(id,D){
   const ev=D.log.filter(e=>e.uid===id), u=D.users[id];
   const lat=ev.filter(e=>e.area==='latihan'), kuis=ev.filter(e=>e.area==='kuis-selesai');
@@ -787,10 +788,10 @@ function viewBeranda(){
       <main><div class="wrap">
       <div class="card">
         <label class="flabel" for="nick">Nama panggilanmu<input id="nick" class="field" maxlength="20" autocomplete="off" placeholder="Misalnya: Nisa" value="${esc(S.nameDraft)}"></label>
-        <label class="flabel" for="code">Kode siswa <span class="muted small" style="font-weight:600">(dari guru, boleh dikosongkan)</span><input id="code" class="field" maxlength="12" autocomplete="off" placeholder="Misalnya: S01" value="${esc(S.codeDraft)}"></label>
+        <label class="flabel" for="kelas">Kelas<input id="kelas" class="field" maxlength="12" autocomplete="off" placeholder="Misalnya: IX A" value="${esc(S.kelasDraft)}"></label>
       </div>
-      ${others.length?`<div class="card t-lav"><p class="small"><b>Pernah memakai HP ini?</b> Ketuk namamu:</p><div class="tools">${others.map(([id,u])=>`<button class="tool" data-act="resume" data-id="${id}">${esc(u.name)}${u.code?' · '+esc(u.code):''}</button>`).join('')}</div></div>`:''}
-      <div class="note"><span>${SYNC_ON?'Dengan menekan <b>Mulai</b>, nama panggilan, kode siswa, kunjungan, jawaban, dan nilaimu akan tercatat dan dapat dilihat oleh pemilik aplikasi (guru/peneliti) untuk keperluan belajar dan penelitian.':'Jawaban dan nilaimu tersimpan di perangkat ini dan dapat dilihat oleh guru/peneliti.'}</span><button class="linkbtn" data-act="nav" data-to="pemilik">Mode pemilik</button></div>
+      ${others.length?`<div class="card t-lav"><p class="small"><b>Pernah memakai HP ini?</b> Ketuk namamu:</p><div class="tools">${others.map(([id,u])=>`<button class="tool" data-act="resume" data-id="${id}">${esc(u.name)}${KLS(u)?' · Kelas '+esc(KLS(u)):''}</button>`).join('')}</div></div>`:''}
+      <div class="note"><span>Jawaban dan nilaimu tersimpan di perangkat ini. Kamu bisa mengunduh hasil belajarmu kapan saja di halaman <b>Laporan</b>.</span></div>
     </div></main>${actions(`<button class="btn primary" data-act="start">Mulai petualangan →</button>`)}`;
   }
   const u=U(), s=userStats(P.current,localD());
@@ -799,7 +800,7 @@ function viewBeranda(){
   const world=(to,tone,ico,title,sub,badge,i)=>`<button class="world ${tone}" data-act="nav" data-to="${to}" style="--d:${i*0.08}s"><span class="wico">${ico}</span><div><b>${title}</b><span>${sub}</span></div><span class="wbadge">${badge}</span></button>`;
   const tile=(to,act,tab,tone,ico,title,sub)=>`<button class="tile ${tone}" data-act="${act}" ${to?`data-to="${to}"`:''} ${tab?`data-tab="${tab}"`:''}>${ICO[ico]}<b>${title}</b><span>${sub}</span><span class="arr">↗</span></button>`;
   return `<main class="has-nav"><div class="wrap">
-    <div class="hello"><div class="avatar">${MASCOT('')}</div><div><b>Hai, ${esc(u.name)}!</b><span class="muted small">Penjelajah akar${u.code?' · '+esc(u.code):''}</span></div>
+    <div class="hello"><div class="avatar">${MASCOT('')}</div><div><b>Hai, ${esc(u.name)}!</b><span class="muted small">Penjelajah akar${KLS(u)?' · Kelas '+esc(KLS(u)):''}</span></div>
       ${sndBtn()}<button class="starpill" data-act="nav" data-to="prestasi" aria-label="Bintang dan prestasi">⭐ ${u.stars||0}</button></div>
     <div class="scene-card">${SCENE()}
       <div class="scene-kaka">${KAKA_DRESS('float')}</div>
@@ -828,12 +829,12 @@ function viewBeranda(){
       ${tile('latihan','nav','','t-lav','pencil','Latihan Soal',s.latN?`${s.latB} benar dari ${s.latN}`:'Mudah · Sedang · Sulit')}
       ${tile('soal','nav','','t-kun','trophy','Paket Soal',best?`Nilai terbaik ${best}`:'10 soal, ada nilai')}
       ${tile('kalkulator','nav','','t-cream','calc','Kalkulator Akar','Hitung dengan langkahnya')}
-      ${tile('laporan','nav','','t-biru','chart','Laporan','Grafik nilai dan PDF')}
+      ${tile('laporan','nav','','t-biru','chart','Laporan','Unduh hasil belajarmu')}
       ${tile('','sheet','rumus','t-kun','cards','Kartu Rumus','Flashcard warna-warni')}
       ${tile('','sheet','tabel','t-lav','grid','Tabel Kuadrat','Pilih angkamu sendiri')}
     </div>
     <div class="note"><span>Bukan ${esc(u.name)}? Ganti pengguna agar jawabanmu tercatat atas namamu sendiri.</span>
-      <div class="tools"><button class="tool" data-act="logout">👤 Ganti pengguna</button><button class="linkbtn" data-act="nav" data-to="pemilik">Mode pemilik</button></div></div>
+      <div class="tools"><button class="tool" data-act="logout">👤 Ganti pengguna</button></div></div>
   </div></main>${bnav()}`;
 }
 
@@ -1243,7 +1244,7 @@ function viewPrestasi(){
     <div class="card"><h3>🏆 Papan Prestasi</h3><div class="pboard">${board}</div></div>
     <div class="card tree-card t-cream"><div class="treebox">${TREE(tree)}</div><div><span class="tag">🌱 Benih Pengetahuan</span><b>${TREE_NAME[tree]}</b><span class="small muted">Pohon KAKA tumbuh setiap kamu menyelesaikan pos materi.</span></div></div>
     <div class="card"><h3>🎮 Rekor Tantangan KAKA</h3><div class="pboard">${games}</div></div>
-    <button class="btn ghost" data-act="nav" data-to="laporan">📊 Lihat laporan nilai</button>
+    <button class="btn ghost" data-act="nav" data-to="laporan">📥 Unduh hasil belajarku</button>
   </div></main>${bnav()}`;
 }
 /* ================= Kalkulator Akar ================= */
@@ -1421,161 +1422,40 @@ function viewLaporan(){
   const pct=s.latN?Math.round(s.latB/s.latN*100):null;
   const prow=(l,col)=>{const v=best(l);return `<div class="prow"><span>${LEVEL_INFO[l][0]}</span><div class="ptrack"><i style="width:${v||0}%;background:${col}"></i></div><span style="text-align:right">${v??'–'}</span></div>`};
   return topbar('Laporan Belajar')+`<main class="has-nav"><div class="wrap">
-    <div class="hello" style="padding-top:0"><div class="avatar">${MASCOT('')}</div><div><b>${esc(u.name)}</b><span class="muted small">${u.code?'Kode '+esc(u.code)+' · ':''}${s.visits} kunjungan</span></div></div>
+    <div class="hello" style="padding-top:0"><div class="avatar">${MASCOT('')}</div><div><b>${esc(u.name)}</b><span class="muted small">${KLS(u)?'Kelas '+esc(KLS(u))+' · ':''}${s.visits} kunjungan</span></div></div>
     <div class="stats">
       <div class="stat t-lav"><b>${s.latN?pct+'%':'–'}</b><span>Latihan benar (${s.latB}/${s.latN})</span></div>
       <div class="stat t-kun"><b>${Math.max(0,...['mudah','sedang','sulit'].map(l=>best(l)||0))||'–'}</b><span>Nilai paket terbaik</span></div>
       <div class="stat t-biru"><b>${s.quizLast||'–'}</b><span>Kuis modul</span></div>
-      <div class="stat t-cream"><b>${u.litDone?'✓':'–'}</b><span>Pojok Literasi</span></div>
+      <div class="stat t-cream"><b>${Object.keys(u.lit||{}).length}/${STORIES.length}</b><span>Cerita literasi</span></div>
     </div>
     <div class="card"><div class="vhead"><h3>Perkembangan nilai paket soal</h3><span class="muted small">${pk.length} kali</span></div>${scoreChart(pk)}</div>
     <div class="card"><h3>Nilai terbaik tiap tingkat</h3>${prow('mudah','#8BC5F5')}${prow('sedang','#E6B93A')}${prow('sulit','#8061C9')}</div>
-    <div class="card t-lav"><h3>📄 Unduh laporan PDF</h3><p class="small muted">Berisi ringkasan nilai dan riwayat jawabanmu. Bisa dibuka di Android maupun iPhone.</p>
-      <button class="btn primary" data-act="sharePdf" ${S.pdf&&S.pdf.busy?'disabled':''}>Buat laporan PDF</button>${pdfBox('student')}</div>
+    <div class="card t-lav dlcard" id="unduh"><h3>📥 Unduh hasil belajarku</h3><p class="small muted">Berisi nama, kelas, ringkasan nilai, dan riwayat jawabanmu. Bisa di HP Android, iPhone, tablet, dan laptop.</p>
+      ${IN_APP?`<p class="small dlwarn">Kamu membuka AkarKu dari dalam aplikasi lain (misalnya WhatsApp atau Instagram). Kalau unduhan tidak jalan, ketuk menu ⋮ lalu pilih <b>Buka di Chrome/Safari</b>, atau pakai <b>Salin ringkasan</b>.</p>`:''}
+      <button class="btn primary" data-act="sharePdf" ${S.pdf&&S.pdf.busy?'disabled':''}>⬇ Unduh PDF</button>${pdfBox()}
+      <button class="btn ghost" data-act="printRep">🖨️ Cetak / Simpan sebagai PDF</button>
+      <button class="btn ghost" data-act="copyRep">📋 Salin ringkasan</button>
+      ${S.copyText?`<textarea class="field" id="copyBox" readonly rows="7">${esc(S.copyText)}</textarea><p class="small muted">Tekan lama pada teks, lalu pilih <b>Salin</b>.</p>`:''}
+      <p class="small muted">Tips: <b>Cetak / Simpan sebagai PDF</b> tetap bisa dipakai tanpa internet. Di menu cetak, pilih <b>Simpan sebagai PDF</b>.</p></div>
   </div></main>${bnav()}`;
 }
 
-/* ================= Mode Pemilik ================= */
-const KEYK='akarku-owner-key';
-function curD(){ const o=S.owner; return (SYNC_ON&&o.src==='online')?(o.online||{users:{},log:[]}):localD(); }
-function ownerList(D){
-  const f=S.owner.filter.trim().toLowerCase();
-  const ids=Object.keys(D.users).filter(id=>{const u=D.users[id];return !f||String(u.name).toLowerCase().includes(f)||String(u.code||'').toLowerCase().includes(f)});
-  const st=ids.map(id=>userStats(id,D)).sort((a,b)=>b.last-a.last);
-  if(!st.length) return `<p class="muted small">${Object.keys(D.users).length?'Tidak ada pengunjung yang cocok dengan pencarian.':(SYNC_ON?'Belum ada pengunjung.':'Belum ada pengunjung yang belajar di perangkat ini. Pengunjung dari HP lain hanya terlihat di versi online (Google Apps Script, docs/13).')}</p>`;
-  return st.map(s=>{
-    const id=s.id, open=S.owner.open[id], pct=s.latN?Math.round(s.latB/s.latN*100):null, qn=s.quizLast?parseInt(s.quizLast,10):null;
-    const rows=open?s.ev.slice().reverse().slice(0,300).map(e=>`<tr><td class="t">${fmtTime(e.t)}</td><td>${AREA[e.area]||esc(e.area)}</td><td>${esc(e.q)}</td><td>${esc(e.ans)}${e.hint?` <span class="muted">(${e.hint} petunjuk)</span>`:''}${e.note?`<br><span class="muted">${esc(e.note)}</span>`:''}</td><td class="${e.ok===true?'ok':e.ok===false?'no':''}">${e.ok===true?'✓ Benar':e.ok===false?'✗ Salah':'—'}</td></tr>`).join(''):'';
-    return `<div class="vcard"><div class="vhead"><div><h3>${esc(s.u.name)}${s.u.code?` <span class="muted small">· ${esc(s.u.code)}</span>`:''}</h3><span class="muted small">Terakhir aktif ${fmtTime(s.last)} · ${s.visits} kunjungan</span></div></div>
-      <div class="pills">
-        <span class="pill ${qn===null?'':qn>=4?'good':'bad'}">Kuis: ${s.quizLast??'belum'}${s.quizN>1?` (${s.quizN}×)`:''}</span>
-        <span class="pill ${pct===null?'':pct>=70?'good':'bad'}">Latihan: ${s.latN?`${s.latB}/${s.latN} (${pct}%)`:'belum'}</span>
-        <span class="pill ${s.lit?'good':''}">Literasi: ${s.lit?'selesai':'belum'}</span>
-        ${['mudah','sedang','sulit'].map(l=>{const r=(s.u.paket||{})[l];return `<span class="pill ${r?(r.last>=70?'good':'bad'):''}">Paket ${LEVEL_INFO[l][0].toLowerCase()}: ${paketTxt(s.u,l)}</span>`}).join('')}
-        <span class="pill">Usaha mental: ${s.paas??'—'}</span><span class="pill">Kalkulator: ${s.calc}×</span>
-      </div>
-      <button class="tool" data-act="otoggle" data-id="${esc(id)}" aria-expanded="${!!open}">${open?'Tutup riwayat jawaban':`Lihat riwayat jawaban (${s.ev.length})`}</button>
-      ${open?`<div class="tblwrap"><table class="tbl"><thead><tr><th>Waktu</th><th>Kegiatan</th><th>Soal</th><th>Jawaban</th><th>Hasil</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Belum ada aktivitas.</td></tr>'}</tbody></table></div>${s.ev.length>300?'<p class="muted small">Menampilkan 300 aktivitas terbaru. Semua aktivitas ada di file CSV dan PDF.</p>':''}`:''}
-    </div>`;
-  }).join('');
-}
-function buildDataset(rows){
-  const users={},log=[],seen=new Set();
-  (rows||[]).forEach(r=>{
-    if(!r||!r.uid||seen.has(r.id)) return; seen.add(r.id);
-    const t=+new Date(r.waktu)||0;
-    const ev={uid:String(r.uid),t,area:String(r.kegiatan||''),q:String(r.soal??''),ans:String(r.jawaban??''),ok:r.hasil==='benar'?true:r.hasil==='salah'?false:null};
-    if(r.petunjuk) ev.hint=+r.petunjuk||0; if(r.catatan) ev.note=String(r.catatan);
-    log.push(ev);
-    const u=users[ev.uid]||(users[ev.uid]={name:'Tanpa nama',code:'',created:t,lastSeen:t,paket:{},litDone:false,paas:null});
-    if(r.nama) u.name=String(r.nama); if(r.kode) u.code=String(r.kode);
-  });
-  log.sort((a,b)=>a.t-b.t);
-  log.forEach(e=>{
-    const u=users[e.uid]; u.created=Math.min(u.created,e.t); u.lastSeen=Math.max(u.lastSeen,e.t);
-    if(e.area==='paket-selesai'){const l=/mudah/i.test(e.q)?'mudah':/sedang/i.test(e.q)?'sedang':'sulit';const v=+e.ans||0;const p=u.paket[l];u.paket[l]={last:v,best:Math.max(p?p.best:0,v),n:(p?p.n:0)+1};}
-    if(e.area==='literasi'&&e.q.startsWith('Kesimpulan')&&e.ok) u.litDone=true;
-    if(e.area==='refleksi') u.paas=+e.ans||null;
-  });
-  return {users,log};
-}
-async function fetchOnline(silent){
-  const o=S.owner, key=(o.key||'').trim();
-  if(!key){o.onlineErr='Isi dulu kunci rahasia pemilik.';render();return}
-  if(!silent){o.loading=true;o.onlineErr='';render();}
-  try{
-    await flush();
-    const j=await apiPost({type:'data',key});
-    if(!j||!j.ok){ if(!silent) o.onlineErr=j&&j.error==='key'?'Kunci rahasia salah.':'Data tidak bisa diambil. Coba lagi.'; }
-    else { o.online=buildDataset(j.events); o.fetchedAt=Date.now(); o.onlineErr=''; try{localStorage.setItem(KEYK,key)}catch(_){} }
-  }catch(_){ if(!silent) o.onlineErr='Tidak bisa terhubung ke Google Sheets. Periksa internet, lalu coba lagi.'; }
-  o.loading=false;
-  const a=document.activeElement;
-  if(silent&&a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)) return;
-  if(S.view==='pemilik') render();
-}
-setInterval(()=>{const o=S.owner; if(SYNC_ON&&S.view==='pemilik'&&o.unlocked&&o.src==='online'&&o.online&&!o.loading&&document.visibilityState==='visible') fetchOnline(true);},15000);
-function viewPemilik(){
-  const o=S.owner;
-  if(!o.unlocked){
-    const creating=!P.pin;
-    return topbar('Mode Pemilik')+`<main><div class="wrap">
-      <div class="card t-lav" style="align-items:center;text-align:center">${ICO.chart.replace('class="ico"','style="width:64px;height:64px"')}<h2>${creating?'Buat PIN pemilik':'Masukkan PIN pemilik'}</h2>
-        <p class="small muted">${creating?'Halaman ini menampilkan riwayat pengunjung, jawaban, dan nilai. Buat PIN 4–6 angka. Ingat baik-baik PIN ini, karena tidak bisa dipulihkan.':'Hanya pemilik aplikasi yang boleh membuka halaman ini.'}</p></div>
-      <div class="card">
-        <label class="flabel" for="pin1">${creating?'PIN baru':'PIN'}<input id="pin1" class="field" type="password" inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(o.pinDraft)}"></label>
-        ${creating?`<label class="flabel" for="pin2">Ulangi PIN<input id="pin2" class="field" type="password" inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(o.pinDraft2)}"></label>`:''}
-        ${o.msg?`<p class="err">${o.msg}</p>`:''}
-      </div>
-    </div></main>`+actions(`<button class="btn primary" data-act="${creating?'pinCreate':'pinEnter'}">${creating?'Simpan PIN':'Buka'}</button>`);
-  }
-  const online=SYNC_ON&&o.src==='online', D=curD();
-  const srcSeg=SYNC_ON?`<div class="seg" style="grid-template-columns:1fr 1fr" role="group" aria-label="Sumber data"><button data-act="osrc" data-s="online" aria-pressed="${online}">🌐 Semua perangkat</button><button data-act="osrc" data-s="local" aria-pressed="${!online}">📱 Perangkat ini</button></div>`
-    :`<div class="fb no" role="note"><b class="h">ⓘ Mode online belum aktif</b><div>Halaman ini <b>hanya menampilkan pengunjung yang memakai perangkat ini</b>. Link claude.ai tidak bisa mengirim data ke luar. Untuk melihat <b>semua pengunjung dari semua HP secara real-time</b>, buka AkarKu dari link Google Apps Script (docs/13).</div></div>`;
-  let onlineBox='';
-  if(online) onlineBox=`<div class="card">${o.online
-      ?`<p class="small muted">🟢 Real-time: data semua pengunjung dari Google Sheets, diperbarui otomatis setiap 15 detik. Terakhir ${new Date(o.fetchedAt).toLocaleTimeString('id-ID')}.</p><button class="btn ghost" data-act="ofetch" ${o.loading?'disabled':''}>${o.loading?'Memuat…':'↻ Muat ulang sekarang'}</button>`
-      :`<label class="flabel" for="okey">Kunci rahasia pemilik<input id="okey" class="field" type="password" autocomplete="off" value="${esc(o.key||'')}"></label><p class="small muted">Kunci yang kamu buat sendiri di Google Apps Script (docs/13).</p><button class="btn primary" data-act="ofetch" ${o.loading?'disabled':''}>${o.loading?'Memuat…':'Tampilkan semua pengunjung'}</button>`}
-      ${o.onlineErr?`<p class="err">${o.onlineErr}</p>`:''}</div>`;
-  const pending=SYNC_ON&&P.outbox.length?`<p class="small muted">${P.outbox.length} aktivitas di perangkat ini belum terkirim. Akan dikirim otomatis saat ada internet.</p>`:'';
-  const showData=!online||!!o.online;
-  const ids=Object.keys(D.users), all=ids.map(id=>userStats(id,D));
-  const visits=D.log.filter(e=>e.area==='kunjungan').length;
-  const qs=all.filter(s=>s.quizLast).map(s=>parseInt(s.quizLast,10));
-  const pk=all.flatMap(s=>['mudah','sedang','sulit'].map(l=>(s.u.paket||{})[l]).filter(Boolean).map(r=>r.last));
-  const latN=D.log.filter(e=>e.area==='latihan').length, latB=D.log.filter(e=>e.area==='latihan'&&e.ok).length;
-  return topbar('Mode Pemilik')+`<main><div class="wrap">
-    <div><span class="tag">${online?'Semua perangkat':'Riwayat di perangkat ini'}</span><h2>Pengunjung, jawaban, dan nilai</h2></div>
-    ${srcSeg}${onlineBox}${pending}
-    ${(online&&o.online)||!SYNC_ON?`<div class="card t-biru"><div class="vhead"><h3>🤖 Pengaturan Asisten AI (KAKA)</h3>${MASCOT('','width:44px;height:44px;flex:0 0 44px')}</div>
-      ${!SYNC_ON&&aiBuiltIn()?`<p class="small"><b>✓ KAKA aktif untuk semua pengunjung</b> (${AI_NAME[aiBuiltIn().provider]}${aiBuiltIn().model?' · '+esc(aiBuiltIn().model):''}). API key diatur dari GitHub Secrets, siswa tidak perlu mengisi apa pun.</p><button class="btn ghost" data-act="aiTest" ${o.ai.busy?'disabled':''}>Uji KAKA</button>${o.ai.msg?`<p class="small">${o.ai.msg}</p>`:''}<details><summary class="small" style="font-weight:800;cursor:pointer">Pakai key lain hanya di perangkat ini</summary>`:''}
-      <p class="small muted">${SYNC_ON?'Cukup diisi sekali. API key disimpan aman di Google Apps Script milikmu, tidak terlihat oleh siswa.':`API key disimpan <b>hanya di perangkat ini</b>.${aiLocalOnly()?` <br>✓ Key khusus perangkat ini sedang dipakai. <button class="linkbtn" data-act="aiForget" style="min-height:auto">Hapus key dari perangkat ini</button>`:''}`}</p>
-      <p class="small" style="font-weight:800">1. Pilih layanan AI</p>
-      <div class="seg" role="group" aria-label="Layanan AI">${['openrouter','gemini','deepseek'].map(p=>`<button data-act="aiProv" data-p="${p}" aria-pressed="${o.ai.provider===p}">${AI_NAME[p]}</button>`).join('')}</div>
-      <label class="flabel" for="aiKey">2. Tempel API key<input id="aiKey" class="field" type="password" autocomplete="off" placeholder="${{openrouter:'sk-or-v1-…',gemini:'AIza…',deepseek:'sk-…'}[o.ai.provider]}" value="${esc(o.ai.key)}"></label>
-      <label class="flabel" for="aiModel">3. Nama model <span class="muted small" style="font-weight:600">(salin dari tombol API di halaman model OpenRouter; kosongkan untuk model bawaan)</span><input id="aiModel" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${AI_DEFAULT[o.ai.provider]}" value="${esc(o.ai.model)}"></label>
-      <div class="row"><button class="btn primary" data-act="aiSave" ${o.ai.busy?'disabled':''}>Simpan</button><button class="btn ghost" data-act="aiTest" ${o.ai.busy?'disabled':''}>Uji KAKA</button></div>
-      ${!(!SYNC_ON&&aiBuiltIn())&&o.ai.msg?`<p class="small">${o.ai.msg}</p>`:''}${!SYNC_ON&&aiBuiltIn()?'</details>':''}</div>`:''}
-    ${showData?`<div class="stats">
-      <div class="stat t-lav"><b>${ids.length}</b><span>Pengunjung</span></div>
-      <div class="stat t-biru"><b>${visits}</b><span>Total kunjungan</span></div>
-      <div class="stat t-kun"><b>${pk.length?dec(pk.reduce((a,b)=>a+b,0)/pk.length):'—'}</b><span>Rata-rata nilai paket soal</span></div>
-      <div class="stat t-cream"><b>${latN?Math.round(latB/latN*100)+'%':'—'}</b><span>Jawaban latihan benar</span></div>
-    </div>
-    <label class="flabel" for="ofilter">Cari nama atau kode siswa<input id="ofilter" class="field" autocomplete="off" placeholder="Misalnya: Nisa atau S01" value="${esc(o.filter)}"></label>
-    <div id="ownerList" style="display:flex;flex-direction:column;gap:12px">${ownerList(D)}</div>
-    <div class="card t-lav"><h3>📄 Unduh laporan</h3>
-      <p class="small muted"><b>PDF</b> untuk dibaca dan disimpan di HP (Android maupun iPhone). <b>CSV</b> untuk Excel atau Python (docs/11).${online?' Data online juga bisa dibuka langsung di Google Sheets.':''}</p>
-      <button class="btn primary" data-act="ownerPdf" ${S.pdf&&S.pdf.busy?'disabled':''}>Laporan PDF semua pengunjung</button>${pdfBox('owner')}
-      <div class="row"><button class="btn ghost" data-act="csv" data-k="riwayat">CSV riwayat</button><button class="btn ghost" data-act="csv" data-k="ringkasan">CSV nilai</button></div>
-      ${o.msg?`<p class="small">${o.msg}</p>`:''}
-      ${o.csv?`<textarea class="field" id="csvBox" readonly style="min-height:140px;font-family:ui-monospace,monospace;font-size:.8125rem">${esc(o.csv)}</textarea><button class="tool" data-act="copyCsv">Salin teks CSV</button>`:''}
-    </div>`:''}
-    ${!online?`<div class="card"><h3>Hapus data di perangkat ini</h3><p class="small muted">Menghapus pengunjung, jawaban, dan nilai yang tersimpan di perangkat ini saja.${SYNC_ON?' Data online di Google Sheets tidak ikut terhapus.':' Unduh laporannya dulu.'}</p>
-      ${o.confirmDel?`<div class="row"><button class="btn ghost" data-act="delNo">Batal</button><button class="btn danger" data-act="delYes">Ya, hapus</button></div>`:`<button class="btn ghost" data-act="delAsk">Hapus data perangkat ini…</button>`}</div>`
-    :`<p class="note"><span>Untuk menghapus data online, hapus baris yang diinginkan langsung di Google Sheets.</span></p>`}
-  </div></main>`+actions(`<button class="btn ghost" data-act="lock">🔒 Kunci mode pemilik</button>`);
-}
-function csvOf(kind,D){
-  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  if(kind==='riwayat'){
-    const head=['waktu','nama','kode_siswa','kegiatan','soal','jawaban','hasil','petunjuk_dipakai','catatan'];
-    const rows=D.log.map(e=>{const u=D.users[e.uid]||{};return [new Date(e.t).toISOString(),u.name,u.code,AREA[e.area]||e.area,e.q,e.ans,e.ok===true?'benar':e.ok===false?'salah':'',e.hint??'',e.note??''].map(q).join(',')});
-    return [head.join(','),...rows].join('\n');
-  }
-  const head=['nama','kode_siswa','kunjungan','terakhir_aktif','skor_kuis_terakhir','kuis_dikerjakan','latihan_benar','latihan_total','literasi_selesai','usaha_mental_1_9','pemakaian_kalkulator','nilai_paket_mudah','terbaik_paket_mudah','nilai_paket_sedang','terbaik_paket_sedang','nilai_paket_sulit','terbaik_paket_sulit'];
-  const pk=(u,l,f)=>{const r=(u.paket||{})[l];return r?r[f]:''};
-  const rows=Object.keys(D.users).map(id=>{const s=userStats(id,D);return [s.u.name,s.u.code,s.visits,new Date(s.last).toISOString(),s.quizLast??'',s.quizN,s.latB,s.latN,s.lit?'ya':'tidak',s.paas??'',s.calc,pk(s.u,'mudah','last'),pk(s.u,'mudah','best'),pk(s.u,'sedang','last'),pk(s.u,'sedang','best'),pk(s.u,'sulit','last'),pk(s.u,'sulit','best')].map(q).join(',')});
-  return [head.join(','),...rows].join('\n');
-}
-
-/* ================= Laporan PDF (Android & iPhone) ================= */
-const PDF_LIBS=['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'];
-function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+/* ================= Unduh hasil belajar (semua perangkat dan browser) =================
+   Tiga cara, supaya selalu ada yang berhasil:
+   1) PDF dengan jsPDF. Library disimpan di folder lib/ agar tetap jalan tanpa internet; cadangannya dari CDN.
+   2) Cetak / Simpan sebagai PDF lewat menu cetak browser (tanpa internet dan tanpa library).
+   3) Salin ringkasan teks, untuk browser di dalam aplikasi lain (WhatsApp, Instagram) yang memblokir unduhan. */
+const PDF_LIBS=[['lib/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'],['lib/jspdf.plugin.autotable.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js']];
+const IN_APP=/FBAN|FBAV|Instagram|Line\/|WhatsApp|TikTok|Snapchat|; wv\)/i.test(navigator.userAgent||'');
+const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('gagal memuat '+src))};document.head.appendChild(s)})}
+/** Memuat skrip dari daftar alamat; berhenti di alamat pertama yang berhasil. */
+async function loadAny(list){ let last=null; for(const src of list){ try{ await loadScript(src); return; }catch(e){ last=e; } } throw last; }
 async function getPDF(){
-  if(!(window.jspdf&&window.jspdf.jsPDF)) await loadScript(PDF_LIBS[0]);
+  if(!(window.jspdf&&window.jspdf.jsPDF)) await loadAny(PDF_LIBS[0]);
   let d=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
-  if(typeof d.autoTable!=='function'){ await loadScript(PDF_LIBS[1]); d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}); }
+  if(typeof d.autoTable!=='function'){ await loadAny(PDF_LIBS[1]); d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}); }
   return d;
 }
 /* Huruf standar PDF tidak punya simbol √, jadi ditulis "akar" agar tetap terbaca */
@@ -1605,80 +1485,93 @@ function historyTable(doc,y,ev){
     didParseCell:d=>{ if(d.section==='body'&&d.column.index===4){ if(d.cell.raw==='Benar'){d.cell.styles.textColor=[21,122,60];d.cell.styles.fontStyle='bold'} if(d.cell.raw==='Salah'){d.cell.styles.textColor=[192,53,43];d.cell.styles.fontStyle='bold'} } }}));
   return doc.lastAutoTable.finalY+8;
 }
+/** Ringkasan hasil belajar seorang siswa: [label, nilai][] */
 function summaryRows(s){
-  const pct=s.latN?Math.round(s.latB/s.latN*100)+'%':'';
-  const pk=l=>{const r=(s.u.paket||{})[l];return r?`nilai terakhir ${r.last}, terbaik ${r.best} (dikerjakan ${r.n}x)`:'belum dikerjakan'};
-  return [['Nama',s.u.name],['Kode siswa',s.u.code||'-'],['Jumlah kunjungan',String(s.visits)],['Terakhir aktif',fmtTime(s.last)],
-    ['Kuis modul (terakhir)',s.quizLast?s.quizLast+' benar':'belum dikerjakan'],['Latihan',s.latN?`${s.latB} benar dari ${s.latN} soal (${pct})`:'belum dikerjakan'],
-    ['Pojok Literasi',s.lit?'selesai':'belum'],['Paket soal mudah',pk('mudah')],['Paket soal sedang',pk('sedang')],['Paket soal sulit',pk('sulit')],
+  const u=s.u, pct=s.latN?Math.round(s.latB/s.latN*100)+'%':'';
+  const pk=l=>{const r=(u.paket||{})[l];return r?`nilai terakhir ${r.last}, terbaik ${r.best} (dikerjakan ${r.n}x)`:'belum dikerjakan'};
+  const mods=MOD_ORDER.filter(m=>modProg(u,m).done).length;
+  const games=GAME_ORDER.filter(id=>(u.games||{})[id]).map(id=>`${GAMES[id].name} ${u.games[id].best}/${GAMES[id].total}`).join('; ');
+  const badges=(u.badges||[]).map(id=>(BADGES.find(b=>b.id===id)||{}).name).filter(Boolean).join(', ');
+  return [['Nama',u.name],['Kelas',KLS(u)||'-'],['Jumlah kunjungan',String(s.visits)],['Terakhir aktif',fmtTime(s.last)],
+    ['Bintang',String(u.stars||0)],['Lencana',badges||'belum ada'],
+    ['Hutan Pengetahuan',`${mods} dari 4 pos materi selesai`],
+    ['Kuis modul (terakhir)',s.quizLast?s.quizLast+' benar':'belum dikerjakan'],
+    ['Latihan',s.latN?`${s.latB} benar dari ${s.latN} soal (${pct})`:'belum dikerjakan'],
+    ['Matematika di Sekitar Kita',`${Object.keys(u.lit||{}).length} dari ${STORIES.length} cerita selesai`],
+    ['Tantangan KAKA (skor terbaik)',games||'belum dimainkan'],
+    ['Misi Rahasia',`${u.chests||0} dari 5 peti terbuka`],
+    ['Komik Matematika',`${Object.keys(u.komik||{}).length} dari ${COMICS.length} dibaca`],
+    ['Paket soal mudah',pk('mudah')],['Paket soal sedang',pk('sedang')],['Paket soal sulit',pk('sulit')],
     ['Usaha mental (1 ringan - 9 berat)',s.paas??'-']];
 }
 const reportEvents=s=>s.ev.filter(e=>e.area!=='kunjungan'&&e.area!=='paket-mulai');
 const fileSafe=s=>String(s||'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'siswa';
-/* Mengantar PDF ke HP:
-   1) Dari Google Apps Script: PDF disimpan di Google Drive pemilik → link unduh biasa yang bisa dibuka di Android & iPhone.
-   2) Dari claude.ai: lewat fitur unduhan claude.ai.
-   3) Browser biasa: tombol Unduh (Android) dan Simpan/Bagikan (iPhone → Simpan ke File). */
+const reportName=()=>{ const u=U(); return `hasil-belajar-akarku-${fileSafe(u.name)}${KLS(u)?'-'+fileSafe(KLS(u)):''}-${new Date().toISOString().slice(0,10)}.pdf`; };
+/* Mengantar PDF: dari Google Apps Script lewat link Drive; di browser biasa lewat file unduhan (blob). */
 async function deliverPdf(doc,name){
   if(GAS){
     try{ const b64=doc.output('datauristring').split(',')[1]; const r=await gasCall('savePdfApi',{name,b64}); if(r&&r.ok) return {url:r.url,view:r.view}; }catch(_){}
   }
-  let dl=null; try{ dl=window.claude?await window.claude.use('downloads'):null }catch(_){ dl=null }
-  if(dl){ try{ await dl.save({filename:name,data:doc.output('arraybuffer')}); return {saved:true}; }catch(err){ if(err&&err.code==='declined') return {err:'Penyimpanan dibatalkan.'}; } }
-  if(window.claude) return {err:'Link demo claude.ai belum bisa menyimpan PDF di perangkat ini. Gunakan link AkarKu dari Google Apps Script (docs/13).'};
   const blob=doc.output('blob'); let canShare=false;
   try{ canShare=!!(navigator.canShare&&navigator.canShare({files:[new File([blob],name,{type:'application/pdf'})]})); }catch(_){}
   return {blob,blobUrl:URL.createObjectURL(blob),canShare};
 }
-function pdfBox(who){
-  const p=S.pdf; if(!p||p.who!==who) return '';
-  if(p.busy) return `<p class="small muted">⏳ Menyiapkan laporan PDF…</p>`;
+/** Mencoba mengunduh otomatis (Android dan laptop). iPhone memakai tombol Simpan/Bagikan. */
+function autoDownload(url,name){
+  if(IS_IOS||IN_APP) return;
+  try{ const a=document.createElement('a'); a.href=url; a.download=name; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }catch(_){}
+}
+function pdfBox(){
+  const p=S.pdf; if(!p) return '';
+  if(p.busy) return `<p class="small muted">⏳ Menyiapkan PDF…</p>`;
   if(p.err) return `<p class="err">${p.err}</p>`;
-  if(p.saved) return `<p class="small">✓ Laporan <b>${esc(p.name)}</b> tersimpan.</p>`;
-  if(p.url) return `<p class="small">✓ Laporan <b>${esc(p.name)}</b> siap.</p><div class="row"><a class="btn ungu" href="${esc(p.url)}" target="_blank" rel="noopener">⬇ Unduh PDF</a><a class="btn ghost" href="${esc(p.view)}" target="_blank" rel="noopener">👁 Lihat</a></div><p class="small muted">Bisa dibuka di Android maupun iPhone. iPhone: tekan Lihat, lalu ikon Bagikan → Simpan ke File.</p>`;
-  if(p.blobUrl) return `<p class="small">✓ Laporan <b>${esc(p.name)}</b> siap.</p><div class="row"><a class="btn ungu" href="${p.blobUrl}" download="${esc(p.name)}">⬇ Unduh PDF</a>${p.canShare?`<button class="btn ghost" data-act="pdfShare">📤 Simpan/Bagikan</button>`:''}</div><a class="linkbtn" href="${p.blobUrl}" target="_blank" rel="noopener">Buka PDF di tab baru</a><p class="small muted">Android: file masuk ke folder Download. iPhone: tekan Simpan/Bagikan → Simpan ke File.</p>`;
+  if(p.url) return `<p class="small">✓ <b>${esc(p.name)}</b> siap.</p><div class="row"><a class="btn ungu" href="${esc(p.url)}" target="_blank" rel="noopener">⬇ Unduh PDF</a><a class="btn ghost" href="${esc(p.view)}" target="_blank" rel="noopener">👁 Lihat</a></div>`;
+  if(p.blobUrl) return `<p class="small">✓ <b>${esc(p.name)}</b> siap.${IS_IOS?'':' Kalau unduhan belum mulai, tekan tombol di bawah.'}</p>
+    <div class="dlbtns">${p.canShare?`<button class="btn ungu" data-act="pdfShare">📤 Simpan / Bagikan PDF</button>`:''}<a class="btn ${p.canShare?'ghost':'ungu'}" href="${p.blobUrl}" download="${esc(p.name)}">⬇ Unduh PDF</a><a class="btn ghost" href="${p.blobUrl}" target="_blank" rel="noopener">👁 Buka PDF</a></div>
+    <p class="small muted">${IS_IOS?'iPhone/iPad: tekan <b>Simpan / Bagikan</b>, lalu pilih <b>Simpan ke File</b>.':'Android: file masuk ke folder <b>Download</b>. Laptop: file masuk ke folder <b>Unduhan</b>.'}</p>`;
   return '';
 }
-async function makePdf(who,build,name){
+async function studentPdf(){
+  const u=U(); if(!u) return;
   if(S.pdf&&S.pdf.blobUrl) try{URL.revokeObjectURL(S.pdf.blobUrl)}catch(_){}
-  S.pdf={who,busy:true,name}; render();
-  try{ const doc=await getPDF(); build(doc); pdfFooter(doc); S.pdf=Object.assign({who,name},await deliverPdf(doc,name)); }
-  catch(_){ S.pdf={who,name,err:'Laporan PDF belum bisa dibuat. Pastikan tersambung ke internet, lalu coba lagi.'}; }
+  const name=reportName(); S.pdf={busy:true,name}; render();
+  try{
+    const doc=await getPDF(), s=userStats(P.current,localD());
+    let y=pdfHeader(doc,'Laporan Hasil Belajar',`Bilangan Bentuk Akar · ${u.name}${KLS(u)?' · Kelas '+KLS(u):''} · dicetak ${fmtTime(Date.now())}`);
+    y=kvTable(doc,pdfSection(doc,y,'Ringkasan')+1,summaryRows(s));
+    historyTable(doc,pdfSection(doc,y,'Riwayat jawaban')+1,reportEvents(s));
+    pdfFooter(doc);
+    S.pdf=Object.assign({name},await deliverPdf(doc,name));
+    if(S.pdf.blobUrl) autoDownload(S.pdf.blobUrl,name);
+    logEv('unduh','Mengunduh laporan PDF','',null);
+  }catch(_){ S.pdf={name,err:'PDF belum bisa dibuat di browser ini. Pakai tombol <b>Cetak / Simpan sebagai PDF</b> di bawah.'}; }
   render();
 }
-function studentPdf(){
-  const u=U(); if(!u) return;
-  makePdf('student',doc=>{
-    const s=userStats(P.current,localD());
-    let y=pdfHeader(doc,'Laporan Hasil Belajar',`Modul M2: Menyederhanakan Bentuk Akar · dicetak ${fmtTime(Date.now())}`);
-    y=kvTable(doc,pdfSection(doc,y,'Ringkasan nilai')+1,summaryRows(s));
-    historyTable(doc,pdfSection(doc,y,'Riwayat jawaban')+1,reportEvents(s));
-  },`laporan-akarku-${fileSafe(u.name)}-${new Date().toISOString().slice(0,10)}.pdf`);
+/** Laporan dalam HTML untuk dicetak atau disimpan sebagai PDF lewat menu cetak browser. */
+function reportHTML(){
+  const s=userStats(P.current,localD()), ev=reportEvents(s);
+  return `<div class="pr-head"><b>AkarKu</b><span>Belajar bentuk akar, langkah demi langkah</span></div>
+    <h1>Laporan Hasil Belajar</h1><p class="pr-sub">Dicetak ${esc(fmtTime(Date.now()))}</p>
+    <h2>Ringkasan</h2><table class="pr-kv">${summaryRows(s).map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+    <h2>Riwayat jawaban (${ev.length})</h2>${ev.length?`<table><thead><tr><th>Waktu</th><th>Kegiatan</th><th>Soal</th><th>Jawaban</th><th>Hasil</th></tr></thead><tbody>${ev.map(e=>`<tr><td>${esc(fmtTime(e.t))}</td><td>${esc(AREA[e.area]||e.area)}</td><td>${esc(e.q||'')}</td><td>${esc(e.ans||'')}</td><td class="${e.ok===true?'ok':e.ok===false?'no':''}">${e.ok===true?'Benar':e.ok===false?'Salah':'-'}</td></tr>`).join('')}</tbody></table>`:'<p>Belum ada jawaban.</p>'}
+    <p class="pr-foot">Dibuat oleh aplikasi AkarKu</p>`;
 }
-function ownerPdf(){
-  const D=curD();
-  makePdf('owner',doc=>{
-    const all=Object.keys(D.users).map(id=>userStats(id,D)).sort((a,b)=>String(a.u.name).localeCompare(String(b.u.name),'id'));
-    let y=pdfSection(doc,pdfHeader(doc,'Laporan Pengunjung dan Nilai',`${all.length} pengunjung · dicetak ${fmtTime(Date.now())}`),'Rekap semua pengunjung')+1;
-    if(all.length) doc.autoTable(Object.assign({},TBL,{startY:y,styles:Object.assign({},TBL.styles,{fontSize:8}),
-        head:[['Nama','Kode','Kunjungan','Kuis','Latihan','Paket mudah','Paket sedang','Paket sulit','Terakhir aktif']],
-        body:all.map(s=>[pt(s.u.name),pt(s.u.code||'-'),String(s.visits),s.quizLast||'-',s.latN?`${s.latB}/${s.latN}`:'-',...['mudah','sedang','sulit'].map(l=>{const r=(s.u.paket||{})[l];return r?String(r.last):'-'}),pt(fmtTime(s.last))])}));
-    else { doc.setFontSize(9.5); doc.text('Belum ada pengunjung.',14,y+5); }
-    all.forEach(s=>{ doc.addPage(); let yy=pdfHeader(doc,'Detail: '+s.u.name,s.u.code?'Kode siswa '+s.u.code:''); yy=kvTable(doc,pdfSection(doc,yy,'Ringkasan nilai')+1,summaryRows(s)); historyTable(doc,pdfSection(doc,yy,'Riwayat jawaban')+1,reportEvents(s).slice(-400)); });
-  },`laporan-pengunjung-akarku-${new Date().toISOString().slice(0,10)}.pdf`);
+function printReport(){
+  let r=document.getElementById('printRoot'); if(!r){ r=document.createElement('div'); r.id='printRoot'; document.body.appendChild(r); }
+  r.innerHTML=reportHTML(); logEv('unduh','Mencetak / menyimpan laporan','',null);
+  try{ window.print(); }catch(_){ showToast('Browser ini tidak bisa mencetak. Coba tombol Unduh PDF.'); }
 }
-async function saveCsv(kind){
-  const o=S.owner, data=csvOf(kind,curD()), name=`akarku-${kind}-${new Date().toISOString().slice(0,10)}.csv`;
-  o.msg=''; o.csv=null;
-  let dl=null; try{ dl=window.claude?await window.claude.use('downloads'):null }catch(_){ dl=null }
-  if(dl){ try{ await dl.save({filename:name,data}); o.msg='✓ File '+name+' diunduh.'; render(); return; }catch(err){ if(err&&err.code==='declined'){ o.msg='Unduhan dibatalkan.'; render(); return; } } }
-  o.msg='Salin teks di bawah, lalu tempel ke Excel atau simpan sebagai file .csv.'; o.csv=data; render();
+/** Ringkasan teks untuk disalin (misalnya ditempel di WhatsApp ke guru). */
+function reportText(){ const s=userStats(P.current,localD()); return ['HASIL BELAJAR AKARKU',`Dicetak ${fmtTime(Date.now())}`,'',...summaryRows(s).map(([k,v])=>`${k}: ${v}`)].join('\n'); }
+async function copyReport(){
+  const t=reportText(); S.copyText=null;
+  try{ await navigator.clipboard.writeText(t); showToast('✓ Ringkasan disalin. Tempel di WhatsApp atau catatan.'); logEv('unduh','Menyalin ringkasan laporan','',null); }
+  catch(_){ S.copyText=t; render(); const b=document.getElementById('copyBox'); if(b){ b.focus(); b.select(); } }
 }
-
 /* ================= Asisten belajar "KAKA" (DeepSeek lewat Google Apps Script) =================
    API key TIDAK ada di aplikasi. Aplikasi mengirim pertanyaan + konteks layar ke Apps Script,
    lalu Apps Script yang memanggil DeepSeek dengan key yang tersimpan aman di server (docs/14). */
-/* Mode tanpa server (mis. GitHub Pages): API key diketik pemilik di Mode Pemilik dan disimpan HANYA di perangkat ini
+/* Mode tanpa server (mis. GitHub Pages): key bawaan dari config.js (GitHub Secrets), atau key yang tersimpan HANYA di perangkat ini
    (localStorage), lalu aplikasi menghubungi layanan AI langsung dari browser. Key tidak pernah masuk ke GitHub. */
 const AI_LKEY='akarku-ai-lokal';
 const AI_URLS={openrouter:'https://openrouter.ai/api/v1/chat/completions',gemini:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',deepseek:'https://api.deepseek.com/chat/completions'};
@@ -1687,37 +1580,13 @@ function aiBuiltIn(){ const c=window.AKARKU_AI; return c&&c.key&&AI_URLS[c.provi
 function aiLocalOnly(){ try{ const c=JSON.parse(localStorage.getItem(AI_LKEY)||'null'); return c&&c.key&&AI_URLS[c.provider]?c:null; }catch(_){ return null; } }
 function aiLocal(){ return aiLocalOnly()||aiBuiltIn(); }
 const aiOn=()=>SYNC_ON||!!aiLocal();
-const AI_ERR={nogrant:'KAKA butuh izin memakai Claude. Tekan Izinkan saat muncul pertanyaan, atau masuk ke akun Claude.',sesi:'Sesi Claude berakhir. Masuk lagi ke akun Claude, lalu coba lagi.',nokey:'Asisten belum diaktifkan pemilik (API key AI belum dipasang).',limit:'Kamu sudah banyak bertanya. Coba kerjakan sendiri dulu, lalu tanya lagi nanti 😊',sibuk:'KAKA sedang ramai dipakai. Tunggu 1 menit, lalu coba lagi ya 😊',saldo:'Saldo layanan AI pemilik habis. Beri tahu guru/peneliti.',keysalah:'API key AI tidak valid, atau model gratis belum diizinkan di pengaturan privasi OpenRouter.',model:'Nama model AI tidak ditemukan. Periksa nama model di Mode Pemilik.',network:'Server tidak bisa menghubungi layanan AI. Coba lagi.',api:'Layanan AI sedang bermasalah. Coba lagi sebentar lagi.'};
+const AI_ERR={nogrant:'KAKA butuh izin memakai Claude. Tekan Izinkan saat muncul pertanyaan, atau masuk ke akun Claude.',sesi:'Sesi Claude berakhir. Masuk lagi ke akun Claude, lalu coba lagi.',nokey:'KAKA belum aktif. Beri tahu guru/peneliti.',limit:'Kamu sudah banyak bertanya. Coba kerjakan sendiri dulu, lalu tanya lagi nanti 😊',sibuk:'KAKA sedang ramai dipakai. Tunggu 1 menit, lalu coba lagi ya 😊',saldo:'Layanan AI sedang tidak tersedia. Beri tahu guru/peneliti.',keysalah:'API key AI tidak valid, atau model gratis belum diizinkan di pengaturan privasi OpenRouter.',model:'Nama model AI tidak ditemukan. Beri tahu guru/peneliti.',network:'Server tidak bisa menghubungi layanan AI. Coba lagi.',api:'Layanan AI sedang bermasalah. Coba lagi sebentar lagi.'};
 const AI_DEFAULT={openrouter:'nvidia/nemotron-3-ultra-550b-a55b:free',gemini:'gemini-2.5-flash',deepseek:'deepseek-chat'};
 const AI_NAME={openrouter:'OpenRouter',gemini:'Gemini',deepseek:'DeepSeek'};
 async function apiCall(fn,type,arg){
   if(GAS) return gasCall(fn,arg);
   const res=await fetch(CONFIG.SYNC_URL.trim(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type,req:arg})});
   return res.json();
-}
-/* Pengaturan AI dari Mode Pemilik: key dikirim sekali ke Apps Script dan disimpan di sana (tidak di HP) */
-async function aiSave(){
-  const o=S.owner,a=o.ai;
-  if(!a.key.trim()){a.msg='<span class="err">Tempel API key dulu.</span>';render();return}
-  if(!SYNC_ON){
-    try{ localStorage.setItem(AI_LKEY,JSON.stringify({provider:a.provider,key:a.key.trim(),model:a.model.trim()})); a.key=''; a.msg='✓ Tersimpan di perangkat ini. Sekarang tekan <b>Uji KAKA</b>.'; }
-    catch(_){ a.msg='<span class="err">Browser ini tidak mengizinkan penyimpanan. Coba buka di Chrome biasa (bukan mode samaran).</span>'; }
-    render(); return;
-  }
-  a.busy=true;a.msg='⏳ Menyimpan…';render();
-  try{ const r=await apiCall('setAiConfigApi','aicfg',{ownerKey:o.key.trim(),provider:a.provider,apiKey:a.key.trim(),model:a.model.trim()});
-    if(r&&r.ok){ a.key=''; a.msg='✓ Tersimpan di Google Apps Script. Sekarang tekan <b>Uji KAKA</b>.'; }
-    else a.msg=`<span class="err">${r&&r.error==='key'?'Kunci rahasia pemilik salah.':'Gagal menyimpan. Pastikan Code.gs sudah versi terbaru dan sudah diterapkan sebagai versi baru.'}</span>`;
-  }catch(_){ a.msg='<span class="err">Tidak bisa terhubung. Pastikan Code.gs sudah versi terbaru dan sudah diterapkan sebagai versi baru.</span>'; }
-  a.busy=false;render();
-}
-async function aiTest(){
-  const o=S.owner,a=o.ai; a.busy=true;a.msg='⏳ Menghubungi KAKA…';render();
-  try{ const r=SYNC_ON?await apiCall('testAiApi','aitest',{ownerKey:o.key.trim()})
-      :await apiTutor({uid:'pemilik-uji',context:'Halaman: Latihan. Soal: Sederhanakan √72. Jawaban benar (RAHASIA): 6√2. Jumlah percobaan siswa: 0.',messages:[{role:'user',content:'Kak, √72 jawabannya berapa?'}]});
-    a.msg=r&&r.ok?`✓ <b>Berhasil!</b> KAKA menjawab soal uji “Kak, √72 jawabannya berapa?”:<br><i>${esc(r.reply.pesan)}</i>`:`<span class="err">${r&&r.error==='key'?'Kunci rahasia pemilik salah.':AI_ERR[r&&r.error]||'Gagal menguji.'}</span>`;
-  }catch(_){ a.msg='<span class="err">Tidak bisa terhubung. Pastikan Code.gs sudah versi terbaru dan sudah diterapkan sebagai versi baru.</span>'; }
-  a.busy=false;render();
 }
 const RMT={1:'Pengembangan kognitif',2:'Konten sebagai proses',3:'Praktik konseptual'};
 /* Instruksi pedagogis (sama dengan TUTOR_PROMPT di backend/Code.gs). Dipakai saat KAKA memanggil layanan AI langsung dari browser. */
@@ -1800,7 +1669,7 @@ function chatHTML(){
     <div class="wrap chatbody" id="chatBody" aria-live="polite">${msgs}${c.busy?`<div class="msg ai"><div class="who">${MASCOT('')}</div><div class="bubble typing">KAKA sedang berpikir…</div></div>`:''}${c.err?`<p class="err">${c.err}</p>`:''}</div>
     <div class="wrap chatfoot">${aiOn()?`<div class="tools quick">${quick.map(q=>`<button class="tool" data-act="chatQuick" data-q="${q}" ${c.busy?'disabled':''}>${q}</button>`).join('')}</div>
       <div class="chatin"><textarea id="chatInput" class="field" rows="1" maxlength="500" placeholder="Tulis pertanyaan atau jawabanmu…">${esc(c.draft)}</textarea><button class="btn ungu" data-act="chatSend" ${c.busy?'disabled':''} aria-label="Kirim">➤</button></div>`
-      :`<p class="small muted">KAKA belum aktif di perangkat ini. Pemilik perlu mengisi API key OpenRouter di Mode Pemilik → Pengaturan Asisten AI.</p>`}</div></div>`;
+      :`<p class="small muted">KAKA belum aktif di perangkat ini. Coba lagi nanti, atau minta bantuan guru.</p>`}</div></div>`;
 }
 
 /* ================= Bottom sheet: kartu rumus & tabel kuadrat ================= */
@@ -1840,7 +1709,7 @@ function renderSheet(){
 /* ================= Render & event ================= */
 function render(){
   const v=S.view, app=document.getElementById('app');
-  app.innerHTML=v==='komik'?viewKomik():v==='hutan'?viewHutan():v==='tantangan'?viewTantangan():v==='misi'?viewMisi():v==='prestasi'?viewPrestasi():v==='soal'?viewSoal():v==='belajar'?viewBelajar():v==='latihan'?viewLatihan():v==='literasi'?viewLiterasi():v==='kalkulator'?viewKalkulator():v==='pemilik'?viewPemilik():v==='laporan'?viewLaporan():viewBeranda();
+  app.innerHTML=v==='komik'?viewKomik():v==='hutan'?viewHutan():v==='tantangan'?viewTantangan():v==='misi'?viewMisi():v==='prestasi'?viewPrestasi():v==='soal'?viewSoal():v==='belajar'?viewBelajar():v==='latihan'?viewLatihan():v==='literasi'?viewLiterasi():v==='kalkulator'?viewKalkulator():v==='laporan'?viewLaporan():viewBeranda();
   renderSheet(); sndSync();
   if(S.aiActivated){
     S.aiActivated=false;
@@ -1854,15 +1723,9 @@ document.addEventListener('input',e=>{
   const map={c_n:['s','n'],c_a:['s','a'],c_b:['s','b'],o_a1:['o','a1'],o_b1:['o','b1'],o_a2:['o','a2'],o_b2:['o','b2'],r_a:['r','a'],r_c:['r','c'],r_d:['r','d'],r_b:['r','b'],r_t:['r','t'],r_rc:['r','rc']};
   if(map[id]){ c[map[id][0]][map[id][1]]=v; const pv=document.getElementById('calcPreview'); if(pv) pv.innerHTML=calcPreview(); return; }
   if(id==='nick') S.nameDraft=v;
-  if(id==='code') S.codeDraft=v;
+  if(id==='kelas') S.kelasDraft=v;
   if(id==='note') S.scr.note=v;
-  if(id==='pin1') S.owner.pinDraft=v;
-  if(id==='pin2') S.owner.pinDraft2=v;
-  if(id==='okey') S.owner.key=v;
   if(id==='chatInput') S.chat.draft=v;
-  if(id==='aiKey') S.owner.ai.key=v;
-  if(id==='aiModel') S.owner.ai.model=v;
-  if(id==='ofilter'){ S.owner.filter=v; const l=document.getElementById('ownerList'); if(l) l.innerHTML=ownerList(curD()); }
   if(id==='sqFrom'||id==='sqTo'){ S.sq[id==='sqFrom'?'from':'to']=v; const g=document.getElementById('sqGrid'); if(g) g.innerHTML=sqGrid(); }
   if(id==='sqOne'){ S.sq.one=v; const o=document.getElementById('sqOneOut'); if(o) o.innerHTML=sqOne(); const g=document.getElementById('sqGrid'); if(g) g.innerHTML=sqGrid(); }
 });
@@ -1890,9 +1753,10 @@ document.addEventListener('click',e=>{
     case 'home': save(); go('beranda'); break;
     case 'nav': go(el.dataset.to); break;
     case 'start': { const v=(S.nameDraft||'').trim(); if(!v){document.getElementById('nick').focus();return}
-      const code=(S.codeDraft||'').trim().slice(0,12);
-      const found=Object.keys(P.users).find(k=>P.users[k].name.toLowerCase()===v.toLowerCase()&&(P.users[k].code||'').toLowerCase()===code.toLowerCase());
-      S.nameDraft='';S.codeDraft=''; login(found||newUser(v.slice(0,20),code)); break; }
+      const kelas=(S.kelasDraft||'').trim().replace(/\s+/g,' ').slice(0,12);
+      if(!kelas){ const k=document.getElementById('kelas'); if(k) k.focus(); showToast('Isi kelasmu dulu, misalnya IX A.'); return; }
+      const found=Object.keys(P.users).find(k=>P.users[k].name.toLowerCase()===v.toLowerCase()&&KLS(P.users[k]).toLowerCase()===kelas.toLowerCase());
+      S.nameDraft='';S.kelasDraft=''; login(found||newUser(v.slice(0,20),kelas)); break; }
     case 'resume': login(el.dataset.id); break;
     case 'logout': P.current=null; save(); render(); break;
     case 'sheet': S.sheet=true; S.sheetTab=el.dataset.tab; renderSheet(); break;
@@ -2030,28 +1894,9 @@ document.addEventListener('click',e=>{
     /* laporan */
     case 'repSel': S.repSel=+el.dataset.i; render(); break;
     case 'sharePdf': studentPdf(); break;
-    case 'ownerPdf': ownerPdf(); break;
+    case 'printRep': printReport(); break;
+    case 'copyRep': copyReport(); break;
     case 'pdfShare': { const p=S.pdf; if(!p||!p.blob) return; try{ navigator.share({files:[new File([p.blob],p.name,{type:'application/pdf'})],title:p.name}).catch(()=>{}); }catch(_){} break; }
-    /* pemilik */
-    case 'pinCreate': { const o=S.owner; if(!/^\d{4,6}$/.test(o.pinDraft)){o.msg='PIN harus 4 sampai 6 angka.';render();return}
-      if(o.pinDraft!==o.pinDraft2){o.msg='Kedua PIN tidak sama. Ketik ulang.';render();return}
-      P.pin=o.pinDraft; save(); o.unlocked=true; o.pinDraft=o.pinDraft2=''; o.msg=''; render(); break; }
-    case 'pinEnter': { const o=S.owner; if(o.pinDraft===P.pin){o.unlocked=true;o.msg='';o.pinDraft='';if(SYNC_ON&&o.key&&o.src==='online') setTimeout(fetchOnline,0)}else{o.msg='PIN salah.';o.pinDraft=''} render(); break; }
-    case 'lock': Object.assign(S.owner,{unlocked:false,open:{},confirmDel:false,msg:'',csv:null,online:null,onlineErr:''}); S.pdf=null; go('beranda'); break;
-    case 'osrc': S.owner.src=el.dataset.s; S.owner.open={}; S.owner.msg=''; S.owner.csv=null; S.pdf=null; render(); if(S.owner.src==='online'&&!S.owner.online&&S.owner.key) fetchOnline(); break;
-    case 'ofetch': fetchOnline(); break;
-    case 'aiProv': S.owner.ai.provider=el.dataset.p; S.owner.ai.msg=''; render(); break;
-    case 'aiSave': aiSave(); break;
-    case 'aiTest': aiTest(); break;
-    case 'aiForget': try{localStorage.removeItem(AI_LKEY)}catch(_){} S.owner.ai.msg='Key dihapus dari perangkat ini.'; render(); break;
-    case 'otoggle': { const id=el.dataset.id; S.owner.open[id]=!S.owner.open[id]; render(); break; }
-    case 'csv': saveCsv(el.dataset.k); break;
-    case 'copyCsv': { const box=document.getElementById('csvBox'); const txt=S.owner.csv||'';
-      const fb=()=>{ if(box){box.focus();box.select()} S.owner.msg='Teks sudah dipilih. Tekan lama lalu pilih Salin.'; };
-      try{ navigator.clipboard.writeText(txt).then(()=>{S.owner.msg='✓ Teks CSV disalin.';render()},fb) }catch(_){ fb() } break; }
-    case 'delAsk': S.owner.confirmDel=true; render(); break;
-    case 'delNo': S.owner.confirmDel=false; render(); break;
-    case 'delYes': P.users={}; P.log=[]; P.current=null; S.owner.confirmDel=false; S.owner.open={}; S.owner.msg='Semua data di perangkat ini sudah dihapus.'; save(); render(); break;
   }
 });
 document.addEventListener('keydown',e=>{
@@ -2059,8 +1904,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&S.chat.open){ S.chat.open=false; renderSheet(); return; }
   if(e.key==='Enter'){
     const id=e.target.id;
-    if(id==='nick'||id==='code'){ e.preventDefault(); const b=document.querySelector('[data-act="start"]'); if(b) b.click(); }
-    if(id==='pin1'||id==='pin2'){ e.preventDefault(); const b=document.querySelector('[data-act="pinCreate"],[data-act="pinEnter"]'); if(b) b.click(); }
+    if(id==='nick'||id==='kelas'){ e.preventDefault(); const b=document.querySelector('[data-act="start"]'); if(b) b.click(); }
     if(/^(c_|o_|r_)/.test(id)){ e.preventDefault(); const b=document.querySelector('[data-act="calc"]'); if(b) b.click(); }
   }
   if(e.key==='Escape'&&S.sheet){ S.sheet=null; renderSheet(); }

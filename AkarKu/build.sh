@@ -19,7 +19,7 @@ out=dist/index.html
   sed -n '/<body>/,/<\/body>/p' app/index.html | sed '1d;$d' | grep -v '<script src="app.js"></script>' | grep -v '<script src="config.js"></script>'
   echo '<script>'
   # Apps Script tidak bisa menyajikan file gambar, jadi gambar KAKA diambil dari situs GitHub Pages
-  sed "s#^const KAKA_IMG='img/kaka.jpg';#const KAKA_IMG='https://sitiauliyaatunnisaa.github.io/2225250085_Siti_Auliyaatunnisaa/AkarKu/app/img/kaka.jpg';#" app/app.js
+  sed "s#^const KAKA_IMG='img/kaka.png';#const KAKA_IMG='https://sitiauliyaatunnisaa.github.io/2225250085_Siti_Auliyaatunnisaa/AkarKu/app/img/kaka.png';#" app/app.js
   echo '</script>'
   echo '</body>'
   echo '</html>'
