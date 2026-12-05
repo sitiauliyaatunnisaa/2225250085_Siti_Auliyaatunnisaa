@@ -1323,8 +1323,8 @@ const SND_KEY='akarku-suara';
 const SND={ctx:null,on:(()=>{try{return localStorage.getItem(SND_KEY)!=='off'}catch(_){return true}})(),mood:'off',timer:null,step:0,next:0,bus:{},master:null,delay:null,fx:null,nbuf:null};
 const NOTE=n=>440*Math.pow(2,(n-69)/12);
 const MOODS={
- calm:{bpm:68,vol:.6,chords:[[48,55,59,64],[45,52,55,60],[41,48,52,57],[43,50,55,59]],scale:[72,74,76,79,81,84]},
- game:{bpm:116,vol:.5,chords:[[48,52,55],[43,47,50],[45,48,52],[41,45,48]],scale:[72,74,76,79,81,84,86]}
+ calm:{bpm:68,vol:1,chords:[[48,55,59,64],[45,52,55,60],[41,48,52,57],[43,50,55,59]],scale:[72,74,76,79,81,84]},
+ game:{bpm:116,vol:.9,chords:[[48,52,55],[43,47,50],[45,48,52],[41,45,48]],scale:[72,74,76,79,81,84,86]}
 };
 /** Membuat AudioContext (hanya setelah siswa menyentuh layar). @returns {boolean} */
 function sndInit(){
@@ -1332,12 +1332,12 @@ function sndInit(){
   const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
   try{
     const c=new AC(); SND.ctx=c;
-    SND.master=c.createGain(); SND.master.gain.value=.22; SND.master.connect(c.destination);
+    SND.master=c.createGain(); SND.master.gain.value=.5; const lim=c.createDynamicsCompressor(); lim.threshold.value=-8; lim.ratio.value=8; SND.master.connect(lim); lim.connect(c.destination);
     SND.delay=c.createDelay(); SND.delay.delayTime.value=.42;
     const fb=c.createGain(); fb.gain.value=.28; const wet=c.createGain(); wet.gain.value=.35;
     SND.delay.connect(fb); fb.connect(SND.delay); SND.delay.connect(wet); wet.connect(SND.master);
     ['calm','game'].forEach(m=>{ const g=c.createGain(); g.gain.value=0; g.connect(SND.master); SND.bus[m]=g; });
-    SND.fx=c.createGain(); SND.fx.gain.value=.9; SND.fx.connect(SND.master);
+    SND.fx=c.createGain(); SND.fx.gain.value=.45; SND.fx.connect(SND.master);
     return true;
   }catch(_){ SND.ctx=null; return false; }
 }
